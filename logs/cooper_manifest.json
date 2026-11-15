@@ -1,0 +1,40 @@
+{
+  "source": "https://huggingface.co/datasets/CelfAI/COOPER",
+  "downloaded": "2026-11-15 08:57:19",
+  "files": {
+    "anomaly/test_anomaly_labels.csv": 1.44,
+    "anomaly/train_anomaly_labels.csv": 5.74,
+    "dataset/test_data.csv": 2.29,
+    "dataset/train_data.csv": 9.13,
+    "metadata/performance_indicators_meanings.csv": 0.02,
+    "metadata/topology.csv": 0.01
+  },
+  "shapes": {
+    "train": [
+      49980,
+      47
+    ],
+    "test": [
+      12516,
+      47
+    ],
+    "topology": [
+      84,
+      16
+    ],
+    "meanings": [
+      45,
+      8
+    ],
+    "anomaly_train": [
+      49980,
+      47
+    ],
+    "anomaly_test": [
+      12516,
+      47
+    ]
+  },
+  "cell_col": "LocalCellName",
+  "time_col": "datetime"
+}

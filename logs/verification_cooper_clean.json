@@ -1,0 +1,102 @@
+[
+  {
+    "check": "84 cells in topology and in measurements, same names",
+    "status": "PASS",
+    "detail": "84 cells"
+  },
+  {
+    "check": "every timestamp parsed",
+    "status": "PASS",
+    "detail": "0 unparsed"
+  },
+  {
+    "check": "full grid: cells x 744 hours",
+    "status": "PASS",
+    "detail": "62,496 vs 62,496"
+  },
+  {
+    "check": "(cell, hour) unique",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "no hour missing for any cell",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "train and test are contiguous",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "12 sites, coordinates present",
+    "status": "PASS",
+    "detail": "12"
+  },
+  {
+    "check": "every vendor has >= 3 sites",
+    "status": "PASS",
+    "detail": "{'Ericsson': 4, 'Huawei': 4, 'Nokia': 4}"
+  },
+  {
+    "check": "every cell has 4 neighbours on other sites",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "CQI mean inside 0-15",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "availability inside 0-100",
+    "status": "PASS",
+    "detail": "min 92.1"
+  },
+  {
+    "check": "rrc_success_pct inside 0-100 where defined",
+    "status": "WARN",
+    "detail": "7,761 defined hours"
+  },
+  {
+    "check": "ho_success_pct inside 0-100 where defined",
+    "status": "WARN",
+    "detail": "7,345 defined hours"
+  },
+  {
+    "check": "uectx_success_pct inside 0-100 where defined",
+    "status": "WARN",
+    "detail": "7,762 defined hours"
+  },
+  {
+    "check": "DL throughput defined for >= 50% of hours",
+    "status": "PASS",
+    "detail": "84%"
+  },
+  {
+    "check": "DL throughput plausible (median 0.05-500 Mbps, p99 < 3000)",
+    "status": "PASS",
+    "detail": "median 7.09, p99 163.3"
+  },
+  {
+    "check": "real diurnal pattern: evening load > night load",
+    "status": "PASS",
+    "detail": "17.6 vs 3.6"
+  },
+  {
+    "check": "inconsistent-value rate < 2%",
+    "status": "WARN",
+    "detail": "3.79% flagged"
+  },
+  {
+    "check": "RRC / handover / UE-context counters alive on at least some cells",
+    "status": "PASS",
+    "detail": "{'RRC.ConnEstabAtt': 12, 'MM.HoExeIntraFreqAtt': 12, 'UECNTX.Est.Att': 12}"
+  },
+  {
+    "check": "COOPER anomaly labels contain any anomalies",
+    "status": "WARN",
+    "detail": "label sum = 0.0: incidents must be detected from the KPIs"
+  }
+]

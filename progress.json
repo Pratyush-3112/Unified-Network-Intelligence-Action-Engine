@@ -17,5 +17,19 @@
   "verified_cells_customers": {
     "time": "2026-11-15 08:56:10",
     "cells": 300
+  },
+  "raw_cooper": {
+    "time": "2026-11-15 08:57:19",
+    "rows_train": 49980,
+    "cells": 84
+  },
+  "cooper_clean": {
+    "time": "2026-11-15 09:04:53",
+    "rows": 62496,
+    "cells": 84
+  },
+  "verified_cooper_clean": {
+    "time": "2026-11-15 09:04:56",
+    "rows": 62496
   }
 }
