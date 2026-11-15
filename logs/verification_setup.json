@@ -27,7 +27,7 @@
   {
     "check": "Git push works and remote matches local",
     "status": "PASS",
-    "detail": "commit a4bf6ed4"
+    "detail": "commit 57132841"
   },
   {
     "check": "OpenAI key is valid",
@@ -37,7 +37,7 @@
   {
     "check": "test call to gpt-6-luna",
     "status": "PASS",
-    "detail": "reply='OK', tokens in/out=13/15, spent so far=$0.0"
+    "detail": "reply='OK', tokens in/out=13/4, spent so far=$0.0"
   },
   {
     "check": "prices set (needed for the spend cap)",

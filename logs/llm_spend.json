@@ -1,6 +1,6 @@
 {
-  "calls": 1,
-  "prompt_tokens": 13,
-  "completion_tokens": 15,
+  "calls": 2,
+  "prompt_tokens": 26,
+  "completion_tokens": 19,
   "usd": 0.0
 }
