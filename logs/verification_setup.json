@@ -11,7 +11,7 @@
   },
   {
     "check": "secret OPENAI_API_KEY present",
-    "status": "FAIL",
+    "status": "PASS",
     "detail": "found"
   },
   {
@@ -27,7 +27,7 @@
   {
     "check": "Git push works and remote matches local",
     "status": "PASS",
-    "detail": "commit 2bb42b49"
+    "detail": "commit a4bf6ed4"
   },
   {
     "check": "OpenAI key is valid",
@@ -35,13 +35,13 @@
     "detail": "96 models visible"
   },
   {
-    "check": "OPENAI_MODEL chosen",
-    "status": "WARN",
-    "detail": "pick one from the list above and set OPENAI_MODEL in Block 1A"
+    "check": "test call to gpt-6-luna",
+    "status": "PASS",
+    "detail": "reply='OK', tokens in/out=13/15, spent so far=$0.0"
   },
   {
     "check": "prices set (needed for the spend cap)",
-    "status": "WARN",
+    "status": "PASS",
     "detail": "set PRICE_IN_PER_M / PRICE_OUT_PER_M in Block 1A"
   }
 ]

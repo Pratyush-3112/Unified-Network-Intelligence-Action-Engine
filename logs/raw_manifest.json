@@ -1,0 +1,173 @@
+{
+  "source": "https://huggingface.co/datasets/AliMaatouk/TelecomTS",
+  "downloaded": "2026-11-15 06:55:41",
+  "files": [
+    {
+      "path": "anomalous/jammer/File/processed/chunked.jsonl",
+      "mb": 3.6,
+      "records": 93
+    },
+    {
+      "path": "anomalous/jammer/Twitch/processed/chunked.jsonl",
+      "mb": 3.6,
+      "records": 94
+    },
+    {
+      "path": "anomalous/jammer/YouTube/processed/chunked.jsonl",
+      "mb": 3.1,
+      "records": 92
+    },
+    {
+      "path": "anomalous/synthetic/Zone_A/File/processed/chunked.jsonl",
+      "mb": 3.0,
+      "records": 66
+    },
+    {
+      "path": "anomalous/synthetic/Zone_A/Twitch/processed/chunked.jsonl",
+      "mb": 4.6,
+      "records": 98
+    },
+    {
+      "path": "anomalous/synthetic/Zone_A/YouTube/processed/chunked.jsonl",
+      "mb": 6.1,
+      "records": 147
+    },
+    {
+      "path": "anomalous/synthetic/Zone_B/File/processed/chunked.jsonl",
+      "mb": 6.3,
+      "records": 137
+    },
+    {
+      "path": "anomalous/synthetic/Zone_B/Twitch/processed/chunked.jsonl",
+      "mb": 4.5,
+      "records": 99
+    },
+    {
+      "path": "anomalous/synthetic/Zone_B/YouTube/processed/chunked.jsonl",
+      "mb": 3.0,
+      "records": 69
+    },
+    {
+      "path": "anomalous/synthetic/Zone_C/File/processed/chunked.jsonl",
+      "mb": 6.5,
+      "records": 136
+    },
+    {
+      "path": "anomalous/synthetic/Zone_C/Twitch/processed/chunked.jsonl",
+      "mb": 3.7,
+      "records": 79
+    },
+    {
+      "path": "anomalous/synthetic/Zone_C/YouTube/processed/chunked.jsonl",
+      "mb": 5.2,
+      "records": 125
+    },
+    {
+      "path": "normal/mobile/File/processed/chunked.jsonl",
+      "mb": 11.6,
+      "records": 309
+    },
+    {
+      "path": "normal/mobile/Twitch/processed/chunked.jsonl",
+      "mb": 11.5,
+      "records": 309
+    },
+    {
+      "path": "normal/mobile/YouTube/processed/chunked.jsonl",
+      "mb": 10.5,
+      "records": 309
+    },
+    {
+      "path": "normal/stationary/Zone_A/congestion/File/processed/chunked.jsonl",
+      "mb": 11.0,
+      "records": 309
+    },
+    {
+      "path": "normal/stationary/Zone_A/congestion/Twitch/processed/chunked.jsonl",
+      "mb": 11.1,
+      "records": 309
+    },
+    {
+      "path": "normal/stationary/Zone_A/congestion/YouTube/processed/chunked.jsonl",
+      "mb": 10.9,
+      "records": 309
+    },
+    {
+      "path": "normal/stationary/Zone_A/no_congestion/File/processed/chunked.jsonl",
+      "mb": 108.2,
+      "records": 3007
+    },
+    {
+      "path": "normal/stationary/Zone_A/no_congestion/Twitch/processed/chunked.jsonl",
+      "mb": 104.8,
+      "records": 3007
+    },
+    {
+      "path": "normal/stationary/Zone_A/no_congestion/YouTube/processed/chunked.jsonl",
+      "mb": 94.1,
+      "records": 3007
+    },
+    {
+      "path": "normal/stationary/Zone_B/congestion/File/processed/chunked.jsonl",
+      "mb": 11.1,
+      "records": 309
+    },
+    {
+      "path": "normal/stationary/Zone_B/congestion/Twitch/processed/chunked.jsonl",
+      "mb": 11.0,
+      "records": 309
+    },
+    {
+      "path": "normal/stationary/Zone_B/congestion/YouTube/processed/chunked.jsonl",
+      "mb": 11.0,
+      "records": 309
+    },
+    {
+      "path": "normal/stationary/Zone_B/no_congestion/File/processed/chunked.jsonl",
+      "mb": 108.4,
+      "records": 3006
+    },
+    {
+      "path": "normal/stationary/Zone_B/no_congestion/Twitch/processed/chunked.jsonl",
+      "mb": 107.2,
+      "records": 3006
+    },
+    {
+      "path": "normal/stationary/Zone_B/no_congestion/YouTube/processed/chunked.jsonl",
+      "mb": 95.0,
+      "records": 3006
+    },
+    {
+      "path": "normal/stationary/Zone_C/congestion/File/processed/chunked.jsonl",
+      "mb": 11.1,
+      "records": 309
+    },
+    {
+      "path": "normal/stationary/Zone_C/congestion/Twitch/processed/chunked.jsonl",
+      "mb": 11.0,
+      "records": 309
+    },
+    {
+      "path": "normal/stationary/Zone_C/congestion/YouTube/processed/chunked.jsonl",
+      "mb": 11.0,
+      "records": 309
+    },
+    {
+      "path": "normal/stationary/Zone_C/no_congestion/File/processed/chunked.jsonl",
+      "mb": 108.6,
+      "records": 3006
+    },
+    {
+      "path": "normal/stationary/Zone_C/no_congestion/Twitch/processed/chunked.jsonl",
+      "mb": 108.2,
+      "records": 3006
+    },
+    {
+      "path": "normal/stationary/Zone_C/no_congestion/YouTube/processed/chunked.jsonl",
+      "mb": 96.1,
+      "records": 3006
+    }
+  ],
+  "total_records": 32000,
+  "sample_size": 1000
+}

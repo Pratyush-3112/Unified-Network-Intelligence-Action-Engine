@@ -1,0 +1,47 @@
+[
+  {
+    "check": "sample file exists in Drive raw/",
+    "status": "PASS",
+    "detail": "/content/drive/MyDrive/unified_network_engine/raw/telecomts_sample.jsonl"
+  },
+  {
+    "check": "every sample line is valid JSON",
+    "status": "PASS",
+    "detail": "0 bad lines"
+  },
+  {
+    "check": "sample size correct",
+    "status": "PASS",
+    "detail": "1000 records"
+  },
+  {
+    "check": "dataset has >= 1,000 records in total",
+    "status": "PASS",
+    "detail": "32,000"
+  },
+  {
+    "check": "every record has the same fields",
+    "status": "PASS",
+    "detail": "1 distinct field sets"
+  },
+  {
+    "check": "has numeric time-series fields (lists of numbers)",
+    "status": "PASS",
+    "detail": "['dict', 'dict-of-series', 'label', 'number/label', 'text']"
+  },
+  {
+    "check": "has text fields (descriptions / tickets)",
+    "status": "PASS",
+    "detail": "['dict', 'dict-of-series', 'label', 'number/label', 'text']"
+  },
+  {
+    "check": "has anomaly or ticket information",
+    "status": "PASS",
+    "detail": "looked for anomal / ticket / label in field names"
+  },
+  {
+    "check": "licence noted",
+    "status": "PASS",
+    "detail": "Hugging Face repo lists MIT. Confirm on the dataset page before you submit."
+  }
+]
