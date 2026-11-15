@@ -3,5 +3,11 @@
     "time": "2026-11-15 06:57:21",
     "total_records": 32000,
     "sample": 1000
+  },
+  "telecomts_flat": {
+    "time": "2026-11-15 07:01:59",
+    "scanned": 32000,
+    "anomalous": 1235,
+    "kept": 1794
   }
 }
