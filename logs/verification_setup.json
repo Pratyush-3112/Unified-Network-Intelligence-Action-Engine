@@ -1,0 +1,47 @@
+[
+  {
+    "check": "Drive folder is writable",
+    "status": "PASS",
+    "detail": "/content/drive/MyDrive/unified_network_engine"
+  },
+  {
+    "check": "project folders exist",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "secret OPENAI_API_KEY present",
+    "status": "FAIL",
+    "detail": "found"
+  },
+  {
+    "check": "secret GITHUB_TOKEN present",
+    "status": "PASS",
+    "detail": "found"
+  },
+  {
+    "check": "secret GITHUB_REPO present",
+    "status": "PASS",
+    "detail": "found"
+  },
+  {
+    "check": "Git push works and remote matches local",
+    "status": "PASS",
+    "detail": "commit 2bb42b49"
+  },
+  {
+    "check": "OpenAI key is valid",
+    "status": "PASS",
+    "detail": "96 models visible"
+  },
+  {
+    "check": "OPENAI_MODEL chosen",
+    "status": "WARN",
+    "detail": "pick one from the list above and set OPENAI_MODEL in Block 1A"
+  },
+  {
+    "check": "prices set (needed for the spend cap)",
+    "status": "WARN",
+    "detail": "set PRICE_IN_PER_M / PRICE_OUT_PER_M in Block 1A"
+  }
+]
