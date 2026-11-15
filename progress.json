@@ -9,5 +9,13 @@
     "scanned": 32000,
     "anomalous": 1235,
     "kept": 1794
+  },
+  "cells_customers": {
+    "time": "2026-11-15 08:56:10",
+    "cells": 300
+  },
+  "verified_cells_customers": {
+    "time": "2026-11-15 08:56:10",
+    "cells": 300
   }
 }
