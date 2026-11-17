@@ -31,5 +31,13 @@
   "verified_cooper_clean": {
     "time": "2026-11-17 13:25:10",
     "rows": 62496
+  },
+  "cooper_incidents_raw": {
+    "time": "2026-11-17 13:25:19",
+    "incidents": 174
+  },
+  "verified_cooper_incidents_raw": {
+    "time": "2026-11-17 13:25:19",
+    "incidents": 174
   }
 }

@@ -1,0 +1,82 @@
+[
+  {
+    "check": "incident count usable (30 - 5000)",
+    "status": "PASS",
+    "detail": "174"
+  },
+  {
+    "check": "incident count in the target range (100 - 1500)",
+    "status": "PASS",
+    "detail": "174"
+  },
+  {
+    "check": "incident_id unique",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "cells exist",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "end >= start",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "minimum duration respected",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "within the data period",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "no overlapping incidents on one cell",
+    "status": "PASS",
+    "detail": "0 overlaps"
+  },
+  {
+    "check": "every real outage hour (CellUnavail.System) is inside an incident",
+    "status": "PASS",
+    "detail": "26 outage hours"
+  },
+  {
+    "check": "at least 3 incident types found",
+    "status": "PASS",
+    "detail": "{'access_failure': 102, 'quality_degradation': 29, 'cell_outage': 23, 'throughput_drop': 19, 'congestion': 1}"
+  },
+  {
+    "check": "access_failure only on SA cells",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "no cell is abnormal > 20% of the time",
+    "status": "PASS",
+    "detail": "worst cell Cell_7 = 16.8%"
+  },
+  {
+    "check": "not mostly night-time artefacts (< 40% start 00-05h)",
+    "status": "PASS",
+    "detail": "8%"
+  },
+  {
+    "check": "severity varies",
+    "status": "PASS",
+    "detail": "145"
+  },
+  {
+    "check": "congestion incidents have above-median load",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "quality incidents have below-median CQI",
+    "status": "PASS",
+    "detail": ""
+  }
+]
