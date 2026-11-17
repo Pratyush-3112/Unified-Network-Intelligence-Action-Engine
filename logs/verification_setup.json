@@ -27,7 +27,7 @@
   {
     "check": "Git push works and remote matches local",
     "status": "PASS",
-    "detail": "commit 819fc029"
+    "detail": "commit a06d02ba"
   },
   {
     "check": "OpenAI key is valid",

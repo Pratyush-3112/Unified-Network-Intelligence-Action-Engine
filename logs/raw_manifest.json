@@ -1,6 +1,6 @@
 {
   "source": "https://huggingface.co/datasets/AliMaatouk/TelecomTS",
-  "downloaded": "2026-11-15 08:55:35",
+  "downloaded": "2026-11-17 13:24:06",
   "files": [
     {
       "path": "anomalous/jammer/File/processed/chunked.jsonl",
