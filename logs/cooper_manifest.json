@@ -1,6 +1,6 @@
 {
   "source": "https://huggingface.co/datasets/CelfAI/COOPER",
-  "downloaded": "2026-11-17 13:25:03",
+  "downloaded": "2026-11-17 13:40:00",
   "files": {
     "anomaly/test_anomaly_labels.csv": 1.44,
     "anomaly/train_anomaly_labels.csv": 5.74,
