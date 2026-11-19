@@ -49,5 +49,14 @@
   "verified_people_fixes": {
     "time": "2026-11-19 09:59:11",
     "engineers": 12
+  },
+  "tickets_skeleton": {
+    "time": "2026-11-19 10:01:51",
+    "incidents": 386,
+    "tickets": 386
+  },
+  "verified_tickets_skeleton": {
+    "time": "2026-11-19 10:01:52",
+    "tickets": 386
   }
 }

@@ -1,0 +1,97 @@
+[
+  {
+    "check": "incident count >= 300",
+    "status": "PASS",
+    "detail": "386"
+  },
+  {
+    "check": "incident_id and ticket_id unique",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "one ticket per incident",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "cells, engineers and fixes all exist",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "closed >= opened",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "resolution_minutes in (0, 1440]",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "overall success rate 60-98%",
+    "status": "PASS",
+    "detail": "95.3%"
+  },
+  {
+    "check": "every fix matches its incident type and vendor",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "every incident has a TelecomTS record and evidence",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "TelecomTS evidence type belongs to the incident type",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "every priority label >= 3% of incidents",
+    "status": "PASS",
+    "detail": "{'Low': 0.456, 'Medium': 0.282, 'High': 0.22, 'Critical': 0.041}"
+  },
+  {
+    "check": "critical-site incidents score higher",
+    "status": "PASS",
+    "detail": "{False: 40.7, True: 55.9}"
+  },
+  {
+    "check": "more customers -> higher score (corr > 0.2)",
+    "status": "PASS",
+    "detail": "corr = 0.51"
+  },
+  {
+    "check": "live incidents are 8-30% of all",
+    "status": "PASS",
+    "detail": "20%"
+  },
+  {
+    "check": "enough specialist and non-specialist tickets (>= 25 each)",
+    "status": "PASS",
+    "detail": "88 vs 174"
+  },
+  {
+    "check": "specialists succeed more often",
+    "status": "PASS",
+    "detail": "98.9% vs 92.0%"
+  },
+  {
+    "check": "specialists resolve faster",
+    "status": "PASS",
+    "detail": "80 vs 166 min"
+  },
+  {
+    "check": "history is imperfect (best engineer picked < 50%)",
+    "status": "PASS",
+    "detail": "16.3%"
+  },
+  {
+    "check": "at least 5 fixes used on >= 5 different cells (needed for proactive optimisation)",
+    "status": "PASS",
+    "detail": "19 fixes"
+  }
+]
