@@ -39,5 +39,15 @@
   "verified_cooper_incidents_raw": {
     "time": "2026-11-19 09:58:58",
     "incidents": 386
+  },
+  "people_fixes": {
+    "time": "2026-11-19 09:59:11",
+    "customers": 84,
+    "engineers": 12,
+    "fixes": 25
+  },
+  "verified_people_fixes": {
+    "time": "2026-11-19 09:59:11",
+    "engineers": 12
   }
 }

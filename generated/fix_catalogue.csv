@@ -1,0 +1,26 @@
+fix_id,issue_type,vendor,fix_name,parameter,change_rule,root_cause,base_success
+F01,cell_outage,Any,Restart baseband unit,bbu_state,set:fault->restarted,Baseband unit fault,0.72
+F02,cell_outage,Any,Replace faulty RF module,rf_module,set:faulty->replaced,RF module hardware failure,0.85
+F03,cell_outage,Ericsson,Roll back software patch,sw_version,set:r5.2->r5.1,Faulty software patch,0.8
+F04,cell_outage,Nokia,Replace power unit,power_unit,set:degraded->replaced,Power supply failure,0.78
+F05,cell_outage,Huawei,Repair transport link,transport_link,set:down->restored,Transport link failure,0.74
+F06,congestion,Any,Increase carrier bandwidth,dl_bandwidth_mhz,bandwidth*2,Insufficient carrier capacity at peak,0.82
+F07,congestion,Any,Tune load balancing offset,mlb_offset_db,set:2->4,Uneven load between neighbouring cells,0.75
+F08,congestion,Ericsson,Activate additional NR carrier,nr_carrier_count,set:1->2,Insufficient carrier capacity at peak,0.86
+F09,congestion,Nokia,Enable carrier aggregation,ca_enabled,set:false->true,Insufficient carrier capacity at peak,0.8
+F10,congestion,Huawei,Raise admission control limit,max_rrc_users,set:300->450,Admission control limit set too low,0.68
+F11,quality_degradation,Any,Adjust electrical tilt,elec_tilt_deg,tilt+2,Overshooting coverage causing interference,0.77
+F12,quality_degradation,Any,Enable interference coordination,icic_enabled,set:false->true,Inter-cell interference,0.75
+F13,quality_degradation,Any,Retune antenna azimuth,azimuth_deg,azimuth-10,Antenna azimuth misaligned,0.72
+F14,quality_degradation,Huawei,Change PCI to remove collision,pci,pci_new,PCI collision with neighbour,0.73
+F15,quality_degradation,Any,Lower neighbour transmit power,tx_power_dbm,set:43->40,Pilot pollution from neighbour,0.7
+F16,throughput_drop,Any,Restore user-plane session profile,upf_session_profile,set:stale->reset,"Stale user-plane configuration (users connected, no data)",0.78
+F17,throughput_drop,Any,Optimise scheduler weights,scheduler_weight,set:equal->latency_aware,Scheduler favouring bulk traffic,0.72
+F18,throughput_drop,Nokia,Increase backhaul bandwidth,backhaul_mbps,set:500->1000,Backhaul link saturated,0.85
+F19,throughput_drop,Huawei,Reset transport interface,transport_if,set:fault->reset,Transport interface fault,0.66
+F20,throughput_drop,Ericsson,Fix QoS marking,qos_class,set:default->priority,QoS misconfiguration,0.79
+F21,access_failure,Any,Adjust handover threshold,a3_offset_db,set:3->2,Late handover after software upgrade,0.82
+F22,access_failure,Any,Fix neighbour relations,neighbour_list,set:incomplete->updated,Missing neighbour relation,0.78
+F23,access_failure,Any,Tune RACH access parameters,rach_target_power_dbm,set:-104->-100,Access parameters too tight,0.74
+F24,access_failure,Huawei,Tune RRC inactivity timer,rrc_inactivity_s,set:10->20,Aggressive connection release timer,0.7
+F25,access_failure,Nokia,Raise UE context capacity,max_ue_ctx,set:400->600,UE context limit reached,0.76
