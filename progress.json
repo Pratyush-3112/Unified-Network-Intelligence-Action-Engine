@@ -51,13 +51,13 @@
     "engineers": 12
   },
   "tickets_skeleton": {
-    "time": "2026-11-21 17:45:54",
-    "incidents": 386,
-    "tickets": 386
+    "time": "2026-11-21 18:04:31",
+    "incidents": 301,
+    "tickets": 301
   },
   "verified_tickets_skeleton": {
-    "time": "2026-11-21 17:45:54",
-    "tickets": 386
+    "time": "2026-11-21 18:04:31",
+    "tickets": 301
   },
   "text_done": {
     "time": "2026-11-21 17:54:12",

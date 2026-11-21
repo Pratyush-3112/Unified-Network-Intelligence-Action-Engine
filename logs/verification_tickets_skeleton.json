@@ -1,8 +1,13 @@
 [
   {
-    "check": "incident count >= 300",
+    "check": "incident count >= 200",
     "status": "PASS",
-    "detail": "386"
+    "detail": "301"
+  },
+  {
+    "check": "incident count >= 300 (comfortable for engineer statistics)",
+    "status": "PASS",
+    "detail": "301"
   },
   {
     "check": "incident_id and ticket_id unique",
@@ -32,7 +37,7 @@
   {
     "check": "overall success rate 60-98%",
     "status": "PASS",
-    "detail": "95.3%"
+    "detail": "96.3%"
   },
   {
     "check": "every fix matches its incident type and vendor",
@@ -51,18 +56,18 @@
   },
   {
     "check": "every priority label >= 3% of incidents",
-    "status": "PASS",
-    "detail": "{'Low': 0.456, 'Medium': 0.282, 'High': 0.22, 'Critical': 0.041}"
+    "status": "WARN",
+    "detail": "{'Low': 0.488, 'Medium': 0.262, 'High': 0.219, 'Critical': 0.03}"
   },
   {
     "check": "critical-site incidents score higher",
     "status": "PASS",
-    "detail": "{False: 40.7, True: 55.9}"
+    "detail": "{False: 40.7, True: 54.6}"
   },
   {
     "check": "more customers -> higher score (corr > 0.2)",
     "status": "PASS",
-    "detail": "corr = 0.51"
+    "detail": "corr = 0.50"
   },
   {
     "check": "live incidents are 8-30% of all",
@@ -72,22 +77,22 @@
   {
     "check": "enough specialist and non-specialist tickets (>= 25 each)",
     "status": "PASS",
-    "detail": "88 vs 174"
+    "detail": "73 vs 138"
   },
   {
     "check": "specialists succeed more often",
     "status": "PASS",
-    "detail": "98.9% vs 92.0%"
+    "detail": "98.6% vs 93.5%"
   },
   {
     "check": "specialists resolve faster",
     "status": "PASS",
-    "detail": "80 vs 166 min"
+    "detail": "74 vs 153 min"
   },
   {
     "check": "history is imperfect (best engineer picked < 50%)",
     "status": "PASS",
-    "detail": "16.3%"
+    "detail": "15.9%"
   },
   {
     "check": "at least 5 fixes used on >= 5 different cells (needed for proactive optimisation)",
