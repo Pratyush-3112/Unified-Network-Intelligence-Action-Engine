@@ -1,0 +1,82 @@
+[
+  {
+    "check": "every ticket has text (no gaps, no fallback)",
+    "status": "PASS",
+    "detail": "0 missing []"
+  },
+  {
+    "check": "all text comes from the LLM",
+    "status": "PASS",
+    "detail": "{'gpt-6-luna': 386}"
+  },
+  {
+    "check": "every history ticket has engineer notes",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "notes mention the changed parameter (>= 98%)",
+    "status": "PASS",
+    "detail": "100.0%"
+  },
+  {
+    "check": "live tickets have no engineer notes (held-out resolution)",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "symptom length 25-600 chars",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "symptom text >= 90% unique",
+    "status": "PASS",
+    "detail": "100%"
+  },
+  {
+    "check": "near-duplicate check: >= 60% unique after masking numbers and ids",
+    "status": "PASS",
+    "detail": "98%"
+  },
+  {
+    "check": "no opening phrase is more than 15% of tickets",
+    "status": "PASS",
+    "detail": "'cell_7: rrc and' = 1%"
+  },
+  {
+    "check": "symptom text names the cell (>= 90%)",
+    "status": "PASS",
+    "detail": "100%"
+  },
+  {
+    "check": "escalated tickets say so (>= 90%)",
+    "status": "PASS",
+    "detail": "100%"
+  },
+  {
+    "check": "successful tickets rarely say 'escalated' (<= 5%)",
+    "status": "PASS",
+    "detail": "0.0%"
+  },
+  {
+    "check": "tickets with numbers not in the facts <= 10% (LLM invented a figure)",
+    "status": "PASS",
+    "detail": "0.0% (0 tickets)"
+  },
+  {
+    "check": "complaint count matches the plan",
+    "status": "PASS",
+    "detail": "306 vs 306"
+  },
+  {
+    "check": "complaints non-empty, sentiment in [-1, 0]",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "LLM spend under the cap",
+    "status": "PASS",
+    "detail": "$0.039"
+  }
+]
