@@ -41,13 +41,13 @@
     "incidents": 386
   },
   "people_fixes": {
-    "time": "2026-11-19 09:59:11",
+    "time": "2026-11-21 17:45:47",
     "customers": 84,
     "engineers": 12,
     "fixes": 25
   },
   "verified_people_fixes": {
-    "time": "2026-11-19 09:59:11",
+    "time": "2026-11-21 17:45:47",
     "engineers": 12
   },
   "tickets_skeleton": {
