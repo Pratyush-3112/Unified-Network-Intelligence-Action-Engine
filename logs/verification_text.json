@@ -7,7 +7,7 @@
   {
     "check": "all text comes from the LLM",
     "status": "PASS",
-    "detail": "{'gpt-6-luna': 386}"
+    "detail": "{'gpt-6-luna': 301}"
   },
   {
     "check": "every history ticket has engineer notes",
@@ -42,7 +42,7 @@
   {
     "check": "no opening phrase is more than 15% of tickets",
     "status": "PASS",
-    "detail": "'cell_7: rrc and' = 1%"
+    "detail": "'cell_10 channel quality' = 2%"
   },
   {
     "check": "symptom text names the cell (>= 90%)",
@@ -67,7 +67,7 @@
   {
     "check": "complaint count matches the plan",
     "status": "PASS",
-    "detail": "306 vs 306"
+    "detail": "241 vs 241"
   },
   {
     "check": "complaints non-empty, sentiment in [-1, 0]",
@@ -75,8 +75,18 @@
     "detail": ""
   },
   {
+    "check": "no schema field names leaked into the prose",
+    "status": "PASS",
+    "detail": "0 tickets"
+  },
+  {
+    "check": "no nonsense like '-30% below normal'",
+    "status": "PASS",
+    "detail": "0 tickets"
+  },
+  {
     "check": "LLM spend under the cap",
     "status": "PASS",
-    "detail": "$0.039"
+    "detail": "$0.068"
   }
 ]

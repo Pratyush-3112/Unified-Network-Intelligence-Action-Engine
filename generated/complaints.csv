@@ -1,307 +1,242 @@
 complaint_id,incident_id,cell_id,timestamp,text,sentiment_score
-CMP-00001,INC-0094,Cell_60,2026-10-06 07:07:38.273161774,I’m paying for a connection that gives me nothing. This needs to be fixed now.,-0.89
-CMP-00002,INC-0098,Cell_32,2026-10-06 11:43:58.514402826,Everything is painfully slow right now.,-0.66
-CMP-00003,INC-0098,Cell_32,2026-10-06 11:28:45.374412359,My connection keeps struggling whenever I try to use it.,-0.66
-CMP-00004,INC-0098,Cell_32,2026-10-06 10:58:52.415854157,This has been really frustrating; pages barely load.,-0.66
-CMP-00005,INC-0133,Cell_17,2026-10-09 16:09:44.463168653,Calls and connections are failing more often than they should.,-0.73
-CMP-00006,INC-0133,Cell_17,2026-10-09 19:26:10.309191534,"I keep having trouble getting connected, which is very disruptive.",-0.73
-CMP-00007,INC-0142,Cell_17,2026-10-10 20:50:12.923826234,My connection keeps dropping when I move around.,-0.66
-CMP-00008,INC-0142,Cell_17,2026-10-10 21:18:59.996785282,Handover problems are making calls and data unreliable.,-0.66
-CMP-00009,INC-0153,Cell_54,2026-10-12 03:26:46.316142012,This congestion is making the connection awful.,-0.81
-CMP-00010,INC-0158,Cell_75,2026-10-12 18:06:19.267361605,The cell keeps going out. This is ridiculous.,-0.82
-CMP-00011,INC-0158,Cell_75,2026-10-12 17:42:23.746799538,I can’t rely on the service at all.,-0.82
-CMP-00012,INC-0158,Cell_75,2026-10-12 17:21:05.350903233,I’m fed up with these outages.,-0.82
-CMP-00013,INC-0269,Cell_35,2026-10-22 12:00:09.926892597,My service keeps dropping out.,-0.55
-CMP-00014,INC-0269,Cell_35,2026-10-22 12:09:26.915509032,The connection is cutting out and it's a pain.,-0.55
-CMP-00015,INC-0269,Cell_35,2026-10-22 12:16:03.153708541,I couldn't get a steady connection.,-0.55
-CMP-00016,INC-0289,Cell_3,2026-10-24 04:36:36.826712009,My service dropped for a bit.,-0.42
-CMP-00017,INC-0289,Cell_3,2026-10-24 04:17:06.163653445,The connection keeps going away.,-0.42
-CMP-00018,INC-0289,Cell_3,2026-10-24 05:26:36.591587968,I had trouble staying connected.,-0.42
-CMP-00019,INC-0298,Cell_27,2026-10-24 12:33:11.941857043,My connection has been really frustrating and slow.,-0.65
-CMP-00020,INC-0312,Cell_54,2026-10-26 02:32:29.118073968,My internet is crawling and this is really frustrating.,-0.83
-CMP-00021,INC-0326,Cell_48,2026-10-27 01:57:55.599471340,My connection is painfully slow.,-0.57
-CMP-00022,INC-0326,Cell_48,2026-10-27 01:47:03.178041103,Pages are taking forever to load.,-0.57
-CMP-00023,INC-0329,Cell_40,2026-10-27 05:26:19.993941819,My internet keeps slowing down.,-0.66
-CMP-00024,INC-0329,Cell_40,2026-10-27 06:15:46.555413267,This connection is frustratingly slow.,-0.66
-CMP-00025,INC-0001,Cell_13,2026-10-01 04:04:57.558934985,My connection is really slow tonight.,-0.53
-CMP-00026,INC-0001,Cell_13,2026-10-01 02:40:46.861170199,Pages keep taking ages to load.,-0.53
-CMP-00027,INC-0001,Cell_13,2026-10-01 03:17:54.211793258,This has been frustrating for hours.,-0.53
-CMP-00028,INC-0002,Cell_15,2026-10-01 01:18:23.072053022,My data is painfully slow.,-0.53
-CMP-00029,INC-0005,Cell_21,2026-10-01 00:46:43.451870767,My mobile data has been slow.,-0.37
-CMP-00030,INC-0005,Cell_21,2026-10-01 02:04:09.392464826,It is difficult to get online at the moment.,-0.37
-CMP-00031,INC-0006,Cell_43,2026-10-01 02:24:57.896446939,Data is crawling and this is getting ridiculous.,-0.67
-CMP-00032,INC-0007,Cell_44,2026-10-01 03:38:29.116094183,The service keeps dragging and I can't get anything done.,-0.77
-CMP-00033,INC-0008,Cell_56,2026-10-01 01:34:11.190162170,My internet is awful right now.,-0.65
-CMP-00034,INC-0009,Cell_59,2026-10-01 00:42:39.833150358,The connection is too slow to use.,-0.61
-CMP-00035,INC-0009,Cell_59,2026-10-01 00:57:12.865698424,I'm fed up with pages timing out.,-0.61
-CMP-00036,INC-0012,Cell_74,2026-10-01 02:24:06.492886845,My connection keeps slowing down when I need it.,-0.61
-CMP-00037,INC-0013,Cell_75,2026-10-01 01:56:24.048701535,The connection is painfully slow.,-0.87
-CMP-00038,INC-0013,Cell_75,2026-10-01 00:40:49.706377470,I can barely get anything to load.,-0.87
-CMP-00039,INC-0013,Cell_75,2026-10-01 02:28:15.870683465,This service is useless right now.,-0.87
-CMP-00040,INC-0023,Cell_24,2026-10-01 09:03:32.376584395,My connection has been a bit unreliable this morning.,-0.48
-CMP-00041,INC-0024,Cell_44,2026-10-01 08:25:57.352880916,Pages are taking longer than usual to load.,-0.34
-CMP-00042,INC-0024,Cell_44,2026-10-01 08:42:32.963360220,My connection is slower than it should be.,-0.34
-CMP-00043,INC-0024,Cell_44,2026-10-01 07:37:29.002301064,Video is buffering more than normal.,-0.34
-CMP-00044,INC-0025,Cell_58,2026-10-01 07:10:25.728930293,My downloads are slow and it's getting frustrating.,-0.69
-CMP-00045,INC-0026,Cell_75,2026-10-01 11:46:14.099478596,This connection is awful; even basic use keeps stalling.,-0.82
-CMP-00046,INC-0027,Cell_16,2026-10-01 09:41:23.889684915,My internet is a little slower than usual.,-0.33
-CMP-00047,INC-0030,Cell_6,2026-10-01 13:15:50.847565025,"My connection keeps slowing down, even when I’m only trying to do basic things.",-0.79
-CMP-00048,INC-0030,Cell_6,2026-10-01 14:15:54.699804242,This is really frustrating; everything is taking too long to load.,-0.79
-CMP-00049,INC-0032,Cell_74,2026-10-01 11:25:57.082462470,My data is crawling even though I’m connected.,-0.83
-CMP-00050,INC-0033,Cell_82,2026-10-01 09:23:44.708235476,"My connection keeps slowing down, and it is getting frustrating.",-0.52
-CMP-00051,INC-0033,Cell_82,2026-10-01 08:48:13.238679519,The service is unreliable here and makes basic browsing difficult.,-0.52
-CMP-00052,INC-0033,Cell_82,2026-10-01 10:26:06.483307722,I am tired of pages taking so long to load.,-0.52
-CMP-00053,INC-0034,Cell_39,2026-10-01 09:07:14.313649832,My connection is a bit slow right now.,-0.35
-CMP-00054,INC-0035,Cell_51,2026-10-01 11:00:37.361398847,Data is really sluggish and it's getting annoying.,-0.66
-CMP-00055,INC-0035,Cell_51,2026-10-01 10:34:45.915655910,My service keeps lagging when I try to use it.,-0.66
-CMP-00056,INC-0036,Cell_4,2026-10-01 12:57:17.264872741,"Calls and connections keep failing here, and it’s very frustrating.",-0.74
-CMP-00057,INC-0036,Cell_4,2026-10-01 10:24:57.565217650,I can’t rely on the service when it keeps dropping during connection.,-0.74
-CMP-00058,INC-0037,Cell_24,2026-10-01 16:36:24.145829443,My connection feels laggy even when the speed looks nearly normal.,-0.7
-CMP-00059,INC-0039,Cell_69,2026-10-01 12:31:20.030260334,Browsing is a little slow at the moment.,-0.39
-CMP-00060,INC-0041,Cell_63,2026-10-01 13:20:59.872662799,My connection has been pretty poor for a while—can someone take a look?,-0.62
-CMP-00061,INC-0042,Cell_70,2026-10-01 12:46:17.406479086,Things are a bit slow when I try to use the internet.,-0.38
-CMP-00062,INC-0046,Cell_49,2026-10-01 16:53:41.931064756,Could you check the connection? Downloads have been a little slow.,-0.34
-CMP-00063,INC-0046,Cell_49,2026-10-01 17:53:47.513189888,Pages are taking longer than usual to load for me.,-0.34
-CMP-00064,INC-0047,Cell_69,2026-10-01 15:43:52.057291983,The connection is painfully slow right now.,-0.73
-CMP-00065,INC-0048,Cell_75,2026-10-01 20:19:17.768674680,This is really frustrating—my internet keeps crawling.,-0.67
-CMP-00066,INC-0050,Cell_4,2026-10-01 20:24:57.185467554,My calls keep failing when I move around. This needs fixing.,-0.76
-CMP-00067,INC-0052,Cell_13,2026-10-01 18:43:54.170941994,My calls keep dropping when I move around.,-0.41
-CMP-00068,INC-0053,Cell_24,2026-10-01 19:56:19.125925564,My internet has been crawling all evening.,-0.64
-CMP-00069,INC-0053,Cell_24,2026-10-01 19:34:37.950895044,Videos keep buffering even on a good signal.,-0.64
-CMP-00070,INC-0053,Cell_24,2026-10-01 18:34:14.466873247,This is getting really frustrating; pages barely load.,-0.64
-CMP-00071,INC-0054,Cell_40,2026-10-02 00:02:31.952884176,My connection is painfully slow.,-0.75
-CMP-00072,INC-0054,Cell_40,2026-10-02 00:30:01.602381412,I can barely get anything to load.,-0.75
-CMP-00073,INC-0054,Cell_40,2026-10-02 00:31:56.757469876,This service is awful right now; nothing works properly.,-0.75
-CMP-00074,INC-0055,Cell_4,2026-10-01 23:22:12.269663919,My calls keep cutting out when I move around.,-0.68
-CMP-00075,INC-0055,Cell_4,2026-10-02 01:18:25.225194185,This is really annoying; I keep losing my connection.,-0.68
-CMP-00076,INC-0056,Cell_3,2026-10-02 02:06:13.951974585,My connection keeps getting choppy.,-0.69
-CMP-00077,INC-0058,Cell_46,2026-10-02 05:02:58.657134054,Net is so slow I can't get anything done.,-0.87
-CMP-00078,INC-0058,Cell_46,2026-10-02 05:09:10.053648491,"This is ridiculous, the connection keeps dragging.",-0.87
-CMP-00079,INC-0061,Cell_7,2026-10-02 16:14:24.106911339,My calls keep dropping and I can barely stay connected.,-0.85
-CMP-00080,INC-0062,Cell_67,2026-10-02 18:31:18.899090472,Things keep buffering even when the signal looks fine.,-0.61
-CMP-00081,INC-0063,Cell_46,2026-10-03 08:21:54.338756597,My connection is painfully slow right when I need it.,-0.87
-CMP-00082,INC-0063,Cell_46,2026-10-03 07:42:44.290360531,Everything keeps stalling and I can't get anything done.,-0.87
-CMP-00083,INC-0063,Cell_46,2026-10-03 08:01:44.401033338,This service is useless at the moment; pages won't load.,-0.87
-CMP-00084,INC-0064,Cell_47,2026-10-03 06:36:35.586857099,The connection is crawling and I'm fed up with it.,-0.78
-CMP-00085,INC-0066,Cell_69,2026-10-03 10:18:59.677323111,I have no usable internet at all.,-0.88
-CMP-00086,INC-0066,Cell_69,2026-10-03 09:07:28.196069473,"Nothing loads, this is absolutely ridiculous.",-0.88
-CMP-00087,INC-0066,Cell_69,2026-10-03 09:32:22.273033848,I've tried everything and the connection is still dead slow.,-0.88
-CMP-00088,INC-0067,Cell_13,2026-10-03 12:28:08.801962740,My calls keep cutting out when I move around.,-0.7
-CMP-00089,INC-0067,Cell_13,2026-10-03 12:39:52.984005744,I keep getting kicked off when trying to connect.,-0.7
-CMP-00090,INC-0067,Cell_13,2026-10-03 15:15:44.568357107,The connection is unreliable and it's getting frustrating.,-0.7
-CMP-00091,INC-0072,Cell_16,2026-10-04 13:29:25.864143028,My calls keep failing when I try to connect.,-0.49
-CMP-00092,INC-0074,Cell_4,2026-10-04 19:22:06.431041870,I'm having trouble staying connected when I move around.,-0.5
-CMP-00093,INC-0075,Cell_70,2026-10-04 19:53:20.780014363,My internet has been unreliable and pages take too long to load.,-0.53
-CMP-00094,INC-0077,Cell_7,2026-10-05 09:10:33.724155505,My connection drops when I move between areas.,-0.69
-CMP-00095,INC-0077,Cell_7,2026-10-05 09:19:36.898436686,"Calls are not connecting reliably, and it's getting frustrating.",-0.69
-CMP-00096,INC-0077,Cell_7,2026-10-05 07:34:00.593226834,The service keeps cutting out while I'm out and about.,-0.69
-CMP-00097,INC-0078,Cell_4,2026-10-05 12:10:50.922114981,My connection keeps dropping out.,-0.37
-CMP-00098,INC-0081,Cell_14,2026-10-05 19:15:44.170466470,My connection is really slow this evening.,-0.59
-CMP-00099,INC-0083,Cell_59,2026-10-05 18:08:56.501227480,Things are taking longer than usual to load.,-0.51
-CMP-00100,INC-0083,Cell_59,2026-10-05 20:28:21.504869178,My connection keeps feeling slow.,-0.51
-CMP-00101,INC-0083,Cell_59,2026-10-05 17:59:05.434709441,This is getting frustrating; browsing is sluggish.,-0.51
-CMP-00102,INC-0087,Cell_24,2026-10-05 18:13:22.017373460,My data is barely working even though I have a connection.,-0.63
-CMP-00103,INC-0089,Cell_29,2026-10-06 01:20:07.103656429,The signal is awful here and nothing loads properly.,-0.75
-CMP-00104,INC-0091,Cell_43,2026-10-06 05:18:15.408210003,My connection is painfully slow right now.,-0.81
-CMP-00105,INC-0091,Cell_43,2026-10-06 06:57:06.477910689,Pages are taking forever to load.,-0.81
-CMP-00106,INC-0091,Cell_43,2026-10-06 06:36:39.152430716,I can barely use the internet here; this is really frustrating.,-0.81
-CMP-00107,INC-0092,Cell_16,2026-10-06 09:21:19.481120546,My connection keeps interrupting when I move around.,-0.35
-CMP-00108,INC-0095,Cell_74,2026-10-06 10:26:40.721524583,"This is ridiculous, everything is crawling.",-0.87
-CMP-00109,INC-0097,Cell_6,2026-10-06 08:45:58.778540102,My internet has been slower than usual.,-0.53
-CMP-00110,INC-0103,Cell_70,2026-10-06 18:32:08.829674507,My connection has been unreliable this evening.,-0.47
-CMP-00111,INC-0104,Cell_75,2026-10-06 17:42:55.878991716,My data service is slower than usual.,-0.4
-CMP-00112,INC-0104,Cell_75,2026-10-06 21:27:48.370107525,Could you please look into the reduced speeds?,-0.4
-CMP-00113,INC-0105,Cell_7,2026-10-06 23:13:07.624066330,My connection keeps failing when I try to use it.,-0.88
-CMP-00114,INC-0105,Cell_7,2026-10-07 00:45:38.650499829,Calls and data are dropping again. This is really frustrating.,-0.88
-CMP-00115,INC-0105,Cell_7,2026-10-06 20:22:57.463131117,Please fix this; I can't rely on the service.,-0.88
-CMP-00116,INC-0107,Cell_77,2026-10-07 02:12:09.288175415,My service has been poor tonight and is hard to use.,-0.64
-CMP-00117,INC-0108,Cell_46,2026-10-07 04:09:49.189601762,Things are crawling right now—please sort it out.,-0.73
-CMP-00118,INC-0110,Cell_58,2026-10-07 07:58:40.903759398,My data is slower than it should be.,-0.46
-CMP-00119,INC-0110,Cell_58,2026-10-07 08:06:32.555070417,Please address the slow speeds; this is affecting my use of the service.,-0.46
-CMP-00120,INC-0111,Cell_79,2026-10-07 08:40:32.327032464,The connection is painfully slow at the moment.,-0.57
-CMP-00121,INC-0113,Cell_10,2026-10-07 10:11:14.486601349,My service has been really poor and it’s hard to use my connection.,-0.75
-CMP-00122,INC-0114,Cell_6,2026-10-07 11:21:47.978373769,My connection has been slow and pages are taking too long to load.,-0.6
-CMP-00123,INC-0119,Cell_39,2026-10-07 16:36:28.046014304,The connection is awful and I can barely get anything done.,-0.85
-CMP-00124,INC-0120,Cell_73,2026-10-07 16:29:37.416972567,My internet is a bit slow today.,-0.32
-CMP-00125,INC-0120,Cell_73,2026-10-07 16:09:27.210649965,Things are taking longer to load than usual.,-0.32
-CMP-00126,INC-0121,Cell_57,2026-10-07 16:42:13.591871168,My internet is slow right now.,-0.41
-CMP-00127,INC-0121,Cell_57,2026-10-07 15:56:21.447707960,Pages take a while to load.,-0.41
-CMP-00128,INC-0121,Cell_57,2026-10-07 16:10:32.963731745,The connection is not great at the moment.,-0.41
-CMP-00129,INC-0122,Cell_27,2026-10-08 04:48:24.678106999,My connection is really slow tonight.,-0.58
-CMP-00130,INC-0126,Cell_7,2026-10-08 18:40:25.430608956,My calls keep failing when I try to connect. Please sort this out.,-0.75
-CMP-00131,INC-0127,Cell_83,2026-10-08 19:43:58.668464276,My connection has been really poor today.,-0.45
-CMP-00132,INC-0131,Cell_47,2026-10-09 08:13:08.201426264,Everything is painfully slow right now. This needs fixing.,-0.78
-CMP-00133,INC-0131,Cell_47,2026-10-09 06:28:05.389730873,I can barely use my connection. Not acceptable.,-0.78
-CMP-00134,INC-0134,Cell_61,2026-10-09 22:12:24.820600178,My connection has been really slow tonight.,-0.56
-CMP-00135,INC-0135,Cell_77,2026-10-09 23:36:04.730582652,The service keeps dropping in and out and I can barely get anything done.,-0.78
-CMP-00136,INC-0136,Cell_23,2026-10-10 00:10:06.017115826,My service keeps cutting out and it’s getting really frustrating.,-0.73
-CMP-00137,INC-0139,Cell_43,2026-10-10 06:40:10.590893688,The connection is painfully slow and nothing loads properly.,-0.87
-CMP-00138,INC-0139,Cell_43,2026-10-10 06:30:00.257212104,I can’t get reliable service when I need it. This is unacceptable.,-0.87
-CMP-00139,INC-0139,Cell_43,2026-10-10 05:52:57.936787774,This has been a terrible experience; my data is barely working.,-0.87
-CMP-00140,INC-0144,Cell_6,2026-10-11 02:25:36.978682943,My data is far too slow to use. This is ridiculous.,-0.6
-CMP-00141,INC-0144,Cell_6,2026-10-11 02:34:34.822403043,I’m fed up with how badly the connection is working.,-0.6
-CMP-00142,INC-0144,Cell_6,2026-10-11 03:56:37.400584004,The service is awful right now; pages barely load.,-0.6
-CMP-00143,INC-0145,Cell_81,2026-10-11 06:08:52.942712295,"My connection is painfully slow this morning, and nothing is loading properly.",-0.8
-CMP-00144,INC-0146,Cell_66,2026-10-11 13:33:18.129573622,"Everything keeps buffering, this is getting really frustrating.",-0.85
-CMP-00145,INC-0146,Cell_66,2026-10-11 11:56:31.973249298,My calls and data are both awful around here.,-0.85
-CMP-00146,INC-0146,Cell_66,2026-10-11 13:46:09.022747795,I can barely use the connection today; please sort it out.,-0.85
-CMP-00147,INC-0147,Cell_17,2026-10-11 23:02:17.966705382,My connection keeps dropping when I move around.,-0.72
-CMP-00148,INC-0151,Cell_73,2026-10-11 22:52:29.646996297,"Service keeps cutting out here, and it's extremely disruptive.",-0.67
-CMP-00149,INC-0152,Cell_47,2026-10-12 02:07:56.354368457,The internet is crawling again and I can't get anything done.,-0.8
-CMP-00150,INC-0154,Cell_6,2026-10-12 11:35:55.498811227,My connection keeps dropping out.,-0.65
-CMP-00151,INC-0154,Cell_6,2026-10-12 11:08:05.915696293,"I keep having to reconnect, this is really annoying.",-0.65
-CMP-00152,INC-0155,Cell_53,2026-10-12 15:34:00.664582785,My data has been a bit unreliable today.,-0.35
-CMP-00153,INC-0156,Cell_17,2026-10-12 18:35:39.228692662,My connection keeps failing when I try to get online. This is really frustrating.,-0.77
-CMP-00154,INC-0157,Cell_24,2026-10-12 17:13:02.503783114,My service keeps dropping out.,-0.61
-CMP-00155,INC-0157,Cell_24,2026-10-12 18:27:13.566926768,I can't get a steady connection here.,-0.61
-CMP-00156,INC-0157,Cell_24,2026-10-12 17:05:24.121948535,This outage is getting annoying.,-0.61
-CMP-00157,INC-0160,Cell_79,2026-10-12 21:15:30.350878820,My connection has been a bit unreliable.,-0.47
-CMP-00158,INC-0161,Cell_9,2026-10-12 22:19:19.371567503,The connection is barely usable and nothing seems to fix it.,-0.77
-CMP-00159,INC-0163,Cell_63,2026-10-13 01:44:00.192970377,My connection has been slow and patchy.,-0.53
-CMP-00160,INC-0164,Cell_46,2026-10-13 06:07:47.893337879,"The service is painfully slow, and I can't get anything done.",-0.87
-CMP-00161,INC-0166,Cell_6,2026-10-13 08:08:47.053198002,My data is slower than usual and it's making things difficult.,-0.61
-CMP-00162,INC-0168,Cell_75,2026-10-13 10:29:37.855696247,My connection keeps cutting out. Please get this fixed.,-0.82
-CMP-00163,INC-0169,Cell_23,2026-10-13 11:17:25.553384691,My service has been unreliable and pages take ages to load.,-0.67
-CMP-00164,INC-0173,Cell_7,2026-10-13 15:54:41.474179162,Calls and connections keep failing while I'm moving around. This is getting really annoying.,-0.85
-CMP-00165,INC-0174,Cell_71,2026-10-13 17:59:03.226115458,My connection has been a bit rough lately.,-0.46
-CMP-00166,INC-0174,Cell_71,2026-10-13 16:45:38.396636991,Pages are loading slowly and it's getting irritating.,-0.46
-CMP-00167,INC-0175,Cell_6,2026-10-13 17:21:45.445717105,My downloads are slower than usual and it's annoying.,-0.49
-CMP-00168,INC-0180,Cell_81,2026-10-14 01:33:07.573746756,My connection is crawling again. This is getting really frustrating.,-0.82
-CMP-00169,INC-0180,Cell_81,2026-10-14 02:11:41.362235606,I can barely load anything here. Please sort this out.,-0.82
-CMP-00170,INC-0181,Cell_23,2026-10-14 08:58:08.757010180,This connection is awful and I can't get anything done.,-0.9
-CMP-00171,INC-0183,Cell_6,2026-10-14 10:56:48.334233707,"Things are slower than usual, especially when loading pages.",-0.61
-CMP-00172,INC-0183,Cell_6,2026-10-14 09:12:15.508547602,My connection has been lagging and it's getting annoying.,-0.61
-CMP-00173,INC-0186,Cell_13,2026-10-14 17:09:35.307967352,The service is slower than it should be. Please fix this.,-0.84
-CMP-00174,INC-0187,Cell_7,2026-10-14 15:51:47.782292896,"My connection keeps dropping when I move around, and it's getting annoying.",-0.39
-CMP-00175,INC-0192,Cell_73,2026-10-15 19:17:58.011888128,My service keeps cutting out. This is really frustrating.,-0.82
-CMP-00176,INC-0193,Cell_43,2026-10-16 01:36:29.449407499,"My internet has been really slow tonight, and it's making it hard to get anything done.",-0.59
-CMP-00177,INC-0194,Cell_81,2026-10-16 01:45:32.071119067,My connection has been a bit unreliable tonight.,-0.43
-CMP-00178,INC-0194,Cell_81,2026-10-16 00:13:11.613019582,Pages are taking longer than usual to load.,-0.43
-CMP-00179,INC-0195,Cell_77,2026-10-16 04:31:39.981496627,This keeps slowing down when I need it most. Please sort it out.,-0.78
-CMP-00180,INC-0198,Cell_6,2026-10-16 18:53:47.365382780,My connection keeps dropping when I move around.,-0.36
-CMP-00181,INC-0201,Cell_4,2026-10-17 06:05:50.070581972,My data is really slow and keeps getting worse.,-0.68
-CMP-00182,INC-0202,Cell_35,2026-10-17 11:53:07.476160250,My internet is crawling even though I still have a connection.,-0.44
-CMP-00183,INC-0203,Cell_14,2026-10-17 15:14:05.581497603,My calls keep cutting out when I travel through the area.,-0.48
-CMP-00184,INC-0203,Cell_14,2026-10-17 12:55:35.299337154,"It takes ages to connect, and sometimes it fails.",-0.48
-CMP-00185,INC-0203,Cell_14,2026-10-17 15:26:35.321516990,My service keeps dropping and it's getting frustrating.,-0.48
-CMP-00186,INC-0204,Cell_35,2026-10-17 13:10:30.875976341,My connection is a bit slower than usual.,-0.33
-CMP-00187,INC-0205,Cell_7,2026-10-17 15:39:43.351285652,"My connection keeps dropping, which is really annoying.",-0.56
-CMP-00188,INC-0207,Cell_46,2026-10-18 06:46:20.779507900,The service has been slow and unreliable here.,-0.51
-CMP-00189,INC-0207,Cell_46,2026-10-18 04:37:49.212925768,I'm fed up with how badly my data is working.,-0.51
-CMP-00190,INC-0209,Cell_6,2026-10-18 13:59:52.561639412,My calls keep failing when I try to connect.,-0.67
-CMP-00191,INC-0211,Cell_20,2026-10-18 18:07:32.824101691,My connection has been a bit patchy today.,-0.39
-CMP-00192,INC-0213,Cell_64,2026-10-18 18:35:13.687969322,Things are really slow here right now.,-0.5
-CMP-00193,INC-0217,Cell_15,2026-10-18 22:59:53.471204928,"My data barely works, this is ridiculous.",-0.83
-CMP-00194,INC-0217,Cell_15,2026-10-18 22:54:13.772511816,I can't get anything to load. Fix this already.,-0.83
-CMP-00195,INC-0217,Cell_15,2026-10-18 22:16:42.811252667,I've had enough of this useless connection.,-0.83
-CMP-00196,INC-0221,Cell_12,2026-10-19 13:04:31.191889101,My connection has been slower than usual today.,-0.31
-CMP-00197,INC-0224,Cell_20,2026-10-19 22:25:54.469944389,My data keeps slowing down and it's getting frustrating.,-0.4
-CMP-00198,INC-0226,Cell_45,2026-10-20 01:27:08.677119831,The service has been really sluggish when I need it.,-0.66
-CMP-00199,INC-0226,Cell_45,2026-10-20 02:27:00.421926451,Why is my connection so slow? This is getting old.,-0.66
-CMP-00200,INC-0226,Cell_45,2026-10-20 01:24:58.925894599,I can barely get anything done online right now.,-0.66
-CMP-00201,INC-0227,Cell_46,2026-10-20 05:55:40.579240306,My connection has been awful for hours.,-0.87
-CMP-00202,INC-0227,Cell_46,2026-10-20 06:26:18.915684571,"This is ridiculous, everything takes forever to load.",-0.87
-CMP-00203,INC-0230,Cell_75,2026-10-20 14:05:11.588964825,Things have been slow and it's really frustrating.,-0.37
-CMP-00204,INC-0232,Cell_64,2026-10-20 15:23:45.876800201,My connection has been really slow since midday.,-0.58
-CMP-00205,INC-0232,Cell_64,2026-10-20 14:57:40.656484647,Calls and browsing keep getting interrupted.,-0.58
-CMP-00206,INC-0237,Cell_67,2026-10-20 16:23:33.886326932,The service is awful and nothing is loading properly.,-0.77
-CMP-00207,INC-0237,Cell_67,2026-10-20 16:51:37.769115596,This connection keeps failing when I need it.,-0.77
-CMP-00208,INC-0241,Cell_8,2026-10-20 20:27:30.336699537,My connection has been really sluggish this evening.,-0.67
-CMP-00209,INC-0242,Cell_51,2026-10-20 22:17:56.777768794,Pages are taking longer to load than usual.,-0.45
-CMP-00210,INC-0242,Cell_51,2026-10-20 21:01:22.866958789,The connection feels a bit slow around this time.,-0.45
-CMP-00211,INC-0245,Cell_31,2026-10-20 22:26:14.147543677,My service has been pretty frustrating tonight; pages keep lagging.,-0.6
-CMP-00212,INC-0247,Cell_14,2026-10-20 23:20:08.387537792,My connection is slower than I expected tonight.,-0.34
-CMP-00213,INC-0247,Cell_14,2026-10-21 01:32:38.123949712,Some pages are taking a while to open.,-0.34
-CMP-00214,INC-0247,Cell_14,2026-10-21 01:43:16.651678511,It is a little frustrating when things load slowly.,-0.34
-CMP-00215,INC-0248,Cell_31,2026-10-21 08:14:08.457563269,My downloads are crawling and the connection feels awful.,-0.78
-CMP-00216,INC-0251,Cell_6,2026-10-21 08:26:12.426703504,My internet is painfully slow this morning.,-0.85
-CMP-00217,INC-0251,Cell_6,2026-10-21 09:22:58.634842894,Pages keep taking ages to load. This is really frustrating.,-0.85
-CMP-00218,INC-0251,Cell_6,2026-10-21 08:21:23.253595404,I can barely use my connection right now; please sort this out.,-0.85
-CMP-00219,INC-0252,Cell_20,2026-10-21 10:09:37.937380096,My connection is a bit slow and pages are taking longer to load.,-0.36
-CMP-00220,INC-0255,Cell_32,2026-10-21 11:05:44.732007160,My connection keeps crawling and I can't get anything done.,-0.71
-CMP-00221,INC-0255,Cell_32,2026-10-21 11:42:36.069352473,This service is awful right now. Everything is slow and unreliable.,-0.71
-CMP-00222,INC-0260,Cell_46,2026-10-21 14:23:24.522145141,My signal seems off and the connection keeps acting up.,-0.44
-CMP-00223,INC-0260,Cell_46,2026-10-21 13:18:01.923000701,This is getting annoying; the connection quality is poor.,-0.44
-CMP-00224,INC-0260,Cell_46,2026-10-21 13:26:31.721408412,I keep having trouble staying connected properly.,-0.44
-CMP-00225,INC-0261,Cell_6,2026-10-21 13:15:21.142856770,My internet is running slower than usual.,-0.39
-CMP-00226,INC-0261,Cell_6,2026-10-21 15:06:41.561022483,Pages are taking a while to load today.,-0.39
-CMP-00227,INC-0261,Cell_6,2026-10-21 14:20:45.445503754,The connection is frustratingly slow right now.,-0.39
-CMP-00228,INC-0262,Cell_12,2026-10-21 15:31:26.353257910,My connection has been patchy and pages are taking too long to load.,-0.63
-CMP-00229,INC-0264,Cell_6,2026-10-21 23:03:46.511414365,Calls and connections have been dropping more than usual; please check what's going on.,-0.44
-CMP-00230,INC-0265,Cell_15,2026-10-21 23:40:46.967469737,I keep getting kicked off when moving around. This is really frustrating.,-0.88
-CMP-00231,INC-0265,Cell_15,2026-10-22 01:23:14.676744517,Handover problems again—my connection keeps failing when I need it.,-0.88
-CMP-00232,INC-0270,Cell_80,2026-10-22 13:11:15.864836852,My service briefly dropped out today.,-0.42
-CMP-00233,INC-0272,Cell_84,2026-10-22 20:45:58.665503477,My connection has been slow and keeps acting up.,-0.45
-CMP-00234,INC-0272,Cell_84,2026-10-22 19:10:40.044313941,Pages are taking ages to load tonight.,-0.45
-CMP-00235,INC-0272,Cell_84,2026-10-22 19:23:58.974534340,This service is frustrating when it slows down like this.,-0.45
-CMP-00236,INC-0273,Cell_14,2026-10-23 00:01:41.931238137,My internet is crawling tonight.,-0.74
-CMP-00237,INC-0273,Cell_14,2026-10-23 01:27:05.905806918,Pages keep taking ages to load.,-0.74
-CMP-00238,INC-0273,Cell_14,2026-10-22 23:32:44.570659617,This connection is really frustrating right now.,-0.74
-CMP-00239,INC-0275,Cell_36,2026-10-23 00:13:45.545718154,My service dropped out and it took a while to come back.,-0.59
-CMP-00240,INC-0276,Cell_7,2026-10-22 23:21:07.575313072,My calls keep dropping when I move around.,-0.62
-CMP-00241,INC-0277,Cell_40,2026-10-23 04:52:35.151301634,The connection slows down when I need it most.,-0.69
-CMP-00242,INC-0277,Cell_40,2026-10-23 04:50:46.564868518,I'm paying for service that keeps dragging.,-0.69
-CMP-00243,INC-0279,Cell_81,2026-10-23 06:21:43.347303607,This is awful—everything crawls when the cell gets busy.,-0.87
-CMP-00244,INC-0280,Cell_7,2026-10-23 07:37:31.351453463,My connection keeps cutting out.,-0.59
-CMP-00245,INC-0284,Cell_20,2026-10-23 17:25:18.643873630,"My connection keeps struggling, and this is getting frustrating.",-0.55
-CMP-00246,INC-0285,Cell_27,2026-10-24 00:13:35.347890127,The service is awful and keeps letting me down.,-0.82
-CMP-00247,INC-0288,Cell_1,2026-10-24 02:28:24.315980738,My service dropped out for a bit and it was annoying.,-0.42
-CMP-00248,INC-0288,Cell_1,2026-10-24 02:07:34.334771434,The connection cut out and interrupted what I was doing.,-0.42
-CMP-00249,INC-0288,Cell_1,2026-10-24 01:47:39.788155226,I had a short outage; please keep an eye on it.,-0.42
-CMP-00250,INC-0299,Cell_25,2026-10-24 18:20:09.098904044,"My connection has been a bit unreliable, and pages are slow to load.",-0.34
-CMP-00251,INC-0301,Cell_31,2026-10-25 01:34:32.381701812,My service is awful right now; even basic things barely load.,-0.69
-CMP-00252,INC-0303,Cell_2,2026-10-25 07:18:31.165922290,"Everything is so slow, and I can barely get anything to load.",-0.72
-CMP-00253,INC-0305,Cell_46,2026-10-25 06:32:42.372658914,This is ridiculous—my connection is painfully slow and keeps getting in the way.,-0.87
-CMP-00254,INC-0307,Cell_22,2026-10-25 12:45:35.242318660,My connection is really slow right now.,-0.51
-CMP-00255,INC-0309,Cell_14,2026-10-25 16:18:45.549635486,Calls keep dropping when I move around.,-0.45
-CMP-00256,INC-0309,Cell_14,2026-10-25 15:24:41.527901222,Getting connected is taking too long.,-0.45
-CMP-00257,INC-0309,Cell_14,2026-10-25 13:47:44.072048510,My connection keeps failing when I switch areas.,-0.45
-CMP-00258,INC-0313,Cell_7,2026-10-26 03:15:12.276317895,My data is painfully slow and barely usable.,-0.75
-CMP-00259,INC-0314,Cell_43,2026-10-26 06:47:13.593953449,This service is so slow it’s useless right now.,-0.87
-CMP-00260,INC-0321,Cell_14,2026-10-26 18:50:43.226844941,My connection has been pretty slow tonight.,-0.4
-CMP-00261,INC-0321,Cell_14,2026-10-26 18:26:26.680716819,Pages are taking longer than usual to load.,-0.4
-CMP-00262,INC-0321,Cell_14,2026-10-26 18:09:13.392545202,Could you look into the slow service?,-0.4
-CMP-00263,INC-0322,Cell_10,2026-10-26 20:28:18.548820162,"This is still rubbish, nothing loads properly.",-0.83
-CMP-00264,INC-0323,Cell_26,2026-10-26 21:22:30.141337770,My service feels a bit worse than usual.,-0.34
-CMP-00265,INC-0324,Cell_14,2026-10-26 23:41:15.445220446,The connection is too slow right now.,-0.4
-CMP-00266,INC-0324,Cell_14,2026-10-26 23:51:48.604114335,I'm having trouble getting things to load.,-0.4
-CMP-00267,INC-0325,Cell_33,2026-10-27 01:20:01.289499642,This service is awful and I can't use it properly.,-0.89
-CMP-00268,INC-0330,Cell_29,2026-10-27 12:05:33.062796137,My connection has been really unreliable this morning.,-0.66
-CMP-00269,INC-0333,Cell_82,2026-10-27 10:11:24.614293154,Everything is taking ages to load on my connection.,-0.71
-CMP-00270,INC-0334,Cell_17,2026-10-27 10:48:39.364619929,I keep failing to connect and this is getting frustrating.,-0.88
-CMP-00271,INC-0334,Cell_17,2026-10-27 12:11:45.705208915,My connection drops when I try to move around.,-0.88
-CMP-00272,INC-0342,Cell_8,2026-10-27 19:00:45.550618017,My connection keeps failing when I try to get online.,-0.33
-CMP-00273,INC-0346,Cell_13,2026-10-28 03:07:24.122839047,Things are a bit slow on my connection.,-0.37
-CMP-00274,INC-0346,Cell_13,2026-10-28 03:05:46.026533998,Pages are taking longer than usual to load.,-0.37
-CMP-00275,INC-0347,Cell_2,2026-10-28 06:21:46.662975261,My internet is really slow right now.,-0.58
-CMP-00276,INC-0350,Cell_6,2026-10-28 08:29:55.704537260,My connection feels slower than it should be.,-0.65
-CMP-00277,INC-0351,Cell_41,2026-10-28 09:53:40.146689512,My service has been awful today. Pages barely load and I’m fed up with it.,-0.88
-CMP-00278,INC-0352,Cell_32,2026-10-28 12:28:59.494942003,"The connection is slower than expected, and I need this service to work reliably.",-0.72
-CMP-00279,INC-0357,Cell_8,2026-10-28 15:47:54.828806883,My calls keep failing to connect. This is getting really frustrating.,-0.54
-CMP-00280,INC-0359,Cell_18,2026-10-29 11:18:07.719299675,My connection keeps failing when I try to get online. This is really annoying.,-0.8
-CMP-00281,INC-0360,Cell_22,2026-10-29 11:20:05.534978905,Things are a bit slower than usual right now.,-0.34
-CMP-00282,INC-0361,Cell_7,2026-10-29 16:55:43.963731251,"I keep failing to connect, and handovers are dropping me. This is really frustrating.",-0.82
-CMP-00283,INC-0361,Cell_7,2026-10-29 17:20:15.050677045,Service is awful right now—I can't stay connected long enough to use it.,-0.82
-CMP-00284,INC-0363,Cell_18,2026-10-29 21:29:19.897102449,My connection quality is bad and pages keep struggling to load. This needs sorting out.,-0.73
-CMP-00285,INC-0365,Cell_4,2026-10-29 23:39:13.108194756,Can't get a connection reliably. Please fix this.,-0.64
-CMP-00286,INC-0365,Cell_4,2026-10-30 02:16:59.271975181,Handover keeps failing and my service is frustrating.,-0.64
-CMP-00287,INC-0365,Cell_4,2026-10-30 00:26:06.356819177,Connection problems again. This is getting annoying.,-0.64
-CMP-00288,INC-0366,Cell_43,2026-10-30 06:48:31.627237880,This is painfully slow and I can barely use the connection.,-0.87
-CMP-00289,INC-0366,Cell_43,2026-10-30 05:52:12.718724218,My service keeps crawling. Get this fixed already.,-0.87
-CMP-00290,INC-0366,Cell_43,2026-10-30 07:00:08.989124705,The connection is useless right now—nothing loads properly.,-0.87
-CMP-00291,INC-0367,Cell_22,2026-10-30 13:32:59.926144355,Things are a bit slow at the moment; hope it improves soon.,-0.49
-CMP-00292,INC-0372,Cell_36,2026-10-30 21:15:30.716402162,My connection is slower than usual.,-0.34
-CMP-00293,INC-0372,Cell_36,2026-10-30 22:53:07.630153234,Pages are taking a while to load.,-0.34
-CMP-00294,INC-0373,Cell_16,2026-10-31 05:57:39.386810832,Everything is crawling on my phone.,-0.68
-CMP-00295,INC-0373,Cell_16,2026-10-31 03:47:53.248292188,This is really frustrating; I can barely get anything to load.,-0.68
-CMP-00296,INC-0374,Cell_47,2026-10-31 05:13:36.896648352,This service is awful right now and nothing is loading.,-0.87
-CMP-00297,INC-0375,Cell_4,2026-10-31 06:39:39.879170276,My internet keeps slowing down and it's getting annoying.,-0.72
-CMP-00298,INC-0375,Cell_4,2026-10-31 06:34:55.150363587,I can't get things to load properly. This is really frustrating.,-0.72
-CMP-00299,INC-0375,Cell_4,2026-10-31 06:51:32.772799455,"The connection is so bad right now, what's going on?",-0.72
-CMP-00300,INC-0382,Cell_59,2026-10-31 16:30:27.975660583,My connection is slower than usual this afternoon.,-0.56
-CMP-00301,INC-0382,Cell_59,2026-10-31 17:27:19.194305614,"Pages are taking a long time to load, even though my signal looks fine.",-0.56
-CMP-00302,INC-0383,Cell_23,2026-10-31 16:44:06.130938669,Things are a little slower than usual on my connection.,-0.4
-CMP-00303,INC-0018,Cell_84,2026-10-01 04:30:18.602671949,Browsing is really slow around this time.,-0.62
-CMP-00304,INC-0167,Cell_73,2026-10-13 08:31:48.778208392,My service keeps dropping out.,-0.82
-CMP-00305,INC-0167,Cell_73,2026-10-13 09:25:33.270158131,"This is really frustrating, the cell keeps going down.",-0.82
-CMP-00306,INC-0381,Cell_38,2026-10-31 13:17:33.432476349,My internet has stopped working.,-0.8
+CMP-00001,INC-0076,Cell_79,2026-10-11 07:08:43.765504578,This is awful—my connection is barely usable.,-0.83
+CMP-00002,INC-0116,Cell_52,2026-10-16 15:43:58.514402826,My internet has been slower than usual this afternoon.,-0.35
+CMP-00003,INC-0119,Cell_75,2026-10-16 17:39:43.691829514,The service keeps cutting out and it's extremely frustrating.,-0.82
+CMP-00004,INC-0119,Cell_75,2026-10-16 17:27:20.269988309,I couldn't stay connected when I needed to. This is unacceptable.,-0.82
+CMP-00005,INC-0119,Cell_75,2026-10-16 17:17:21.976110866,I've had enough of these outages—please fix this properly.,-0.82
+CMP-00006,INC-0151,Cell_65,2026-10-20 06:30:06.055803983,"My connection is much too slow, and this is really frustrating.",-0.76
+CMP-00007,INC-0154,Cell_4,2026-10-20 18:50:12.923826234,My connection keeps failing when I try to get online.,-0.42
+CMP-00008,INC-0154,Cell_4,2026-10-20 19:18:59.996785282,Calls and connections have been a bit unreliable lately.,-0.42
+CMP-00009,INC-0191,Cell_32,2026-10-25 08:14:42.817971051,My connection has been really poor this morning.,-0.77
+CMP-00010,INC-0202,Cell_35,2026-10-26 11:32:53.527166224,My service keeps cutting out.,-0.55
+CMP-00011,INC-0212,Cell_10,2026-10-27 09:08:47.568069800,My signal is awful and keeps dropping.,-0.87
+CMP-00012,INC-0222,Cell_3,2026-10-28 04:21:05.350903233,My service dropped out for a bit.,-0.42
+CMP-00013,INC-0222,Cell_3,2026-10-28 05:17:37.774565223,The connection has been unreliable today.,-0.42
+CMP-00014,INC-0228,Cell_2,2026-10-28 12:21:28.721064720,My connection stopped working briefly.,-0.42
+CMP-00015,INC-0228,Cell_2,2026-10-28 12:24:13.014952321,Service has been a little patchy.,-0.42
+CMP-00016,INC-0242,Cell_26,2026-10-29 21:58:55.763214604,My connection has been slow and unreliable.,-0.52
+CMP-00017,INC-0242,Cell_26,2026-10-29 21:25:38.749761759,I keep losing signal around here.,-0.52
+CMP-00018,INC-0251,Cell_4,2026-10-30 18:21:49.426770983,Calls and connections have been a bit unreliable.,-0.37
+CMP-00019,INC-0251,Cell_4,2026-10-30 15:44:52.055728923,I'm having trouble getting connected.,-0.37
+CMP-00020,INC-0001,Cell_3,2026-10-06 00:15:21.096417468,My connection has been really slow and keeps struggling to load pages.,-0.7
+CMP-00021,INC-0001,Cell_3,2026-10-06 01:57:55.599471340,Service has been bad here for a while; browsing is painfully slow.,-0.7
+CMP-00022,INC-0002,Cell_15,2026-10-06 02:47:03.178041103,My downloads are much slower than usual tonight.,-0.58
+CMP-00023,INC-0002,Cell_15,2026-10-06 02:26:19.993941819,Pages and videos are taking longer to load than they normally do.,-0.58
+CMP-00024,INC-0005,Cell_24,2026-10-06 10:09:53.405929102,My connection feels sluggish even though the signal seems fine.,-0.74
+CMP-00025,INC-0006,Cell_75,2026-10-06 09:16:17.909605935,Everything is loading slowly on this connection.,-0.61
+CMP-00026,INC-0006,Cell_75,2026-10-06 08:30:14.320262939,My downloads keep dragging today.,-0.61
+CMP-00027,INC-0006,Cell_75,2026-10-06 08:50:33.059283103,Service is slow and frustrating right now.,-0.61
+CMP-00028,INC-0009,Cell_55,2026-10-06 09:48:45.032902548,"Traffic seems lower than usual, though my connection speed feels okay.",-0.39
+CMP-00029,INC-0010,Cell_69,2026-10-06 09:38:31.185227582,This is really frustrating; my connection has become much slower.,-0.87
+CMP-00030,INC-0012,Cell_6,2026-10-06 11:53:27.761760616,Calls and connections have been dropping more than usual.,-0.43
+CMP-00031,INC-0012,Cell_6,2026-10-06 12:22:52.888080155,My connection keeps switching badly and sometimes fails.,-0.43
+CMP-00032,INC-0014,Cell_49,2026-10-06 18:50:08.938865311,My connection keeps slowing down when I try to use data.,-0.5
+CMP-00033,INC-0015,Cell_67,2026-10-06 17:13:59.599936773,My service has been patchy and frustrating.,-0.61
+CMP-00034,INC-0015,Cell_67,2026-10-06 16:58:14.936522921,Things keep slowing down when I’m trying to get online.,-0.61
+CMP-00035,INC-0018,Cell_57,2026-10-07 03:57:12.865698424,The connection is really slow and keeps getting in the way.,-0.66
+CMP-00036,INC-0019,Cell_1,2026-10-07 05:43:23.616919963,Please address the reduced data performance; it is disrupting my service.,-0.62
+CMP-00037,INC-0020,Cell_46,2026-10-07 05:56:24.048701535,This is awful—everything takes forever to load.,-0.87
+CMP-00038,INC-0021,Cell_45,2026-10-07 07:51:18.888731852,My data is painfully slow even though I’m connected.,-0.69
+CMP-00039,INC-0022,Cell_69,2026-10-07 10:28:15.870683465,This connection is uselessly slow; fix it.,-0.87
+CMP-00040,INC-0023,Cell_20,2026-10-07 12:12:55.718975261,My connection is barely doing anything even though it says I’m online.,-0.75
+CMP-00041,INC-0023,Cell_20,2026-10-07 12:06:27.170250330,"This is really frustrating, nothing is loading properly.",-0.75
+CMP-00042,INC-0025,Cell_13,2026-10-07 13:42:32.963360220,"My calls keep dropping when I move around, and it’s getting really annoying.",-0.68
+CMP-00043,INC-0026,Cell_49,2026-10-07 14:17:48.453433419,Things are lagging even when the signal seems fine.,-0.53
+CMP-00044,INC-0027,Cell_7,2026-10-07 14:17:10.082085140,I can’t stay connected long enough to get anything done. This is awful.,-0.84
+CMP-00045,INC-0028,Cell_50,2026-10-07 19:10:28.444382758,My internet is slow and keeps getting in the way.,-0.41
+CMP-00046,INC-0031,Cell_1,2026-10-08 06:21:17.223347638,My connection is crawling at this hour and it’s getting frustrating.,-0.58
+CMP-00047,INC-0032,Cell_60,2026-10-08 09:02:04.345186827,This is unusably slow. Please fix it now.,-0.89
+CMP-00048,INC-0032,Cell_60,2026-10-08 09:24:41.640186013,"I can’t get anything to load, and I’m fed up.",-0.89
+CMP-00049,INC-0032,Cell_60,2026-10-08 09:27:08.180278332,My service keeps letting me down.,-0.89
+CMP-00050,INC-0033,Cell_75,2026-10-08 08:23:44.708235476,"My connection seems fine per user, but things are taking longer than usual to load.",-0.34
+CMP-00051,INC-0034,Cell_82,2026-10-08 08:48:13.238679519,My data is much slower than usual this morning.,-0.35
+CMP-00052,INC-0035,Cell_20,2026-10-08 11:26:06.483307722,This connection is painfully slow.,-0.85
+CMP-00053,INC-0035,Cell_20,2026-10-08 09:06:35.002337686,I can barely get anything to load.,-0.85
+CMP-00054,INC-0036,Cell_12,2026-10-08 11:26:46.914160160,"The service keeps struggling, and it's really frustrating.",-0.8
+CMP-00055,INC-0038,Cell_75,2026-10-08 13:08:29.550098083,Things are a bit slower than usual right now.,-0.38
+CMP-00056,INC-0042,Cell_4,2026-10-08 21:57:17.264872741,My calls and connections are not going through reliably.,-0.48
+CMP-00057,INC-0042,Cell_4,2026-10-08 19:24:57.565217650,This is really annoying; I keep having trouble staying connected.,-0.48
+CMP-00058,INC-0043,Cell_70,2026-10-08 22:01:27.662065028,My connection has been really poor this evening and pages are taking ages to load.,-0.66
+CMP-00059,INC-0047,Cell_23,2026-10-09 08:31:20.030260334,My data is crawling even though I still have a connection.,-0.65
+CMP-00060,INC-0047,Cell_23,2026-10-09 08:20:59.872662799,This has been going on for ages and nothing is loading properly.,-0.65
+CMP-00061,INC-0053,Cell_75,2026-10-09 10:36:56.484257406,"My connection is slower than usual, especially when browsing.",-0.53
+CMP-00062,INC-0054,Cell_32,2026-10-09 12:53:41.931064756,"I’m connected, but hardly anything is loading.",-0.58
+CMP-00063,INC-0056,Cell_7,2026-10-09 14:43:11.663391806,"Calls and connections keep failing, which is really frustrating.",-0.67
+CMP-00064,INC-0057,Cell_49,2026-10-09 15:48:12.014189059,Downloads are getting in the way of everything else.,-0.49
+CMP-00065,INC-0057,Cell_49,2026-10-09 19:19:17.768674680,My service is slower than it should be.,-0.49
+CMP-00066,INC-0057,Cell_49,2026-10-09 20:20:31.299536627,Things keep taking too long to load.,-0.49
+CMP-00067,INC-0058,Cell_82,2026-10-09 15:43:54.170941994,My data is painfully slow right now.,-0.67
+CMP-00068,INC-0058,Cell_82,2026-10-09 16:56:19.125925564,Pages keep hanging when I try to use my phone.,-0.67
+CMP-00069,INC-0059,Cell_32,2026-10-09 18:11:43.309886096,My connection is slower than usual.,-0.47
+CMP-00070,INC-0064,Cell_24,2026-10-09 18:34:14.466873247,My connection has been really slow this evening.,-0.66
+CMP-00071,INC-0064,Cell_24,2026-10-09 19:28:07.966674173,Pages are taking ages to load.,-0.66
+CMP-00072,INC-0067,Cell_77,2026-10-10 05:47:34.791928316,My service keeps slowing down when I need it.,-0.69
+CMP-00073,INC-0067,Cell_77,2026-10-10 05:48:56.243088449,This connection is frustratingly slow.,-0.69
+CMP-00074,INC-0068,Cell_60,2026-10-10 07:22:12.269663919,I have no data service at all.,-0.9
+CMP-00075,INC-0068,Cell_60,2026-10-10 09:18:25.225194185,"My phone says it is connected, but nothing loads.",-0.9
+CMP-00076,INC-0068,Cell_60,2026-10-10 09:06:13.951974585,This is completely unusable and needs fixing now.,-0.9
+CMP-00077,INC-0071,Cell_24,2026-10-10 19:46:00.513582623,My data volume has dropped off a lot this evening.,-0.57
+CMP-00078,INC-0071,Cell_24,2026-10-10 19:50:23.208678201,There is barely any traffic getting through.,-0.57
+CMP-00079,INC-0073,Cell_77,2026-10-11 01:47:21.561052485,My connection quality has been poor for hours.,-0.74
+CMP-00080,INC-0073,Cell_77,2026-10-11 01:04:18.179258385,The service keeps getting worse and is hard to use.,-0.74
+CMP-00081,INC-0078,Cell_64,2026-10-11 14:18:33.375483465,My connection keeps cutting out and this still hasn't been fixed.,-0.62
+CMP-00082,INC-0081,Cell_78,2026-10-12 10:42:44.290360531,My service is slow and dropping out more than usual.,-0.46
+CMP-00083,INC-0084,Cell_7,2026-10-13 00:39:53.010923007,I keep losing my connection when moving around.,-0.78
+CMP-00084,INC-0084,Cell_7,2026-10-12 19:08:06.252236286,"Calls and data keep dropping, and it's really frustrating.",-0.78
+CMP-00085,INC-0084,Cell_7,2026-10-12 21:53:19.432327985,Nothing is working properly since this started.,-0.78
+CMP-00086,INC-0092,Cell_17,2026-10-13 15:12:34.808627004,"My calls keep dropping when I move around, and it's really frustrating.",-0.74
+CMP-00087,INC-0093,Cell_61,2026-10-13 22:32:22.273033848,My connection has been slower than usual tonight.,-0.57
+CMP-00088,INC-0093,Cell_61,2026-10-13 22:21:22.323339499,Pages are taking longer to load than they normally do.,-0.57
+CMP-00089,INC-0097,Cell_18,2026-10-14 00:29:40.403321136,My connection keeps dropping when I move around.,-0.46
+CMP-00090,INC-0098,Cell_43,2026-10-14 07:19:54.938594051,This is ridiculously slow every time the network gets busy.,-0.87
+CMP-00091,INC-0099,Cell_17,2026-10-14 15:22:16.830735312,Calls keep cutting out and reconnecting.,-0.61
+CMP-00092,INC-0100,Cell_17,2026-10-14 18:22:06.431041870,My calls keep dropping while I'm trying to get around.,-0.64
+CMP-00093,INC-0103,Cell_70,2026-10-14 23:39:11.771229671,My signal's been a bit worse than usual.,-0.37
+CMP-00094,INC-0104,Cell_6,2026-10-15 04:10:33.724155505,The connection is too slow to use comfortably.,-0.61
+CMP-00095,INC-0104,Cell_6,2026-10-15 04:19:36.898436686,Pages take ages to load when I need them.,-0.61
+CMP-00096,INC-0105,Cell_1,2026-10-15 04:46:00.838700007,My connection is much slower than usual and pages are taking too long to load.,-0.63
+CMP-00097,INC-0107,Cell_17,2026-10-15 23:15:22.558585961,"I keep losing my connection when moving around, and getting back online is a hassle.",-0.73
+CMP-00098,INC-0108,Cell_9,2026-10-15 22:46:13.488672960,My signal has been poor and the connection keeps feeling unreliable.,-0.79
+CMP-00099,INC-0109,Cell_38,2026-10-15 19:46:22.258043565,The connection has been a little slower than usual.,-0.33
+CMP-00100,INC-0111,Cell_47,2026-10-16 06:27:52.677026011,"My data is painfully slow, and this has been going on long enough.",-0.81
+CMP-00101,INC-0113,Cell_54,2026-10-16 04:30:45.201368626,"My service is far too slow, and I’m fed up with having to wait for everything.",-0.81
+CMP-00102,INC-0115,Cell_6,2026-10-16 10:16:49.748700409,My calls keep dropping when I move around. Please get this fixed.,-0.63
+CMP-00103,INC-0117,Cell_17,2026-10-16 19:24:27.137294657,Handover keeps failing and my connection drops. This is really frustrating.,-0.75
+CMP-00104,INC-0121,Cell_79,2026-10-16 19:18:15.408210003,My signal has been a bit unreliable lately.,-0.42
+CMP-00105,INC-0123,Cell_23,2026-10-17 01:10:43.107740749,Service keeps cutting out. This needs sorting out.,-0.67
+CMP-00106,INC-0124,Cell_46,2026-10-17 05:36:39.152430716,The connection is painfully slow. Fix this now.,-0.87
+CMP-00107,INC-0124,Cell_46,2026-10-17 06:21:19.481120546,I can barely use the service like this.,-0.87
+CMP-00108,INC-0125,Cell_78,2026-10-17 08:27:39.046932022,Things are running slow again.,-0.6
+CMP-00109,INC-0126,Cell_17,2026-10-17 07:33:59.136040560,My connection keeps failing. This is unacceptable.,-0.86
+CMP-00110,INC-0129,Cell_75,2026-10-17 09:56:05.176016090,My service keeps dropping and I can't get anything done.,-0.82
+CMP-00111,INC-0129,Cell_75,2026-10-17 09:17:09.998921871,The connection is useless right now. Please fix it.,-0.82
+CMP-00112,INC-0129,Cell_75,2026-10-17 10:29:17.779091093,This has been going on long enough. I need my service back.,-0.82
+CMP-00113,INC-0130,Cell_17,2026-10-17 12:22:23.770385522,My connection keeps failing when I try to use it.,-0.7
+CMP-00114,INC-0130,Cell_17,2026-10-17 13:29:57.890814482,Calls and data are dropping again. Can you sort this out?,-0.7
+CMP-00115,INC-0130,Cell_17,2026-10-17 10:18:06.911275535,I keep having to reconnect and it's really frustrating.,-0.7
+CMP-00116,INC-0131,Cell_23,2026-10-17 12:22:36.046316635,My service keeps cutting out. This is getting annoying.,-0.67
+CMP-00117,INC-0131,Cell_23,2026-10-17 11:42:59.869766550,The connection is unreliable and I need it working.,-0.67
+CMP-00118,INC-0132,Cell_7,2026-10-17 14:17:14.421456079,My connection keeps dropping and nothing is getting better.,-0.85
+CMP-00119,INC-0133,Cell_73,2026-10-17 12:48:31.807244929,Browsing is a bit slow on my connection.,-0.33
+CMP-00120,INC-0134,Cell_50,2026-10-17 15:08:30.081285869,Everything is slow when I try to use the network.,-0.73
+CMP-00121,INC-0134,Cell_50,2026-10-17 15:06:03.716892120,My data barely works right now. Please do something.,-0.73
+CMP-00122,INC-0134,Cell_50,2026-10-17 17:15:00.788062405,This is frustrating; I can't get a decent connection.,-0.73
+CMP-00123,INC-0135,Cell_24,2026-10-17 15:07:48.214201053,"My service is down again. Fix it, please.",-0.82
+CMP-00124,INC-0135,Cell_24,2026-10-17 15:29:46.761673574,I can't use my connection and I'm fed up.,-0.82
+CMP-00125,INC-0135,Cell_24,2026-10-17 15:17:57.330381013,This outage is unacceptable. I need service back now.,-0.82
+CMP-00126,INC-0136,Cell_74,2026-10-17 17:01:59.691786547,The service keeps failing and I'm extremely frustrated.,-0.9
+CMP-00127,INC-0136,Cell_74,2026-10-17 16:35:06.365897770,Still having outages. This needs to be fixed properly.,-0.9
+CMP-00128,INC-0137,Cell_37,2026-10-17 22:37:40.397000053,"My connection has been unreliable this evening, and pages are taking longer to load.",-0.46
+CMP-00129,INC-0138,Cell_55,2026-10-17 22:34:24.823869867,"Service is slow tonight, especially when trying to browse.",-0.45
+CMP-00130,INC-0139,Cell_81,2026-10-17 23:55:58.741239737,This is ridiculous—everything is crawling and I can barely use the connection.,-0.82
+CMP-00131,INC-0142,Cell_13,2026-10-18 16:57:26.863060097,My service has dropped badly and basic browsing is a struggle.,-0.82
+CMP-00132,INC-0142,Cell_13,2026-10-18 17:18:04.337594186,This is awful—I can't get anything to load properly.,-0.82
+CMP-00133,INC-0142,Cell_13,2026-10-18 16:03:46.251273057,The connection is far too slow to use right now.,-0.82
+CMP-00134,INC-0144,Cell_22,2026-10-18 21:09:20.756903552,My service keeps cutting out and it's seriously disruptive.,-0.73
+CMP-00135,INC-0144,Cell_22,2026-10-18 21:58:23.462755348,The connection is unreliable and the interruptions are really frustrating.,-0.73
+CMP-00136,INC-0146,Cell_10,2026-10-19 18:42:00.394220522,The connection is terrible right now—nothing is working properly.,-0.86
+CMP-00137,INC-0147,Cell_73,2026-10-19 19:00:47.587765265,The service keeps dropping out here. This is really frustrating.,-0.82
+CMP-00138,INC-0148,Cell_43,2026-10-20 00:40:21.159732467,"My internet is crawling tonight, and it’s getting annoying.",-0.62
+CMP-00139,INC-0149,Cell_81,2026-10-20 00:52:57.936787774,My connection feels a bit worse than usual.,-0.47
+CMP-00140,INC-0149,Cell_81,2026-10-20 00:25:36.978682943,Pages are taking longer to load.,-0.47
+CMP-00141,INC-0149,Cell_81,2026-10-20 00:34:34.822403043,The signal seems less reliable today.,-0.47
+CMP-00142,INC-0150,Cell_77,2026-10-20 06:42:48.738756695,This is painfully slow when I need to use it.,-0.79
+CMP-00143,INC-0157,Cell_61,2026-10-21 03:12:05.722887987,This connection is so slow I can barely get anything done.,-0.75
+CMP-00144,INC-0158,Cell_14,2026-10-21 14:54:14.204807976,Calls keep failing when I move around.,-0.45
+CMP-00145,INC-0158,Cell_14,2026-10-21 13:53:11.860049557,I’m tired of having to retry my connection.,-0.45
+CMP-00146,INC-0158,Cell_14,2026-10-21 15:02:20.460502455,This service has been unreliable lately.,-0.45
+CMP-00147,INC-0160,Cell_32,2026-10-21 17:07:29.566676602,My connection has been really slow today.,-0.45
+CMP-00148,INC-0160,Cell_32,2026-10-21 16:26:01.162523095,Pages keep taking ages to load.,-0.45
+CMP-00149,INC-0161,Cell_46,2026-10-22 03:50:58.011617412,The service is painfully slow and keeps getting worse.,-0.82
+CMP-00150,INC-0161,Cell_46,2026-10-22 05:29:08.961529994,I can barely use the connection; this needs fixing.,-0.82
+CMP-00151,INC-0163,Cell_6,2026-10-22 13:08:05.915696293,My calls keep dropping when I move around.,-0.66
+CMP-00152,INC-0164,Cell_25,2026-10-22 17:18:13.149947997,The connection has been unreliable and frustrating.,-0.72
+CMP-00153,INC-0174,Cell_24,2026-10-23 13:25:13.095797391,My connection has been slow lately.,-0.42
+CMP-00154,INC-0175,Cell_55,2026-10-23 13:24:23.685594569,My internet is running slower than usual.,-0.38
+CMP-00155,INC-0177,Cell_72,2026-10-23 22:25:16.084757429,My service has been unreliable and it’s getting frustrating.,-0.5
+CMP-00156,INC-0181,Cell_60,2026-10-24 10:05:41.149206325,Pages are taking longer to load than usual.,-0.42
+CMP-00157,INC-0181,Cell_60,2026-10-24 12:15:30.350878820,My connection has felt slow for a while.,-0.42
+CMP-00158,INC-0181,Cell_60,2026-10-24 10:57:34.189645307,Things are a bit sluggish when I use the network.,-0.42
+CMP-00159,INC-0182,Cell_44,2026-10-24 13:24:58.203854672,The internet gets slow when lots of people are online.,-0.36
+CMP-00160,INC-0182,Cell_44,2026-10-24 14:07:47.893337879,My connection is lagging more than usual.,-0.36
+CMP-00161,INC-0186,Cell_7,2026-10-24 16:08:47.053198002,"Calls and connections keep failing, and this still isn't fixed.",-0.59
+CMP-00162,INC-0192,Cell_34,2026-10-25 10:29:37.855696247,My service keeps dropping out around here; please get it sorted.,-0.55
+CMP-00163,INC-0196,Cell_6,2026-10-25 21:26:11.826362120,My calls and connection are having trouble switching between cells.,-0.4
+CMP-00164,INC-0201,Cell_47,2026-10-26 04:55:31.915071299,"This connection is painfully slow, and nothing seems to be getting done about it.",-0.87
+CMP-00165,INC-0203,Cell_80,2026-10-26 13:20:04.431018165,My service cut out again and I need it to work.,-0.42
+CMP-00166,INC-0203,Cell_80,2026-10-26 12:56:31.561185450,The connection keeps disappearing; this is really frustrating.,-0.42
+CMP-00167,INC-0206,Cell_14,2026-10-27 01:18:20.802565562,My data barely works even though it says I'm connected.,-0.7
+CMP-00168,INC-0206,Cell_14,2026-10-27 00:54:07.546517184,This is really frustrating; pages are taking too long to load.,-0.7
+CMP-00169,INC-0213,Cell_48,2026-10-27 10:21:49.838535885,My data has completely stopped working.,-0.79
+CMP-00170,INC-0213,Cell_48,2026-10-27 09:58:08.757010180,This is awful—I’m connected but nothing loads.,-0.79
+CMP-00171,INC-0216,Cell_20,2026-10-27 16:43:04.196675241,My connection has been really slow this afternoon.,-0.6
+CMP-00172,INC-0216,Cell_20,2026-10-27 14:15:15.718981093,Pages keep taking ages to load; please sort this out.,-0.6
+CMP-00173,INC-0218,Cell_31,2026-10-28 01:09:35.307967352,My service is awful tonight and nothing is loading properly.,-0.81
+CMP-00174,INC-0218,Cell_31,2026-10-27 23:51:47.782292896,This is seriously disrupting my connection. Please fix it.,-0.81
+CMP-00175,INC-0221,Cell_47,2026-10-28 06:52:29.095886518,My data is painfully slow and this still hasn’t been sorted.,-0.87
+CMP-00176,INC-0223,Cell_56,2026-10-28 07:00:43.283638065,Everything is lagging badly; I can barely use my phone.,-0.8
+CMP-00177,INC-0223,Cell_56,2026-10-28 06:45:32.071119067,My connection keeps stalling and it’s getting really frustrating.,-0.8
+CMP-00178,INC-0223,Cell_56,2026-10-28 05:13:11.613019582,This service is useless right now. Please fix it.,-0.8
+CMP-00179,INC-0226,Cell_3,2026-10-28 09:23:51.694229321,My service keeps dropping out and I can’t get anything done.,-0.42
+CMP-00180,INC-0226,Cell_3,2026-10-28 09:39:30.575514649,The connection is down again. This is really frustrating.,-0.42
+CMP-00181,INC-0226,Cell_3,2026-10-28 10:05:50.070581972,I’m fed up with this outage—please get it fixed.,-0.42
+CMP-00182,INC-0227,Cell_1,2026-10-28 11:33:12.658438767,My service keeps cutting out and it's getting frustrating.,-0.42
+CMP-00183,INC-0229,Cell_79,2026-10-28 13:18:44.923498304,My connection keeps dropping and I can't get anything done.,-0.42
+CMP-00184,INC-0229,Cell_79,2026-10-28 11:40:46.919043353,Service has been really unreliable for a while now.,-0.42
+CMP-00185,INC-0231,Cell_25,2026-10-28 22:24:35.509722057,My connection has been a bit patchy lately.,-0.31
+CMP-00186,INC-0232,Cell_7,2026-10-28 20:10:30.875976341,Calls keep failing when I move around. This is really annoying.,-0.8
+CMP-00187,INC-0232,Cell_7,2026-10-28 21:39:43.351285652,"I keep having trouble getting connected, please sort it out.",-0.8
+CMP-00188,INC-0234,Cell_31,2026-10-29 01:24:37.107074214,The service has been poor and I'm fed up with the connection.,-0.65
+CMP-00189,INC-0237,Cell_2,2026-10-29 04:20:41.050539473,My data is painfully slow and this keeps happening.,-0.72
+CMP-00190,INC-0238,Cell_46,2026-10-29 05:33:29.896753387,"The connection is painfully slow, and I can't get anything done.",-0.87
+CMP-00191,INC-0238,Cell_46,2026-10-29 06:48:57.919909988,This keeps happening and the service is unacceptable.,-0.87
+CMP-00192,INC-0238,Cell_46,2026-10-29 03:35:13.687969322,My internet has been useless for hours. Please fix it.,-0.87
+CMP-00193,INC-0241,Cell_14,2026-10-29 14:22:36.286875934,My calls and connection have been a little unreliable today.,-0.41
+CMP-00194,INC-0246,Cell_22,2026-10-30 11:14:36.023206361,My connection has been slow and it's getting frustrating.,-0.59
+CMP-00195,INC-0248,Cell_51,2026-10-30 13:21:33.629702046,My data has been a bit slow today.,-0.35
+CMP-00196,INC-0248,Cell_51,2026-10-30 15:53:58.581636316,Pages are taking too long to load.,-0.35
+CMP-00197,INC-0250,Cell_8,2026-10-30 16:13:16.110887447,My connection has been pretty slow and unreliable today.,-0.68
+CMP-00198,INC-0254,Cell_14,2026-10-30 22:27:08.677119831,The connection is slow and pages are taking too long to load.,-0.48
+CMP-00199,INC-0254,Cell_14,2026-10-30 23:27:00.421926451,Service has been frustrating tonight; my data is crawling.,-0.48
+CMP-00200,INC-0256,Cell_40,2026-10-31 05:33:15.033161330,My service is really slow even though there aren't many people around.,-0.67
+CMP-00201,INC-0256,Cell_40,2026-10-31 07:17:01.957525520,Data keeps lagging and it's making it hard to use my phone.,-0.67
+CMP-00202,INC-0257,Cell_47,2026-10-31 07:55:09.218016086,This is awful—my internet is barely working.,-0.87
+CMP-00203,INC-0258,Cell_24,2026-10-31 09:36:30.386885505,Data is a bit slow right now.,-0.4
+CMP-00204,INC-0261,Cell_17,2026-10-31 13:23:45.876800201,My connection keeps failing when I try to get online. Please sort this out.,-0.89
+CMP-00205,INC-0261,Cell_17,2026-10-31 12:57:40.656484647,Handover keeps dropping and I’m fed up with it.,-0.89
+CMP-00206,INC-0262,Cell_60,2026-10-31 12:23:33.886326932,Everything’s dragging on this cell.,-0.53
+CMP-00207,INC-0265,Cell_8,2026-10-31 19:51:37.769115596,My connection keeps dropping.,-0.32
+CMP-00208,INC-0266,Cell_44,2026-10-31 22:27:30.336699537,Things are really slow right now.,-0.51
+CMP-00209,INC-0266,Cell_44,2026-10-31 21:50:34.463307453,My service keeps lagging; this is getting annoying.,-0.51
+CMP-00210,INC-0266,Cell_44,2026-10-31 21:08:40.813996318,Can someone fix this? The connection is barely usable.,-0.51
+CMP-00211,INC-0267,Cell_45,2026-10-31 23:26:14.147543677,"Speeds are slow again, can this be checked?",-0.44
+CMP-00212,INC-0277,Cell_18,2026-11-02 09:20:08.387537792,My calls keep failing when I try to connect.,-0.81
+CMP-00213,INC-0278,Cell_32,2026-11-02 14:15:50.745593530,"My connection is up, but pages are taking ages to load.",-0.43
+CMP-00214,INC-0279,Cell_7,2026-11-02 17:29:36.159486856,I keep losing the connection when I move around.,-0.77
+CMP-00215,INC-0281,Cell_18,2026-11-03 00:14:08.457563269,My connection keeps failing when I try to get online.,-0.72
+CMP-00216,INC-0282,Cell_4,2026-11-02 23:34:58.948098058,I keep getting dropped when trying to connect.,-0.62
+CMP-00217,INC-0283,Cell_43,2026-11-03 06:22:58.634842894,Everything is painfully slow right now.,-0.87
+CMP-00218,INC-0283,Cell_43,2026-11-03 05:21:23.253595404,This connection keeps dragging. Fix it already.,-0.87
+CMP-00219,INC-0283,Cell_43,2026-11-03 05:50:42.931317629,I can barely use anything online.,-0.87
+CMP-00220,INC-0286,Cell_13,2026-11-03 10:47:57.981175796,Pages are taking longer than usual to load.,-0.41
+CMP-00221,INC-0287,Cell_60,2026-11-03 12:14:02.097834676,My internet is really slow at the moment.,-0.52
+CMP-00222,INC-0287,Cell_60,2026-11-03 12:23:24.522145141,Videos keep stalling on me.,-0.52
+CMP-00223,INC-0287,Cell_60,2026-11-03 11:18:01.923000701,This is getting frustrating; even basic browsing is slow.,-0.52
+CMP-00224,INC-0291,Cell_18,2026-11-03 20:53:15.237639544,My connection has been really poor tonight.,-0.69
+CMP-00225,INC-0291,Cell_18,2026-11-03 20:28:12.216747934,Pages are taking ages to load.,-0.69
+CMP-00226,INC-0292,Cell_6,2026-11-03 22:57:02.896617994,Calls keep failing when I move around.,-0.56
+CMP-00227,INC-0292,Cell_6,2026-11-03 21:52:06.319505308,Takes too long to get connected.,-0.56
+CMP-00228,INC-0293,Cell_16,2026-11-04 04:12:38.181462294,Data is painfully slow.,-0.69
+CMP-00229,INC-0293,Cell_16,2026-11-04 05:22:49.744289719,Nothing is loading properly.,-0.69
+CMP-00230,INC-0293,Cell_16,2026-11-04 02:54:48.969131262,This service is getting worse.,-0.69
+CMP-00231,INC-0294,Cell_3,2026-11-04 05:23:14.676744517,My internet is too slow to use.,-0.56
+CMP-00232,INC-0295,Cell_47,2026-11-04 05:44:48.850488878,The connection is awful and barely usable.,-0.87
+CMP-00233,INC-0295,Cell_47,2026-11-04 04:45:58.665503477,I keep waiting for everything to load.,-0.87
+CMP-00234,INC-0295,Cell_47,2026-11-04 03:10:40.044313941,"This is ridiculous, fix the service.",-0.87
+CMP-00235,INC-0296,Cell_40,2026-11-04 08:23:58.974534340,My connection feels a bit slow today.,-0.33
+CMP-00236,INC-0297,Cell_73,2026-11-04 13:27:32.585509902,Data is slower than it should be.,-0.42
+CMP-00237,INC-0299,Cell_59,2026-11-04 17:27:56.860204893,The service is not meeting my needs at the moment.,-0.55
+CMP-00238,INC-0299,Cell_59,2026-11-04 16:07:03.720710460,Please address the slow connection.,-0.55
+CMP-00239,INC-0301,Cell_50,2026-11-04 19:50:49.845555547,"Data is really slow right now, even basic pages are taking ages.",-0.63
+CMP-00240,INC-0180,Cell_6,2026-10-24 08:27:47.951304688,My connection has been noticeably worse today.,-0.67
+CMP-00241,INC-0204,Cell_26,2026-10-26 16:52:35.151301634,"The connection has been poor, and it is getting frustrating.",-0.56
