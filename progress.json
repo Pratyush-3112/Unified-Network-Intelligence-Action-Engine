@@ -19,17 +19,17 @@
     "cells": 300
   },
   "raw_cooper": {
-    "time": "2026-11-19 09:55:04",
+    "time": "2026-11-21 17:45:03",
     "rows_train": 49980,
     "cells": 84
   },
   "cooper_clean": {
-    "time": "2026-11-19 09:55:08",
+    "time": "2026-11-21 17:45:07",
     "rows": 62496,
     "cells": 84
   },
   "verified_cooper_clean": {
-    "time": "2026-11-19 09:55:10",
+    "time": "2026-11-21 17:45:09",
     "rows": 62496
   },
   "cooper_incidents_raw": {
