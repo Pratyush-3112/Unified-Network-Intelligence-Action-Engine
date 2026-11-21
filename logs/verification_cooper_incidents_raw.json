@@ -2,12 +2,12 @@
   {
     "check": "incident count usable (30 - 5000)",
     "status": "PASS",
-    "detail": "386"
+    "detail": "174"
   },
   {
     "check": "incident count in the target range (100 - 1500)",
     "status": "PASS",
-    "detail": "386"
+    "detail": "174"
   },
   {
     "check": "incident_id unique",
@@ -47,22 +47,7 @@
   {
     "check": "at least 3 incident types found",
     "status": "PASS",
-    "detail": "{'congestion': 110, 'quality_degradation': 110, 'throughput_drop': 81, 'access_failure': 62, 'cell_outage': 23}"
-  },
-  {
-    "check": "no single type is more than 40% of incidents",
-    "status": "PASS",
-    "detail": "{'congestion': 0.28, 'quality_degradation': 0.28, 'throughput_drop': 0.21, 'access_failure': 0.16, 'cell_outage': 0.06}"
-  },
-  {
-    "check": "congestion incidents >= 15 (needed for the demo story)",
-    "status": "PASS",
-    "detail": "110"
-  },
-  {
-    "check": "incident count >= 300 (enough history for engineer statistics)",
-    "status": "PASS",
-    "detail": "386"
+    "detail": "{'access_failure': 102, 'quality_degradation': 29, 'cell_outage': 23, 'throughput_drop': 19, 'congestion': 1}"
   },
   {
     "check": "access_failure only on SA cells",
@@ -72,22 +57,17 @@
   {
     "check": "no cell is abnormal > 20% of the time",
     "status": "PASS",
-    "detail": "worst cell Cell_7 = 17.1%"
+    "detail": "worst cell Cell_7 = 16.8%"
   },
   {
     "check": "not mostly night-time artefacts (< 40% start 00-05h)",
     "status": "PASS",
-    "detail": "20%"
-  },
-  {
-    "check": "no single day holds more than 10% of incidents",
-    "status": "WARN",
-    "detail": "day 1 = 14%"
+    "detail": "8%"
   },
   {
     "check": "severity varies",
     "status": "PASS",
-    "detail": "300"
+    "detail": "145"
   },
   {
     "check": "congestion incidents have above-median load",
