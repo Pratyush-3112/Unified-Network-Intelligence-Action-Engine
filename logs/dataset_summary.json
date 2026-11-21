@@ -3,26 +3,26 @@
   "sites": 12,
   "hours": 744,
   "kpi_rows": 62496,
-  "incidents": 386,
+  "incidents": 301,
   "incident_types": {
-    "congestion": 110,
-    "quality_degradation": 110,
-    "throughput_drop": 81,
-    "access_failure": 62,
+    "congestion": 95,
+    "quality_degradation": 89,
+    "access_failure": 49,
+    "throughput_drop": 45,
     "cell_outage": 23
   },
   "priority": {
-    "Low": 176,
-    "Medium": 109,
-    "High": 85,
-    "Critical": 16
+    "Low": 147,
+    "Medium": 79,
+    "High": 66,
+    "Critical": 9
   },
-  "tickets_history": 309,
-  "tickets_live": 77,
+  "tickets_history": 241,
+  "tickets_live": 60,
   "engineers": 12,
   "fixes": 25,
-  "complaints": 306,
-  "success_rate_history": 0.955,
-  "llm_spend_usd": 0.0393,
-  "llm_calls": 47
+  "complaints": 241,
+  "success_rate_history": 0.963,
+  "llm_spend_usd": 0.0683,
+  "llm_calls": 79
 }

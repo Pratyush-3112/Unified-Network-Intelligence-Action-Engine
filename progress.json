@@ -70,19 +70,19 @@
     "complaints": 241
   },
   "final": {
-    "time": "2026-11-21 17:54:31",
+    "time": "2026-11-21 18:11:57",
     "cells": 84,
     "sites": 12,
     "hours": 744,
     "kpi_rows": 62496,
-    "incidents": 386,
-    "tickets_history": 309,
-    "tickets_live": 77,
+    "incidents": 301,
+    "tickets_history": 241,
+    "tickets_live": 60,
     "engineers": 12,
     "fixes": 25,
-    "complaints": 306,
-    "success_rate_history": 0.955,
-    "llm_spend_usd": 0.0393,
-    "llm_calls": 47
+    "complaints": 241,
+    "success_rate_history": 0.963,
+    "llm_spend_usd": 0.0683,
+    "llm_calls": 79
   }
 }

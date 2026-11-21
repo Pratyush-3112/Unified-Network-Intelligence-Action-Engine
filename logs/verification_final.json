@@ -2,7 +2,7 @@
   {
     "check": "no table is empty",
     "status": "PASS",
-    "detail": "{'cooper_cells': 84, 'cooper_kpi_hourly': 62496, 'cooper_customers': 84, 'cooper_incidents_raw': 386, 'incidents_final': 386, 'engineers': 12, 'fix_catalogue': 25, 'tickets_final': 386, 'complaints': 306}"
+    "detail": "{'cooper_cells': 84, 'cooper_kpi_hourly': 62496, 'cooper_customers': 84, 'cooper_incidents_raw': 301, 'incidents_final': 301, 'engineers': 12, 'fix_catalogue': 25, 'tickets_final': 301, 'complaints': 241}"
   },
   {
     "check": "KPIs, customers, incidents, complaints all point to real cells",
@@ -32,6 +32,6 @@
   {
     "check": "history and live tickets both present",
     "status": "PASS",
-    "detail": "{'history': 309, 'live': 77}"
+    "detail": "{'history': 241, 'live': 60}"
   }
 ]
