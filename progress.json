@@ -33,12 +33,12 @@
     "rows": 62496
   },
   "cooper_incidents_raw": {
-    "time": "2026-11-21 17:45:29",
-    "incidents": 206
+    "time": "2026-11-21 17:45:38",
+    "incidents": 386
   },
   "verified_cooper_incidents_raw": {
-    "time": "2026-11-21 17:45:29",
-    "incidents": 206
+    "time": "2026-11-21 17:45:38",
+    "incidents": 386
   },
   "people_fixes": {
     "time": "2026-11-19 09:59:11",
