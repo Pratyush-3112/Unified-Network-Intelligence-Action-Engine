@@ -37,12 +37,12 @@
   {
     "check": "near-duplicate check: >= 60% unique after masking numbers and ids",
     "status": "PASS",
-    "detail": "98%"
+    "detail": "97%"
   },
   {
     "check": "no opening phrase is more than 15% of tickets",
     "status": "PASS",
-    "detail": "'cell_10 channel quality' = 2%"
+    "detail": "'cell_7 has rrc' = 1%"
   },
   {
     "check": "symptom text names the cell (>= 90%)",
@@ -87,6 +87,6 @@
   {
     "check": "LLM spend under the cap",
     "status": "PASS",
-    "detail": "$0.068"
+    "detail": "$0.099"
   }
 ]
