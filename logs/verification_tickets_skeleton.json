@@ -37,7 +37,7 @@
   {
     "check": "overall success rate 60-98%",
     "status": "PASS",
-    "detail": "96.3%"
+    "detail": "93.0%"
   },
   {
     "check": "every fix matches its incident type and vendor",
@@ -77,26 +77,36 @@
   {
     "check": "enough specialist and non-specialist tickets (>= 25 each)",
     "status": "PASS",
-    "detail": "73 vs 138"
+    "detail": "68 vs 147"
   },
   {
     "check": "specialists succeed more often",
     "status": "PASS",
-    "detail": "98.6% vs 93.5%"
+    "detail": "98.5% vs 88.4%"
   },
   {
     "check": "specialists resolve faster",
     "status": "PASS",
-    "detail": "74 vs 153 min"
+    "detail": "83 vs 155 min"
   },
   {
     "check": "history is imperfect (best engineer picked < 50%)",
     "status": "PASS",
-    "detail": "15.9%"
+    "detail": "14.3%"
+  },
+  {
+    "check": "no bandwidth-doubling fix on a 100 MHz carrier",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "'users connected but no data' fix only on near-zero-throughput incidents",
+    "status": "PASS",
+    "detail": ""
   },
   {
     "check": "at least 5 fixes used on >= 5 different cells (needed for proactive optimisation)",
     "status": "PASS",
-    "detail": "19 fixes"
+    "detail": "17 fixes"
   }
 ]
