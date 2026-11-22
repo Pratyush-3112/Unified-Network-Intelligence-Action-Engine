@@ -22,7 +22,7 @@
   "engineers": 12,
   "fixes": 25,
   "complaints": 241,
-  "success_rate_history": 0.963,
-  "llm_spend_usd": 0.0683,
-  "llm_calls": 79
+  "success_rate_history": 0.925,
+  "llm_spend_usd": 0.0992,
+  "llm_calls": 113
 }

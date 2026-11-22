@@ -70,7 +70,7 @@
     "complaints": 241
   },
   "final": {
-    "time": "2026-11-21 18:11:57",
+    "time": "2026-11-22 03:08:42",
     "cells": 84,
     "sites": 12,
     "hours": 744,
@@ -81,8 +81,8 @@
     "engineers": 12,
     "fixes": 25,
     "complaints": 241,
-    "success_rate_history": 0.963,
-    "llm_spend_usd": 0.0683,
-    "llm_calls": 79
+    "success_rate_history": 0.925,
+    "llm_spend_usd": 0.0992,
+    "llm_calls": 113
   }
 }
