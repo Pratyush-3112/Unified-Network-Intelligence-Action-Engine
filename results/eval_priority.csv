@@ -1,0 +1,10 @@
+k,policy,revenue_at_risk_covered,revenue_covered_pct,customers_affected_covered,customers_covered_pct
+5,Priority Score,6922.96,15.83,10003,14.23
+5,Severity Only,5819.06,13.31,8909,12.67
+5,FCFS,4533.78,10.37,4415,6.28
+10,Priority Score,13372.13,30.58,19448,27.67
+10,Severity Only,9772.83,22.35,14262,20.29
+10,FCFS,7829.02,17.9,8276,11.77
+20,Priority Score,25436.84,58.17,39981,56.88
+20,Severity Only,19728.81,45.12,27952,39.76
+20,FCFS,14954.74,34.2,22878,32.55
