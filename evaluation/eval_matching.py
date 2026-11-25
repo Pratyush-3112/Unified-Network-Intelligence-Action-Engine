@@ -1,11 +1,20 @@
-"""Evaluation 2 and Phase C2: Engineer Matching Evaluation.
+"""Evaluation 2 and Phase C3: Engineer Matching Evaluation & Ablation Study.
 
 Evaluates matching accuracy and true engineer skill using the hidden truth dataset.
-Baselines:
-1. Rota assignment (random available engineer, seed=42)
-2. Actual assigned engineer in historical operations
-3. Statistical Matcher (smoothed Bayesian success rate, relative speed, zone, availability)
-4. ML Matcher (Phase C2: GradientBoostingClassifier + Regressor trained on history tickets)
+Includes:
+1. ORACLE row: true_skill of the best AVAILABLE engineer per live incident.
+2. Percentage of the Oracle Gap closed for every method.
+3. Weight Ablation Study:
+   - Skill-Only (smoothed_success)
+   - Skill + Speed (0.7*smoothed_success + 0.3*speed)
+   - Current Full Formula (0.45*success + 0.20*speed + 0.15*zone + 0.10*avail - 0.10*workload/5)
+   - Skill-First with Availability Filter (Default in engine/matching.py)
+4. Baselines & Benchmarks:
+   - ML Matcher (Phase C2: GradientBoostingClassifier + Regressor)
+   - Historical Actual Assigned Engineer
+   - Rota Baseline (Random Available Engineer, seed=42)
+   - ORACLE (Best Available Engineer)
+5. Bootstrap 95% CIs (1,000 resamples) for all metrics and gap-closed estimates.
 """
 
 import sys
@@ -25,11 +34,24 @@ from sklearn.preprocessing import OneHotEncoder
 from engine.matching import EngineerMatchingEngine
 
 
+def compute_bootstrap_ci(
+    values: np.ndarray | List[float],
+    n_resamples: int = 1000,
+    seed: int = 42,
+) -> Tuple[float, float]:
+    """Compute 95% bootstrap confidence interval."""
+    arr = np.asarray(values)
+    rng = np.random.default_rng(seed)
+    resamples = rng.choice(arr, size=(n_resamples, len(arr)), replace=True)
+    means = np.mean(resamples, axis=1)
+    return float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))
+
+
 def run_matching_evaluation(
     data_dir: Path | str = "data",
     seed: int = 42,
-) -> Tuple[pd.DataFrame, Dict[str, Any]]:
-    """Run engineer matching evaluation on the 60 live tickets/incidents."""
+) -> Tuple[pd.DataFrame, Dict[str, Any], pd.DataFrame]:
+    """Run engineer matching evaluation, oracle gap analysis, and weight ablation."""
     data_path = Path(data_dir)
     ht_path = data_path / "engineers_hidden_truth.csv"
     if not ht_path.exists():
@@ -46,7 +68,9 @@ def run_matching_evaluation(
 
     raw_tickets = pd.read_csv(data_path / "tickets_final.csv")
     history_tickets = raw_tickets[raw_tickets["status"] == "history"].copy()
-    live_tickets = raw_tickets[raw_tickets["status"] == "live"].set_index("incident_id")
+    live_tickets = raw_tickets[raw_tickets["status"] == "live"].set_index(
+        "incident_id"
+    )
 
     engineers_df = pd.read_csv(data_path / "engineers.csv")
     all_eng_ids = engineers_df["engineer_id"].tolist()
@@ -55,7 +79,7 @@ def run_matching_evaluation(
     ].tolist()
     eng_by_id = engineers_df.set_index("engineer_id")
 
-    # 1. Initialize Statistical Matcher
+    # 1. Initialize Matching Engine
     matcher = EngineerMatchingEngine(
         engineers_df=engineers_df, tickets_df=raw_tickets
     )
@@ -122,22 +146,25 @@ def run_matching_evaluation(
     clf.fit(X_train, y_cls)
     reg.fit(X_train, y_reg)
 
-    # 3. Evaluation loops over live incidents
-    np.random.seed(seed)
+    # 3. Compute per-incident skills across all evaluated methods
+    rng = np.random.default_rng(seed)
+
+    method_skills: Dict[str, List[float]] = {
+        "ORACLE (Best Available Engineer)": [],
+        "Skill-First with Availability Filter (Default)": [],
+        "ML Matcher (Phase C2: GradientBoosting)": [],
+        "Skill-Only (Ablation)": [],
+        "Skill + Speed (Ablation)": [],
+        "Current Full Formula (Ablation)": [],
+        "Historical Actual Assigned Engineer": [],
+        "Rota Baseline (Random Available Engineer)": [],
+    }
+
+    method_top3_best: Dict[str, List[bool]] = {
+        k: [] for k in method_skills.keys()
+    }
 
     records: List[Dict[str, Any]] = []
-
-    matcher_top1_skills = []
-    matcher_top3_best = []
-
-    actual_top1_skills = []
-    actual_top3_best = []
-
-    rota_top1_skills = []
-    rota_top3_best = []
-
-    ml_top1_skills = []
-    ml_top3_best = []
 
     for _, inc_row in live_incidents.iterrows():
         inc_id = inc_row["incident_id"]
@@ -147,35 +174,54 @@ def run_matching_evaluation(
         p_label = inc_row["priority_label"]
         hrs = inc_row["hours"]
 
-        # True skills across all engineers for this incident
-        eng_skills = {
-            eid: skill_map.get((eid, v, it), 0.0) for eid in all_eng_ids
+        # Available engineer skills for this incident
+        avail_skills = {
+            eid: skill_map.get((eid, v, it), 0.0) for eid in avail_eng_ids
         }
-        best_true_eng = max(eng_skills.keys(), key=lambda k: eng_skills[k])
-        max_true_skill = eng_skills[best_true_eng]
+        best_avail_eid = max(avail_skills.keys(), key=lambda k: avail_skills[k])
+        best_avail_skill = avail_skills[best_avail_eid]
 
-        # Method A: Statistical Matcher
-        recs_stat = matcher.recommend(inc_row, top_k=3)
-        stat_top1_id = recs_stat[0]["engineer_id"]
-        stat_top3_ids = [r["engineer_id"] for r in recs_stat]
-        stat_skill = eng_skills[stat_top1_id]
-        matcher_top1_skills.append(stat_skill)
-        matcher_top3_best.append(best_true_eng in stat_top3_ids)
+        # 1. ORACLE (Best Available Engineer)
+        method_skills["ORACLE (Best Available Engineer)"].append(best_avail_skill)
+        method_top3_best["ORACLE (Best Available Engineer)"].append(True)
 
-        # Method B: Actual Assigned Engineer
-        actual_id = live_tickets.loc[inc_id, "resolved_by"]
-        actual_skill = eng_skills.get(actual_id, 0.0)
-        actual_top1_skills.append(actual_skill)
-        actual_top3_best.append(actual_id == best_true_eng)
+        # 2. Skill-First with Availability Filter (Default)
+        recs_sf = matcher.recommend(inc_row, top_k=3, policy="skill_first")
+        sf_top1_id = recs_sf[0]["engineer_id"]
+        sf_skill = skill_map.get((sf_top1_id, v, it), 0.0)
+        method_skills["Skill-First with Availability Filter (Default)"].append(sf_skill)
+        method_top3_best["Skill-First with Availability Filter (Default)"].append(
+            best_avail_eid in [r["engineer_id"] for r in recs_sf]
+        )
 
-        # Method C: Rota Baseline (random available engineer)
-        rota_picks = np.random.choice(avail_eng_ids, size=3, replace=False).tolist()
-        rota_top1_id = rota_picks[0]
-        rota_skill = eng_skills[rota_top1_id]
-        rota_top1_skills.append(rota_skill)
-        rota_top3_best.append(best_true_eng in rota_picks)
+        # 3. Skill-Only Ablation
+        recs_so = matcher.recommend(inc_row, top_k=3, policy="skill_only")
+        so_top1_id = recs_so[0]["engineer_id"]
+        so_skill = skill_map.get((so_top1_id, v, it), 0.0)
+        method_skills["Skill-Only (Ablation)"].append(so_skill)
+        method_top3_best["Skill-Only (Ablation)"].append(
+            best_avail_eid in [r["engineer_id"] for r in recs_so]
+        )
 
-        # Method D: ML Matcher (Phase C2)
+        # 4. Skill + Speed Ablation
+        recs_ss = matcher.recommend(inc_row, top_k=3, policy="skill_speed")
+        ss_top1_id = recs_ss[0]["engineer_id"]
+        ss_skill = skill_map.get((ss_top1_id, v, it), 0.0)
+        method_skills["Skill + Speed (Ablation)"].append(ss_skill)
+        method_top3_best["Skill + Speed (Ablation)"].append(
+            best_avail_eid in [r["engineer_id"] for r in recs_ss]
+        )
+
+        # 5. Current Full Formula Ablation
+        recs_ff = matcher.recommend(inc_row, top_k=3, policy="full_composite")
+        ff_top1_id = recs_ff[0]["engineer_id"]
+        ff_skill = skill_map.get((ff_top1_id, v, it), 0.0)
+        method_skills["Current Full Formula (Ablation)"].append(ff_skill)
+        method_top3_best["Current Full Formula (Ablation)"].append(
+            best_avail_eid in [r["engineer_id"] for r in recs_ff]
+        )
+
+        # 6. ML Matcher (Phase C2)
         cands_data = []
         for eid in all_eng_ids:
             zm = int(z == eng_by_id.loc[eid, "base_zone"])
@@ -194,74 +240,147 @@ def run_matching_evaluation(
         pred_log_t = reg.predict(df_cands)
         pred_t = np.exp(pred_log_t)
 
-        # Score: 0.6*P(success) - 0.4*(time / 300)
         ml_scores = 0.6 * pred_p - 0.4 * (pred_t / 300.0)
         top_ml_indices = np.argsort(ml_scores)[::-1]
         ml_top3_ids = [all_eng_ids[i] for i in top_ml_indices[:3]]
         ml_top1_id = ml_top3_ids[0]
-        ml_skill = eng_skills[ml_top1_id]
-        ml_top1_skills.append(ml_skill)
-        ml_top3_best.append(best_true_eng in ml_top3_ids)
+        ml_skill = skill_map.get((ml_top1_id, v, it), 0.0)
+        method_skills["ML Matcher (Phase C2: GradientBoosting)"].append(ml_skill)
+        method_top3_best["ML Matcher (Phase C2: GradientBoosting)"].append(
+            best_avail_eid in ml_top3_ids
+        )
+
+        # 7. Historical Actual Assigned
+        actual_id = live_tickets.loc[inc_id, "resolved_by"]
+        actual_skill = skill_map.get((actual_id, v, it), 0.0)
+        method_skills["Historical Actual Assigned Engineer"].append(actual_skill)
+        method_top3_best["Historical Actual Assigned Engineer"].append(
+            actual_id == best_avail_eid
+        )
+
+        # 8. Rota Baseline (random available engineer)
+        rota_picks = rng.choice(avail_eng_ids, size=3, replace=False).tolist()
+        rota_top1_id = rota_picks[0]
+        rota_skill = skill_map.get((rota_top1_id, v, it), 0.0)
+        method_skills["Rota Baseline (Random Available Engineer)"].append(rota_skill)
+        method_top3_best["Rota Baseline (Random Available Engineer)"].append(
+            best_avail_eid in rota_picks
+        )
 
         records.append(
             {
                 "incident_id": inc_id,
                 "vendor": v,
                 "issue_type": it,
-                "best_true_engineer": best_true_eng,
-                "max_true_skill": max_true_skill,
-                "stat_top1_engineer": stat_top1_id,
-                "stat_top1_skill": stat_skill,
-                "stat_top3_has_best": best_true_eng in stat_top3_ids,
-                "actual_engineer": actual_id,
-                "actual_skill": actual_skill,
-                "rota_top1_engineer": rota_top1_id,
-                "rota_top1_skill": rota_skill,
-                "rota_top3_has_best": best_true_eng in rota_picks,
-                "ml_top1_engineer": ml_top1_id,
+                "best_available_engineer": best_avail_eid,
+                "oracle_skill": best_avail_skill,
+                "skill_first_top1_engineer": sf_top1_id,
+                "skill_first_top1_skill": sf_skill,
+                "skill_only_top1_skill": so_skill,
+                "skill_speed_top1_skill": ss_skill,
+                "full_formula_top1_skill": ff_skill,
                 "ml_top1_skill": ml_skill,
-                "ml_top3_has_best": best_true_eng in ml_top3_ids,
+                "actual_skill": actual_skill,
+                "rota_top1_skill": rota_skill,
             }
         )
 
     eval_df = pd.DataFrame(records)
 
-    summary = {
+    # 4. Oracle Gap Calculation
+    oracle_skills_arr = np.array(method_skills["ORACLE (Best Available Engineer)"])
+    rota_skills_arr = np.array(
+        method_skills["Rota Baseline (Random Available Engineer)"]
+    )
+    mean_oracle = float(np.mean(oracle_skills_arr))
+    mean_rota = float(np.mean(rota_skills_arr))
+    oracle_gap = mean_oracle - mean_rota
+
+    summary_rows = []
+    summary_dict: Dict[str, Any] = {
         "n_live_incidents": len(live_incidents),
-        "statistical_matcher": {
-            "mean_top1_true_skill": round(float(np.mean(matcher_top1_skills)), 4),
-            "share_high_skill_ge_75": round(
-                float(np.mean([s >= 0.75 for s in matcher_top1_skills])), 4
-            ),
-            "top3_includes_best": round(float(np.mean(matcher_top3_best)), 4),
-        },
-        "ml_matcher_c2": {
-            "mean_top1_true_skill": round(float(np.mean(ml_top1_skills)), 4),
-            "share_high_skill_ge_75": round(
-                float(np.mean([s >= 0.75 for s in ml_top1_skills])), 4
-            ),
-            "top3_includes_best": round(float(np.mean(ml_top3_best)), 4),
-        },
-        "actual_assignment": {
-            "mean_top1_true_skill": round(float(np.mean(actual_top1_skills)), 4),
-            "share_high_skill_ge_75": round(
-                float(np.mean([s >= 0.75 for s in actual_top1_skills])), 4
-            ),
-            "top3_includes_best": round(float(np.mean(actual_top3_best)), 4),
-        },
-        "rota_baseline": {
-            "mean_top1_true_skill": round(float(np.mean(rota_top1_skills)), 4),
-            "share_high_skill_ge_75": round(
-                float(np.mean([s >= 0.75 for s in rota_top1_skills])), 4
-            ),
-            "top3_includes_best": round(float(np.mean(rota_top3_best)), 4),
-        },
+        "mean_oracle_skill": round(mean_oracle, 4),
+        "mean_rota_skill": round(mean_rota, 4),
+        "oracle_gap": round(oracle_gap, 4),
+        "methods": {},
     }
 
-    return eval_df, summary
+    # Paired bootstrap for gap closed across resamples
+    for method_name, skills in method_skills.items():
+        skills_arr = np.array(skills)
+        mean_skill = float(np.mean(skills_arr))
+        ci_skill_low, ci_skill_high = compute_bootstrap_ci(skills_arr, seed=seed)
+
+        high_skill_flags = (skills_arr >= 0.75).astype(float)
+        share_high = float(np.mean(high_skill_flags))
+        ci_high_low, ci_high_high = compute_bootstrap_ci(
+            high_skill_flags, seed=seed
+        )
+
+        top3_best_flags = np.array(method_top3_best[method_name]).astype(float)
+        top3_best_rate = float(np.mean(top3_best_flags))
+        ci_t3_low, ci_t3_high = compute_bootstrap_ci(top3_best_flags, seed=seed)
+
+        # Gap closed calculation
+        gap_closed = (
+            (mean_skill - mean_rota) / oracle_gap * 100.0 if oracle_gap > 0 else 0.0
+        )
+
+        # Bootstrap CI for gap closed
+        rng_boot = np.random.default_rng(seed)
+        n = len(skills_arr)
+        boot_gaps = []
+        for _ in range(1000):
+            idxs = rng_boot.choice(n, size=n, replace=True)
+            b_m = np.mean(skills_arr[idxs])
+            b_r = np.mean(rota_skills_arr[idxs])
+            b_o = np.mean(oracle_skills_arr[idxs])
+            b_gap = b_o - b_r
+            if b_gap != 0:
+                boot_gaps.append((b_m - b_r) / b_gap * 100.0)
+            else:
+                boot_gaps.append(0.0)
+        ci_gap_low, ci_gap_high = float(np.percentile(boot_gaps, 2.5)), float(
+            np.percentile(boot_gaps, 97.5)
+        )
+
+        is_significant = not (ci_gap_low <= 0 <= ci_gap_high)
+        sig_text = "Statistically Significant" if is_significant else "No Measurable Difference"
+        if method_name in {
+            "ORACLE (Best Available Engineer)",
+            "Rota Baseline (Random Available Engineer)",
+        }:
+            sig_text = "Reference Boundary"
+
+        summary_rows.append(
+            {
+                "Method / Ablation": method_name,
+                "Mean Top-1 Skill": round(mean_skill, 4),
+                "Skill 95% CI": f"[{ci_skill_low:.4f}, {ci_skill_high:.4f}]",
+                "Share Skill >= 0.75": f"{share_high * 100:.1f}%",
+                "Share >= 0.75 95% CI": f"[{ci_high_low * 100:.1f}%, {ci_high_high * 100:.1f}%]",
+                "Top-3 Best Available": f"{top3_best_rate * 100:.1f}%",
+                "Oracle Gap Closed (%)": round(gap_closed, 2),
+                "Gap Closed 95% CI": f"[{ci_gap_low:.1f}%, {ci_gap_high:.1f}%]",
+                "Significance vs Rota": sig_text,
+            }
+        )
+
+        summary_dict["methods"][method_name] = {
+            "mean_top1_true_skill": round(mean_skill, 4),
+            "skill_ci_95": [round(ci_skill_low, 4), round(ci_skill_high, 4)],
+            "share_high_skill_ge_75": round(share_high, 4),
+            "top3_includes_best_available": round(top3_best_rate, 4),
+            "oracle_gap_closed_pct": round(gap_closed, 2),
+            "gap_closed_ci_95": [round(ci_gap_low, 2), round(ci_gap_high, 2)],
+            "is_significant_vs_rota": is_significant,
+        }
+
+    summary_table = pd.DataFrame(summary_rows)
+    return eval_df, summary_dict, summary_table
 
 
 if __name__ == "__main__":
-    df, s = run_matching_evaluation()
-    print("Matching Evaluation Summary:")
-    print(pd.DataFrame(s).T)
+    df, s, tbl = run_matching_evaluation()
+    print("Engineer Matching & Ablation Summary:")
+    print(tbl.to_string(index=False))

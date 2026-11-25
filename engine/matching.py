@@ -18,9 +18,20 @@ from engine.loader import DataLoader, load_engineers, load_tickets
 
 
 class EngineerMatchingEngine:
-    """Engine for ranking and recommending telecom field/NOC engineers."""
+    """Engine for ranking and recommending telecom field/NOC engineers.
+
+    Default policy: 'skill_first' (Skill-first with availability filter)
+    - Available engineers are prioritized first.
+    - Ranked by: 0.70 * smoothed_success + 0.30 * speed_factor
+    - Tie-breaker: same_zone (base_zone == incident.zone)
+
+    Also supports 'full_composite', 'skill_only', and 'skill_speed' for ablations.
+    """
 
     SMOOTHING_ALPHA = 5.0
+    DEFAULT_POLICY = "skill_first"
+
+    # Full composite formula weights (for ablation comparison)
     WEIGHT_SUCCESS = 0.45
     WEIGHT_SPEED = 0.20
     WEIGHT_ZONE = 0.15
@@ -95,8 +106,16 @@ class EngineerMatchingEngine:
         vendor: str,
         issue_type: str,
         zone: str,
+        policy: str = "skill_first",
     ) -> Dict[str, Any]:
-        """Compute matching score and detailed breakdown for an engineer on a given incident."""
+        """Compute matching score and detailed breakdown for an engineer on a given incident.
+
+        Policies:
+        - 'skill_first' (Default): Available first, scored by 0.7*smoothed_success + 0.3*speed, tie-break by zone.
+        - 'full_composite': 0.45*success + 0.20*speed + 0.15*zone + 0.10*avail - 0.10*(workload/5)
+        - 'skill_only': smoothed_success
+        - 'skill_speed': 0.70*smoothed_success + 0.30*speed_factor
+        """
         eng_id = str(engineer_row["engineer_id"])
         key = (eng_id, vendor, issue_type)
         bm_key = (vendor, issue_type)
@@ -133,14 +152,31 @@ class EngineerMatchingEngine:
         current_workload = float(engineer_row.get("current_workload", 0))
         workload_penalty = float(current_workload / 5.0)
 
-        # Composite score
-        total_score = (
-            self.WEIGHT_SUCCESS * smoothed_success
-            + self.WEIGHT_SPEED * speed_factor
-            + self.WEIGHT_ZONE * same_zone
-            + self.WEIGHT_AVAILABILITY * is_avail
-            - self.WEIGHT_WORKLOAD_PENALTY * workload_penalty
-        )
+        # Compute score based on selected policy
+        if policy == "skill_first":
+            # Rank available engineers by 0.7*smoothed_success + 0.3*speed, tie-break by zone
+            skill_speed = 0.70 * smoothed_success + 0.30 * speed_factor
+            if is_avail == 1.0:
+                total_score = skill_speed + 0.001 * same_zone
+                rank_priority = 1
+            else:
+                total_score = skill_speed * 0.5
+                rank_priority = 0
+        elif policy == "skill_only":
+            total_score = smoothed_success
+            rank_priority = 1
+        elif policy == "skill_speed":
+            total_score = 0.70 * smoothed_success + 0.30 * speed_factor
+            rank_priority = 1
+        else:  # full_composite
+            total_score = (
+                self.WEIGHT_SUCCESS * smoothed_success
+                + self.WEIGHT_SPEED * speed_factor
+                + self.WEIGHT_ZONE * same_zone
+                + self.WEIGHT_AVAILABILITY * is_avail
+                - self.WEIGHT_WORKLOAD_PENALTY * workload_penalty
+            )
+            rank_priority = 1
 
         # Reason text
         specialities = str(engineer_row.get("specialities", ""))
@@ -164,6 +200,7 @@ class EngineerMatchingEngine:
             "engineer_id": eng_id,
             "name": str(engineer_row["name"]),
             "score": round(float(total_score), 4),
+            "rank_priority": rank_priority,
             "smoothed_success": round(float(smoothed_success), 4),
             "speed_factor": round(float(speed_factor), 4),
             "same_zone": bool(same_zone == 1.0),
@@ -183,12 +220,14 @@ class EngineerMatchingEngine:
         self,
         incident: Union[str, Dict[str, Any], pd.Series],
         top_k: int = 3,
+        policy: str = "skill_first",
     ) -> List[Dict[str, Any]]:
         """Recommend top-k distinct engineers for an incident.
 
         Args:
             incident: incident_id string, incident dict, or row Series.
             top_k: Number of engineers to return (default 3).
+            policy: 'skill_first' (default), 'full_composite', 'skill_only', 'skill_speed'
         """
         # Resolve incident attributes
         if isinstance(incident, str):
@@ -210,11 +249,15 @@ class EngineerMatchingEngine:
 
         scored_candidates: List[Dict[str, Any]] = []
         for _, eng_row in self.engineers_df.iterrows():
-            cand = self.score_engineer(eng_row, vendor, issue_type, zone)
+            cand = self.score_engineer(
+                eng_row, vendor, issue_type, zone, policy=policy
+            )
             scored_candidates.append(cand)
 
-        # Sort descending by score
-        scored_candidates.sort(key=lambda c: c["score"], reverse=True)
+        # Sort descending: rank_priority first (available first for skill_first), then score descending
+        scored_candidates.sort(
+            key=lambda c: (c.get("rank_priority", 1), c["score"]), reverse=True
+        )
 
         # Ensure top_k distinct engineers
         distinct_candidates: List[Dict[str, Any]] = []

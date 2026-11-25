@@ -1,10 +1,13 @@
-"""Evaluation 5: Dynamic Learning Loop Replay Evaluation.
+"""Evaluation 5 and Phase C3: Dynamic Learning Loop Replay Evaluation.
 
 Replays the 60 live incidents in chronological order (start_time ascending):
 - Condition 1 (Frozen): Statistics frozen at history boundary.
 - Condition 2 (Dynamic Learning Loop): Statistics updated incrementally after each ticket closes.
 
-Compares mean true_skill of recommended top-1 engineers under both conditions.
+Metrics:
+- Mean true_skill of recommended top-1 engineers with 95% bootstrap CIs (1,000 resamples).
+- Paired difference with 95% bootstrap CI.
+- States 'no measurable difference' where the CI includes zero.
 """
 
 import sys
@@ -21,10 +24,25 @@ from engine.loader import load_incidents
 from engine.matching import EngineerMatchingEngine
 
 
+def compute_bootstrap_ci(
+    values: np.ndarray | List[float],
+    n_resamples: int = 1000,
+    seed: int = 42,
+) -> Tuple[float, float]:
+    """Compute 95% bootstrap confidence interval."""
+    arr = np.asarray(values)
+    rng = np.random.default_rng(seed)
+    resamples = rng.choice(arr, size=(n_resamples, len(arr)), replace=True)
+    means = np.mean(resamples, axis=1)
+    return float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))
+
+
 def run_learning_loop_replay(
     data_dir: Path | str = "data",
-) -> Tuple[pd.DataFrame, Dict[str, Any]]:
-    """Replay live incidents chronologically and compare frozen vs dynamic learning loop."""
+    n_resamples: int = 1000,
+    seed: int = 42,
+) -> Tuple[pd.DataFrame, Dict[str, Any], pd.DataFrame]:
+    """Replay live incidents chronologically and compute bootstrap confidence intervals."""
     data_path = Path(data_dir)
     ht_path = data_path / "engineers_hidden_truth.csv"
     if not ht_path.exists():
@@ -105,30 +123,65 @@ def run_learning_loop_replay(
 
     eval_df = pd.DataFrame(records)
 
-    mean_f = float(np.mean(frozen_skills))
-    mean_u = float(np.mean(updating_skills))
+    f_arr = np.array(frozen_skills)
+    u_arr = np.array(updating_skills)
+    diff_arr = u_arr - f_arr
+
+    mean_f = float(np.mean(f_arr))
+    mean_u = float(np.mean(u_arr))
+    mean_diff = float(np.mean(diff_arr))
+
+    ci_f_low, ci_f_high = compute_bootstrap_ci(f_arr, n_resamples=n_resamples, seed=seed)
+    ci_u_low, ci_u_high = compute_bootstrap_ci(u_arr, n_resamples=n_resamples, seed=seed)
+    ci_d_low, ci_d_high = compute_bootstrap_ci(diff_arr, n_resamples=n_resamples, seed=seed)
+
+    has_sig = not (ci_d_low <= 0 <= ci_d_high)
+    conclusion = "Statistically Significant Difference" if has_sig else "no measurable difference"
+
+    summary_table = pd.DataFrame(
+        [
+            {
+                "Condition": "Frozen Statistics (Baseline)",
+                "Mean Top-1 Skill": round(mean_f, 4),
+                "95% Bootstrap CI": f"[{ci_f_low:.4f}, {ci_f_high:.4f}]",
+                "Share Skill >= 0.75": f"{np.mean(f_arr >= 0.75) * 100:.1f}%",
+                "Difference vs Frozen": "0.0000",
+                "Conclusion": "Baseline Reference",
+            },
+            {
+                "Condition": "Dynamic Learning Loop",
+                "Mean Top-1 Skill": round(mean_u, 4),
+                "95% Bootstrap CI": f"[{ci_u_low:.4f}, {ci_u_high:.4f}]",
+                "Share Skill >= 0.75": f"{np.mean(u_arr >= 0.75) * 100:.1f}%",
+                "Difference vs Frozen": f"{mean_diff:+.4f} [{ci_d_low:.4f}, {ci_d_high:.4f}]",
+                "Conclusion": conclusion,
+            },
+        ]
+    )
 
     summary = {
         "n_replayed_incidents": len(live_incidents),
         "frozen_matcher": {
             "mean_top1_true_skill": round(mean_f, 4),
-            "share_ge_75": round(
-                float(np.mean([s >= 0.75 for s in frozen_skills])), 4
-            ),
+            "ci_95": [round(ci_f_low, 4), round(ci_f_high, 4)],
+            "share_ge_75": round(float(np.mean(f_arr >= 0.75)), 4),
         },
         "updating_learning_loop": {
             "mean_top1_true_skill": round(mean_u, 4),
-            "share_ge_75": round(
-                float(np.mean([s >= 0.75 for s in updating_skills])), 4
-            ),
+            "ci_95": [round(ci_u_low, 4), round(ci_u_high, 4)],
+            "share_ge_75": round(float(np.mean(u_arr >= 0.75)), 4),
         },
-        "skill_difference": round(mean_u - mean_f, 4),
+        "paired_difference": {
+            "mean": round(mean_diff, 4),
+            "ci_95": [round(ci_d_low, 4), round(ci_d_high, 4)],
+            "conclusion": conclusion,
+        },
     }
 
-    return eval_df, summary
+    return eval_df, summary, summary_table
 
 
 if __name__ == "__main__":
-    df, s = run_learning_loop_replay()
+    df, s, tbl = run_learning_loop_replay()
     print("Learning Loop Replay Summary:")
-    print(s)
+    print(tbl.to_string(index=False))

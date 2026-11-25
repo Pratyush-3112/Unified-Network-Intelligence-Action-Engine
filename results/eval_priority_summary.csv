@@ -1,0 +1,4 @@
+Queue Depth (k),Priority Rev Covered,Severity Rev Covered,FCFS Rev Covered,Revenue Delta (Pri - Sev),Customer Delta (Pri - Sev)
+Top 5,"15.83% [9.7%, 20.4%]","13.31% [7.1%, 18.4%]","10.37% [3.9%, 19.1%]","+2.52% [-4.2%, 9.9%] (no measurable difference)","+1.56% [-2.2%, 6.2%] (no measurable difference)"
+Top 10,"30.58% [23.9%, 38.6%]","22.35% [14.6%, 30.5%]","17.90% [10.0%, 24.7%]","+8.23% [0.3%, 19.4%] (Statistically Significant)","+7.38% [0.8%, 15.0%] (Statistically Significant)"
+Top 20,"58.17% [50.4%, 63.5%]","45.12% [33.8%, 53.0%]","34.20% [25.4%, 43.1%]","+13.05% [5.7%, 22.6%] (Statistically Significant)","+17.11% [6.8%, 28.8%] (Statistically Significant)"
