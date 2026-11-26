@@ -149,7 +149,7 @@ def run_knowledge_evaluation(
     diff_conclusion = (
         "Statistically Significant Difference"
         if has_diff_sig
-        else "no measurable difference"
+        else "no measurable difference within 60 live incidents"
     )
 
     # Bootstrap CIs for retrieval purity

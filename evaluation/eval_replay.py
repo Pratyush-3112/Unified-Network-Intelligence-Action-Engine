@@ -136,7 +136,11 @@ def run_learning_loop_replay(
     ci_d_low, ci_d_high = compute_bootstrap_ci(diff_arr, n_resamples=n_resamples, seed=seed)
 
     has_sig = not (ci_d_low <= 0 <= ci_d_high)
-    conclusion = "Statistically Significant Difference" if has_sig else "no measurable difference"
+    conclusion = (
+        "Statistically Significant Difference"
+        if has_sig
+        else "no measurable difference within 60 live incidents"
+    )
 
     summary_table = pd.DataFrame(
         [

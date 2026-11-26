@@ -314,7 +314,7 @@ elif page == "Incident Detail & Triage":
                     fillcolor="green",
                     opacity=0.15,
                     line_width=0,
-                    annotation_text="Normal Operating Band (P10-P90)",
+                    annotation_text="Normal Operating Band (10th–90th Percentile)",
                 )
             st.plotly_chart(fig_kpi, use_container_width=True)
             st.caption(f"Radio Evidence: {inc_row.get('radio_evidence', 'N/A')}")
