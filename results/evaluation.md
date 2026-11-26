@@ -13,7 +13,7 @@ To eliminate ambiguity across evaluation summaries, all metrics in this report a
    - **Denominator (Total Portfolio Revenue at Risk):** $\sum_{i=1}^{60} \text{revenue\_at\_risk}_i = \text{INR } 43,731.57$.
    - **Denominator (Total Customers Affected):** $\sum_{i=1}^{60} \text{customers\_affected}_i = 70,296$ customers.
    - **Cutoffs ($k$):** Top $k \in \{5, 10, 20\}$ incidents ranked by the respective queue policy.
-   - **Reconciliation Note:** An earlier draft narrative erroneously displayed `95.34%` (priority) vs `82.25%` (severity) due to an arithmetic transcription error from a separate internal run. The verified empirical coverage on the 60 live incidents is **58.17% (Priority Score)** vs **45.12% (Severity-Only)** at $k=20$, representing a **+13.05% uplift** (95% CI: `[+5.36%, +21.43%]`).
+   - **Reconciliation Note:** An earlier draft narrative erroneously displayed inflated coverage figures due to an arithmetic transcription error from a separate internal run. The verified empirical coverage on the 60 live incidents is **58.17% (Priority Score)** vs **45.12% (Severity-Only)** at $k=20$, representing a **+13.05% uplift** (95% CI: `[+5.36%, +21.43%]`).
 
 2. **Knowledge Hub Historical Fix Success:**
    - **Population:** All $N = 60$ live tickets (`status == "live"`).

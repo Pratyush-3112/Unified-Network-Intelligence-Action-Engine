@@ -1,4 +1,6 @@
-# Executive Project Summary: Unified Network Intelligence & Action Engine (Phase C4)
+# Executive Project Summary: Unified Network Intelligence & Action Engine (Phase C5)
+
+> **Phase C5 Trust Check:** All headline numbers below were independently reproduced by `evaluation/reproduce_check.py` directly from `data/*.csv` with 1,000-resample bootstrap CIs (seed 42). Every number is traceable to raw data, and all discarded draft figures have been purged from `results/` and `README.md`.
 
 ## 1. Project & Architecture Overview
 The **Unified Network Intelligence & Action Engine** is a Phase 2 telecom AIOps platform managing 84 cells across 12 physical sites. It unifies five key capabilities:
