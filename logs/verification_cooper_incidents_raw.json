@@ -1,0 +1,112 @@
+[
+  {
+    "check": "incident count usable (30 - 5000)",
+    "status": "PASS",
+    "detail": "301"
+  },
+  {
+    "check": "incident count in the target range (100 - 1500)",
+    "status": "PASS",
+    "detail": "301"
+  },
+  {
+    "check": "incident_id unique",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "cells exist",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "end >= start",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "minimum duration respected",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "within the data period",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "no overlapping incidents on one cell",
+    "status": "PASS",
+    "detail": "0 overlaps"
+  },
+  {
+    "check": "every real outage hour (CellUnavail.System) is inside an incident",
+    "status": "PASS",
+    "detail": "26 outage hours"
+  },
+  {
+    "check": "at least 3 incident types found",
+    "status": "PASS",
+    "detail": "{'congestion': 95, 'quality_degradation': 89, 'access_failure': 49, 'throughput_drop': 45, 'cell_outage': 23}"
+  },
+  {
+    "check": "no single type is more than 40% of incidents",
+    "status": "PASS",
+    "detail": "{'congestion': 0.32, 'quality_degradation': 0.3, 'access_failure': 0.16, 'throughput_drop': 0.15, 'cell_outage': 0.08}"
+  },
+  {
+    "check": "congestion incidents >= 15 (needed for the demo story)",
+    "status": "PASS",
+    "detail": "95"
+  },
+  {
+    "check": "incident count >= 300 (enough history for engineer statistics)",
+    "status": "PASS",
+    "detail": "301"
+  },
+  {
+    "check": "access_failure only on SA cells",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "no cell is abnormal > 20% of the time",
+    "status": "PASS",
+    "detail": "worst cell Cell_7 = 15.1%"
+  },
+  {
+    "check": "not mostly night-time artefacts (< 40% start 00-05h)",
+    "status": "PASS",
+    "detail": "21%"
+  },
+  {
+    "check": "no single day holds more than 10% of incidents",
+    "status": "PASS",
+    "detail": "day 9 = 7%"
+  },
+  {
+    "check": "no incident starts inside the excluded first day",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "weekend incident rate is not inflated (< 1.5x a weekday)",
+    "status": "PASS",
+    "detail": "0.91x"
+  },
+  {
+    "check": "severity varies",
+    "status": "PASS",
+    "detail": "248"
+  },
+  {
+    "check": "congestion incidents have above-median load",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "quality incidents have below-median CQI",
+    "status": "PASS",
+    "detail": ""
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "check": "one customer row per cell",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "customer_count in 300-9000",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "ARPU inside range",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "sentiment in [-1, 1]",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "customers follow the real busy-hour load (corr > 0.5)",
+    "status": "PASS",
+    "detail": "corr = 0.95"
+  },
+  {
+    "check": "1 to 25% of sites are critical",
+    "status": "PASS",
+    "detail": "1 of 12 sites"
+  },
+  {
+    "check": "engineer count",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "engineer ids and names unique",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "hidden truth complete (engineer x vendor x issue)",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "skills in [0, 1]",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "every vendor x incident type has >= 1 strong engineer",
+    "status": "PASS",
+    "detail": "missing: []"
+  },
+  {
+    "check": "fix ids unique, success rates in [0, 1]",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "every incident type x vendor has >= 2 applicable fixes",
+    "status": "PASS",
+    "detail": "gaps: []"
+  },
+  {
+    "check": "every incident type has TelecomTS evidence types",
+    "status": "PASS",
+    "detail": ""
+  }
+]

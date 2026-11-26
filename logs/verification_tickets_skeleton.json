@@ -1,0 +1,112 @@
+[
+  {
+    "check": "incident count >= 200",
+    "status": "PASS",
+    "detail": "301"
+  },
+  {
+    "check": "incident count >= 300 (comfortable for engineer statistics)",
+    "status": "PASS",
+    "detail": "301"
+  },
+  {
+    "check": "incident_id and ticket_id unique",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "one ticket per incident",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "cells, engineers and fixes all exist",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "closed >= opened",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "resolution_minutes in (0, 1440]",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "overall success rate 60-98%",
+    "status": "PASS",
+    "detail": "93.0%"
+  },
+  {
+    "check": "every fix matches its incident type and vendor",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "every incident has a TelecomTS record and evidence",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "TelecomTS evidence type belongs to the incident type",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "every priority label >= 3% of incidents",
+    "status": "WARN",
+    "detail": "{'Low': 0.488, 'Medium': 0.262, 'High': 0.219, 'Critical': 0.03}"
+  },
+  {
+    "check": "critical-site incidents score higher",
+    "status": "PASS",
+    "detail": "{False: 40.7, True: 54.6}"
+  },
+  {
+    "check": "more customers -> higher score (corr > 0.2)",
+    "status": "PASS",
+    "detail": "corr = 0.50"
+  },
+  {
+    "check": "live incidents are 8-30% of all",
+    "status": "PASS",
+    "detail": "20%"
+  },
+  {
+    "check": "enough specialist and non-specialist tickets (>= 25 each)",
+    "status": "PASS",
+    "detail": "68 vs 147"
+  },
+  {
+    "check": "specialists succeed more often",
+    "status": "PASS",
+    "detail": "98.5% vs 88.4%"
+  },
+  {
+    "check": "specialists resolve faster",
+    "status": "PASS",
+    "detail": "83 vs 155 min"
+  },
+  {
+    "check": "history is imperfect (best engineer picked < 50%)",
+    "status": "PASS",
+    "detail": "14.3%"
+  },
+  {
+    "check": "no bandwidth-doubling fix on a 100 MHz carrier",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "'users connected but no data' fix only on near-zero-throughput incidents",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "at least 5 fixes used on >= 5 different cells (needed for proactive optimisation)",
+    "status": "PASS",
+    "detail": "17 fixes"
+  }
+]

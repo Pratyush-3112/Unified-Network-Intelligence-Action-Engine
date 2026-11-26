@@ -1,0 +1,87 @@
+[
+  {
+    "check": "table saved and readable",
+    "status": "PASS",
+    "detail": "1,794 rows, 82 columns"
+  },
+  {
+    "check": "record_id unique",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "enough anomalous records (>= 200)",
+    "status": "PASS",
+    "detail": "1,235"
+  },
+  {
+    "check": "anomalous records >= 700 (needed for ~700 incidents)",
+    "status": "PASS",
+    "detail": "1,235"
+  },
+  {
+    "check": "normal records present",
+    "status": "PASS",
+    "detail": "559"
+  },
+  {
+    "check": "labels.anomaly_present agrees with anomalies.exists (>= 99%)",
+    "status": "PASS",
+    "detail": "100.0%"
+  },
+  {
+    "check": "label 'zone' filled",
+    "status": "PASS",
+    "detail": "100%"
+  },
+  {
+    "check": "label 'application' filled",
+    "status": "PASS",
+    "detail": "100%"
+  },
+  {
+    "check": "label 'mobility' filled",
+    "status": "PASS",
+    "detail": "100%"
+  },
+  {
+    "check": "label 'congestion' filled",
+    "status": "PASS",
+    "detail": "100%"
+  },
+  {
+    "check": "start/end times parse and end > start",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "KPI statistics computed",
+    "status": "PASS",
+    "detail": "16 KPIs"
+  },
+  {
+    "check": "min <= mean <= max for every KPI",
+    "status": "PASS",
+    "detail": "0 violations"
+  },
+  {
+    "check": "no KPI is entirely empty",
+    "status": "PASS",
+    "detail": "[]"
+  },
+  {
+    "check": "most anomalous records have a ticket (>= 80%)",
+    "status": "PASS",
+    "detail": "100%"
+  },
+  {
+    "check": "ticket text mostly unique (>= 50%)",
+    "status": "WARN",
+    "detail": "1% unique of 1,235"
+  },
+  {
+    "check": "descriptions non-empty",
+    "status": "PASS",
+    "detail": ""
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "check": "no table is empty",
+    "status": "PASS",
+    "detail": "{'cooper_cells': 84, 'cooper_kpi_hourly': 62496, 'cooper_customers': 84, 'cooper_incidents_raw': 301, 'incidents_final': 301, 'engineers': 12, 'fix_catalogue': 25, 'tickets_final': 301, 'complaints': 241}"
+  },
+  {
+    "check": "KPIs, customers, incidents, complaints all point to real cells",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "tickets point to real incidents, engineers and fixes",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "complaints point to real incidents",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "each ticket's cell equals its incident's cell",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "hidden skill truth is NOT inside any platform table",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "history and live tickets both present",
+    "status": "PASS",
+    "detail": "{'history': 241, 'live': 60}"
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "raw_telecomts": {
+    "time": "2026-11-21 17:44:09",
+    "total_records": 32000,
+    "sample": 1000
+  },
+  "telecomts_flat": {
+    "time": "2026-11-21 17:44:40",
+    "scanned": 32000,
+    "anomalous": 1235,
+    "kept": 1794
+  },
+  "cells_customers": {
+    "time": "2026-11-21 17:44:48",
+    "cells": 300
+  },
+  "verified_cells_customers": {
+    "time": "2026-11-21 17:44:48",
+    "cells": 300
+  },
+  "raw_cooper": {
+    "time": "2026-11-21 17:45:03",
+    "rows_train": 49980,
+    "cells": 84
+  },
+  "cooper_clean": {
+    "time": "2026-11-21 18:03:48",
+    "rows": 62496,
+    "cells": 84
+  },
+  "verified_cooper_clean": {
+    "time": "2026-11-21 18:03:51",
+    "rows": 62496
+  },
+  "cooper_incidents_raw": {
+    "time": "2026-11-21 18:04:20",
+    "incidents": 301
+  },
+  "verified_cooper_incidents_raw": {
+    "time": "2026-11-21 18:04:22",
+    "incidents": 301
+  },
+  "people_fixes": {
+    "time": "2026-11-21 17:45:47",
+    "customers": 84,
+    "engineers": 12,
+    "fixes": 25
+  },
+  "verified_people_fixes": {
+    "time": "2026-11-21 17:45:47",
+    "engineers": 12
+  },
+  "tickets_skeleton": {
+    "time": "2026-11-22 02:56:54",
+    "incidents": 301,
+    "tickets": 301
+  },
+  "verified_tickets_skeleton": {
+    "time": "2026-11-22 02:56:54",
+    "tickets": 301
+  },
+  "text_done": {
+    "time": "2026-11-22 03:08:21",
+    "tickets": 301,
+    "complaints": 241
+  },
+  "verified_text": {
+    "time": "2026-11-22 03:08:21",
+    "tickets": 301,
+    "complaints": 241
+  },
+  "final": {
+    "time": "2026-11-22 03:08:42",
+    "cells": 84,
+    "sites": 12,
+    "hours": 744,
+    "kpi_rows": 62496,
+    "incidents": 301,
+    "tickets_history": 241,
+    "tickets_live": 60,
+    "engineers": 12,
+    "fixes": 25,
+    "complaints": 241,
+    "success_rate_history": 0.925,
+    "llm_spend_usd": 0.0992,
+    "llm_calls": 113
+  }
+}

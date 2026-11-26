@@ -1,0 +1,1 @@
+[{"ticket_id": "TKT-0301", "symptom_text": "Cell_50 throughput drop since Wed 17:00; DL throughput 56.9 Mbps (34% below normal) with 41 users connected. UL PRB use, buffered data and block errors are strongly elevated.", "engineer_notes": "", "complaints": ["My connection has been really slow for hours."], "text_source": "gpt-6-luna"}]

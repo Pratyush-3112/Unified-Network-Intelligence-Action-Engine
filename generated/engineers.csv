@@ -1,0 +1,13 @@
+engineer_id,name,base_zone,primary_vendor,secondary_vendor,specialities,years_experience,availability,current_workload
+ENG-001,Aryan Maharaj,C,Ericsson,Huawei,cell_outage|congestion,12,available,2
+ENG-002,Udant Dewan,B,Nokia,Ericsson,cell_outage|congestion,13,available,5
+ENG-003,Gagan Sami,B,Huawei,Nokia,cell_outage|congestion,6,available,2
+ENG-004,Ayushman Chander,B,Ericsson,,quality_degradation|throughput_drop,12,available,2
+ENG-005,Viraj Tiwari,A,Nokia,,quality_degradation|throughput_drop,12,available,4
+ENG-006,Rushil Saini,B,Huawei,,quality_degradation|throughput_drop,1,busy,4
+ENG-007,Saumya Mall,B,Ericsson,Huawei,access_failure|cell_outage,5,available,4
+ENG-008,Nathaniel Sami,B,Nokia,Ericsson,access_failure|cell_outage,12,available,4
+ENG-009,Arunima Dugal,C,Huawei,,access_failure|cell_outage,2,available,4
+ENG-010,Gayathri Chaudry,C,Ericsson,Huawei,congestion|quality_degradation,6,busy,3
+ENG-011,Lajita Chatterjee,B,Nokia,,congestion|quality_degradation,16,available,4
+ENG-012,Hemangini Lalla,B,Huawei,Ericsson,congestion|quality_degradation,9,available,5

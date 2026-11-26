@@ -1,0 +1,28 @@
+{
+  "cells": 84,
+  "sites": 12,
+  "hours": 744,
+  "kpi_rows": 62496,
+  "incidents": 301,
+  "incident_types": {
+    "congestion": 95,
+    "quality_degradation": 89,
+    "access_failure": 49,
+    "throughput_drop": 45,
+    "cell_outage": 23
+  },
+  "priority": {
+    "Low": 147,
+    "Medium": 79,
+    "High": 66,
+    "Critical": 9
+  },
+  "tickets_history": 241,
+  "tickets_live": 60,
+  "engineers": 12,
+  "fixes": 25,
+  "complaints": 241,
+  "success_rate_history": 0.925,
+  "llm_spend_usd": 0.0992,
+  "llm_calls": 113
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "check": "train and test files found",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "topology and indicator-meaning files found",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "anomaly label files found",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "cell and time columns identified",
+    "status": "PASS",
+    "detail": "'LocalCellName', 'datetime'"
+  },
+  {
+    "check": "timestamps parse (>= 99%)",
+    "status": "FAIL",
+    "detail": "0.0%"
+  },
+  {
+    "check": "(cell, time) rows are unique across train+test",
+    "status": "PASS",
+    "detail": "0 duplicates"
+  },
+  {
+    "check": "about 84 cells (README says 84)",
+    "status": "PASS",
+    "detail": "84"
+  },
+  {
+    "check": "about 31 days of data (README says 31)",
+    "status": "WARN",
+    "detail": "nan days"
+  },
+  {
+    "check": "hourly sampling",
+    "status": "WARN",
+    "detail": "median step NaT"
+  },
+  {
+    "check": "at least 20 numeric indicators",
+    "status": "PASS",
+    "detail": "45"
+  },
+  {
+    "check": "about 45 numeric indicators (README says 45)",
+    "status": "PASS",
+    "detail": "45"
+  },
+  {
+    "check": "no indicator is entirely empty",
+    "status": "PASS",
+    "detail": "[]"
+  },
+  {
+    "check": "all 6 indicator families present",
+    "status": "PASS",
+    "detail": "{'RRC': True, 'MM': True, 'CARR': True, 'Thp': True, 'CellUnavail': True, 'UECNTX': True}"
+  },
+  {
+    "check": "anomaly labels share key columns with measurements",
+    "status": "PASS",
+    "detail": "['LocalCellName', 'datetime', 'RRC.ConnEstabSucc', 'RRC.ConnEstabAtt', 'RRC.Setup', 'RRC.ConnMax', 'MM.HoExeIntraFreqSuccOut', 'MM.HoExeIntraFreqReqOut', 'MM.HoExeIntraFreqSucc', 'MM.HoExeIntraFreqAtt', 'MM.HoExecInterFreqReqOut.Cov', 'MM.HoExeInterFreqSuccOut.Cov', 'MM.HoPrepInterFreqReqOut.Cov', 'MM.HoExeInterFreqReqOut', 'MM.HoExeInterFreqSuccOut', 'MM.HoPrepInterFreqReqOut', 'MM.HoPrepIntraFreqReqOut', 'MM.HoFailIn.Admit', 'MM.HoExeIntraFreqPrepReqIn', 'MM.Redirection.Blind', 'MM.Redirection.Cov', 'CARR.WBCQIDist.Bin0', 'CARR.WBCQIDist.Bin1', 'CARR.WBCQIDist.Bin2', 'CARR.WBCQIDist.Bin3', 'CARR.WBCQIDist.Bin4', 'CARR.WBCQIDist.Bin5', 'CARR.WBCQIDist.Bin6', 'CARR.WBCQIDist.Bin7', 'CARR.WBCQIDist.Bin8', 'CARR.WBCQIDist.Bin9', 'CARR.WBCQIDist.Bin10', 'CARR.WBCQIDist.Bin11', 'CARR.WBCQIDist.Bin12', 'CARR.WBCQIDist.Bin13', 'CARR.WBCQIDist.Bin14', 'CARR.WBCQIDist.Bin15', 'ThpVolDl', 'ThpVolUl', 'ThpTimeDl', 'ThpTimeUl', 'CellUnavail.System', 'CellUnavail.Manual', 'CellUnavail.EnergySaving', 'UECNTX.Est.Att', 'UECNTX.Est.Succ', 'UECNTX.Rem']"
+  },
+  {
+    "check": "service-level KPIs for drops/latency exist",
+    "status": "PASS",
+    "detail": "['MM.HoFailIn.Admit']"
+  },
+  {
+    "check": "licence noted",
+    "status": "PASS",
+    "detail": "Hugging Face metadata says Apache-2.0 but the README body leaves it blank. Cite the COOPER paper (ICT 2026) and confirm before submitting."
+  }
+]

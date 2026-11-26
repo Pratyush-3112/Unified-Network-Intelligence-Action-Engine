@@ -1,0 +1,92 @@
+[
+  {
+    "check": "cell count",
+    "status": "PASS",
+    "detail": "300"
+  },
+  {
+    "check": "cell_id unique",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "no nulls in cells",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "vendors and technologies valid",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "all cells inside city radius",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "every cell has 4 valid neighbours (not itself)",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "zones A, B, C each hold 20-45% of cells",
+    "status": "PASS",
+    "detail": "{'B': 0.35, 'A': 0.34, 'C': 0.31}"
+  },
+  {
+    "check": "all vendors and technologies present",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "one customer row per cell",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "customer_count > 0",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "ARPU inside range",
+    "status": "PASS",
+    "detail": "(80, 800)"
+  },
+  {
+    "check": "sentiment in [-1, 1]",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "check": "critical sites are 2-20% of cells",
+    "status": "PASS",
+    "detail": "7.3%"
+  },
+  {
+    "check": "dense urban cells have more customers than suburban",
+    "status": "PASS",
+    "detail": "{'dense_urban': 6079.0, 'suburban': 1131.0, 'urban': 3227.0}"
+  },
+  {
+    "check": "every real anomaly type is mapped to an issue category",
+    "status": "PASS",
+    "detail": "unmapped: []"
+  },
+  {
+    "check": "every issue category has >= 100 records",
+    "status": "PASS",
+    "detail": "{'interference': 539, 'call_drop': 257, 'low_throughput': 160, 'congestion': 141, 'high_latency': 138}"
+  },
+  {
+    "check": "enough normal baseline records (>= 300)",
+    "status": "PASS",
+    "detail": "545"
+  },
+  {
+    "check": "each anomaly type visibly shifts at least one KPI (>= 1 sd)",
+    "status": "WARN",
+    "detail": "weak: ['High Network Congestion (Sudden Spike)']"
+  }
+]
