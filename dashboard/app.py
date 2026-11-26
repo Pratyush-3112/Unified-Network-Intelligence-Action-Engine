@@ -151,20 +151,39 @@ if page == "NOC Overview & Map":
     cells_raw = loader.cells
     cells_offset = compute_offset_coordinates(cells_raw, offset_meters=15.0)
 
-    # Attach open incident status to cells
-    open_map = live_incidents.set_index("cell_id")
-    cells_offset["active_incident"] = cells_offset["cell_id"].map(open_map["incident_id"]).fillna("None")
-    cells_offset["priority_label"] = cells_offset["cell_id"].map(open_map["computed_priority_label"]).fillna("Normal")
-    cells_offset["priority_score"] = cells_offset["cell_id"].map(open_map["computed_priority_score"]).fillna(0.0)
-    cells_offset["issue_type"] = cells_offset["cell_id"].map(open_map["issue_type"]).fillna("healthy")
+    # Attach open incident status to cells: reduce to ONE row per cell (highest priority_score + count)
+    if not live_incidents.empty:
+        open_counts = live_incidents.groupby("cell_id").size().rename("open_count")
+        top_open_per_cell = (
+            live_incidents.sort_values(by="computed_priority_score", ascending=False)
+            .groupby("cell_id", as_index=False)
+            .first()
+            .set_index("cell_id")
+        )
+        top_open_per_cell["open_count"] = open_counts
 
-    fig_map = px.scatter_mapbox(
+        cells_offset["active_incident"] = cells_offset["cell_id"].map(top_open_per_cell["incident_id"]).fillna("None")
+        cells_offset["priority_label"] = cells_offset["cell_id"].map(top_open_per_cell["computed_priority_label"]).fillna("Normal")
+        cells_offset["priority_score"] = cells_offset["cell_id"].map(top_open_per_cell["computed_priority_score"]).fillna(0.0)
+        cells_offset["issue_type"] = cells_offset["cell_id"].map(top_open_per_cell["issue_type"]).fillna("healthy")
+        cells_offset["open_count"] = cells_offset["cell_id"].map(top_open_per_cell["open_count"]).fillna(0).astype(int)
+    else:
+        cells_offset["active_incident"] = "None"
+        cells_offset["priority_label"] = "Normal"
+        cells_offset["priority_score"] = 0.0
+        cells_offset["issue_type"] = "healthy"
+        cells_offset["open_count"] = 0
+
+    cells_offset["marker_size"] = cells_offset["priority_score"].clip(lower=10.0)
+
+    scatter_fn = getattr(px, "scatter_map", getattr(px, "scatter_mapbox", None))
+    fig_map = scatter_fn(
         cells_offset,
         lat="lat_offset",
         lon="lon_offset",
         color="priority_label",
         color_discrete_map=PRIORITY_COLORS,
-        size="priority_score",
+        size="marker_size",
         size_max=18,
         hover_name="cell_id",
         hover_data={
@@ -173,17 +192,21 @@ if page == "NOC Overview & Map":
             "band": True,
             "azimuth_deg": True,
             "active_incident": True,
+            "open_count": True,
             "priority_label": True,
             "priority_score": True,
+            "marker_size": False,
             "lat_offset": False,
             "lon_offset": False,
         },
         zoom=12.2,
         center={"lat": float(cells_offset["lat"].mean()), "lon": float(cells_offset["lon"].mean())},
-        mapbox_style="carto-positron",
         title="Telecom Cells Coloured by Open Incident Priority",
     )
-    fig_map.update_layout(margin=dict(l=0, r=0, t=40, b=0), height=480)
+    if hasattr(px, "scatter_map"):
+        fig_map.update_layout(map_style="carto-positron", margin=dict(l=0, r=0, t=40, b=0), height=480)
+    else:
+        fig_map.update_layout(mapbox_style="carto-positron", margin=dict(l=0, r=0, t=40, b=0), height=480)
     st.plotly_chart(fig_map, use_container_width=True)
 
     # Filtered Live Incident Queue
