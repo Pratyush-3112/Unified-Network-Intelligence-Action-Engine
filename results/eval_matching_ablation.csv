@@ -1,9 +1,9 @@
 Method / Ablation,Mean Top-1 Skill,Skill 95% CI,Share Skill >= 0.75,Share >= 0.75 95% CI,Top-3 Best Available,Oracle Gap Closed (%),Gap Closed 95% CI,p_uncorrected vs Rota,p_holm vs Rota,Significance (Holm < 0.05)
 ORACLE (Best Available Engineer),0.8602,"[0.8488, 0.8709]",98.3%,"[95.0%, 100.0%]",100.0%,100.0,"[100.0%, 100.0%]",—,—,Theoretical Upper Bound
-Skill-First with Availability Filter (Default),0.6813,"[0.6365, 0.7208]",38.3%,"[25.0%, 50.0%]",60.0%,48.16,"[31.0%, 61.2%]",6.3177e-06,3.7906e-05,Statistically Significant
-ML Matcher (Phase C2: GradientBoosting),0.5848,"[0.5345, 0.6368]",30.0%,"[18.3%, 41.7%]",45.0%,20.17,"[2.4%, 36.5%]",4.4591e-02,1.5655e-01,No Measurable Difference
-Skill-Only (Ablation),0.6338,"[0.5800, 0.6827]",30.0%,"[18.3%, 43.3%]",51.7%,34.38,"[14.8%, 50.5%]",1.5782e-03,7.8910e-03,Statistically Significant
-Skill + Speed (Ablation),0.591,"[0.5357, 0.6401]",20.0%,"[10.0%, 31.7%]",70.0%,21.98,"[1.7%, 38.7%]",3.9136e-02,1.5655e-01,No Measurable Difference
-Current Full Formula (Ablation),0.5559,"[0.5067, 0.5983]",13.3%,"[5.0%, 21.7%]",51.7%,11.79,"[-10.7%, 28.3%]",2.5518e-01,2.5518e-01,No Measurable Difference
-Historical Actual Assigned Engineer,0.5768,"[0.5198, 0.6355]",26.7%,"[16.7%, 38.3%]",16.7%,17.86,"[-5.5%, 37.9%]",1.2743e-01,2.5485e-01,No Measurable Difference
-Rota Baseline (Random Available Engineer),0.5152,"[0.4705, 0.5620]",11.7%,"[5.0%, 20.0%]",28.3%,0.0,"[0.0%, 0.0%]",—,—,Reference Baseline
+Skill-First with Availability Filter (Default),0.6813,"[0.6365, 0.7208]",38.3%,"[25.0%, 50.0%]",60.0%,47.36,"[33.3%, 59.2%]",2.5183e-09,1.5110e-08,Statistically Significant
+ML Matcher (Phase C2: GradientBoosting),0.5848,"[0.5345, 0.6368]",30.0%,"[18.3%, 41.7%]",45.0%,18.94,"[3.8%, 34.4%]",2.2065e-02,6.6194e-02,No Measurable Difference
+Skill-Only (Ablation),0.6338,"[0.5800, 0.6827]",30.0%,"[18.3%, 43.3%]",51.7%,33.37,"[16.7%, 48.7%]",9.5101e-05,4.7550e-04,Statistically Significant
+Skill + Speed (Ablation),0.591,"[0.5357, 0.6401]",20.0%,"[10.0%, 31.7%]",70.0%,20.77,"[4.5%, 35.2%]",1.0941e-02,4.3766e-02,Statistically Significant
+Current Full Formula (Ablation),0.5559,"[0.5067, 0.5983]",13.3%,"[5.0%, 21.7%]",51.7%,10.43,"[-4.6%, 23.2%]",1.7139e-01,1.7139e-01,No Measurable Difference
+Historical Actual Assigned Engineer,0.5768,"[0.5198, 0.6355]",26.7%,"[16.7%, 38.3%]",16.7%,16.59,"[-0.4%, 33.3%]",5.6515e-02,1.1303e-01,No Measurable Difference
+Rota Baseline (Random Available Engineer),0.5204,"[0.5150, 0.5260]",0.0%,"[0.0%, 0.0%]",30.0%,0.0,"[0.0%, 0.0%]",—,—,Reference Baseline

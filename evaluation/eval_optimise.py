@@ -20,19 +20,7 @@ import pandas as pd
 
 from engine.loader import load_cells, load_incidents, load_tickets
 from engine.optimise import ProactiveOptimisationEngine
-
-
-def compute_bootstrap_ci(
-    values: np.ndarray | List[float],
-    n_resamples: int = 1000,
-    seed: int = 42,
-) -> Tuple[float, float]:
-    """Compute 95% bootstrap confidence interval."""
-    arr = np.asarray(values)
-    rng = np.random.default_rng(seed)
-    resamples = rng.choice(arr, size=(n_resamples, len(arr)), replace=True)
-    means = np.mean(resamples, axis=1)
-    return float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))
+from evaluation.common import compute_bootstrap_ci, random_cell_expected_precision
 
 
 def run_optimisation_backtest(
@@ -89,11 +77,11 @@ def run_optimisation_backtest(
         is_opt_hit = any((c, issue_type) in live_hits for c in rec_cells)
         opt_hits_arr.append(1.0 if is_opt_hit else 0.0)
 
-        # 2. Random 3 cells from same vendor and band
-        n_sample = min(3, len(pool))
-        rand_cells = np.random.choice(pool, size=n_sample, replace=False).tolist()
-        is_rand_hit = any((c, issue_type) in live_hits for c in rand_cells)
-        rand_hits_arr.append(1.0 if is_rand_hit else 0.0)
+        # 2. Random 3 cells from same vendor and band (analytic hypergeometric expectation)
+        rand_expected_hit = random_cell_expected_precision(
+            pool, live_hits, issue_type, k=3
+        )
+        rand_hits_arr.append(rand_expected_hit)
 
         records.append(
             {
@@ -104,8 +92,7 @@ def run_optimisation_backtest(
                 "issue_type": issue_type,
                 "recommended_cells": ",".join(rec_cells),
                 "opt_hit": is_opt_hit,
-                "random_cells": ",".join(rand_cells),
-                "rand_hit": is_rand_hit,
+                "random_expected_hit": round(rand_expected_hit, 6),
             }
         )
 
@@ -131,7 +118,7 @@ def run_optimisation_backtest(
         [
             {
                 "Method": "Random Baseline (Same Vendor & Band)",
-                "Hits / Evaluated": f"{int(np.sum(rand_hits))} / {total_evaluated}",
+                "Hits / Evaluated": f"{np.sum(rand_hits):.2f} / {total_evaluated}",
                 "Precision Rate": f"{rand_prec * 100:.2f}%",
                 "95% Bootstrap CI": f"[{ci_rand_low * 100:.1f}%, {ci_rand_high * 100:.1f}%]",
                 "Relative Uplift": "Baseline",

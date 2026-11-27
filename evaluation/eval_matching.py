@@ -39,35 +39,12 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 
 from engine.matching import EngineerMatchingEngine
-
-
-def compute_bootstrap_ci(
-    values: np.ndarray | List[float],
-    n_resamples: int = 1000,
-    seed: int = 42,
-) -> Tuple[float, float]:
-    """Compute 95% bootstrap confidence interval."""
-    arr = np.asarray(values)
-    rng = np.random.default_rng(seed)
-    resamples = rng.choice(arr, size=(n_resamples, len(arr)), replace=True)
-    means = np.mean(resamples, axis=1)
-    return float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))
-
-
-def holm_bonferroni(p_values: List[float]) -> List[float]:
-    """Applies the Holm-Bonferroni step-down procedure across a list of p-values."""
-    m = len(p_values)
-    if m == 0:
-        return []
-    sorted_indices = np.argsort(p_values)
-    adjusted = [0.0] * m
-    running_max = 0.0
-    for rank, idx in enumerate(sorted_indices):
-        p = p_values[idx]
-        adj = (m - rank) * p
-        running_max = max(running_max, adj)
-        adjusted[idx] = min(1.0, running_max)
-    return adjusted
+from evaluation.common import (
+    compute_bootstrap_ci,
+    holm_bonferroni,
+    rota_expected_skill,
+    rota_expected_top3_prob,
+)
 
 
 def run_rolling_origin_validation(
@@ -148,9 +125,8 @@ def run_rolling_origin_validation(
             skills_dict["ORACLE"].append(oracle_skill)
             top3_dict["ORACLE"].append(True)
 
-            rota_picks = rng.choice(avail_eng_ids, size=3, replace=False).tolist()
-            skills_dict["Rota Baseline"].append(avail_skills[rota_picks[0]])
-            top3_dict["Rota Baseline"].append(best_avail_eid in rota_picks)
+            skills_dict["Rota Baseline"].append(rota_expected_skill(avail_skills))
+            top3_dict["Rota Baseline"].append(rota_expected_top3_prob(len(avail_eng_ids)))
 
             for name, pol in policies:
                 recs = matcher.recommend(inc, top_k=3, policy=pol)
@@ -449,13 +425,11 @@ def run_matching_evaluation(
             actual_id == best_avail_eid
         )
 
-        # 8. Rota Baseline (random available engineer)
-        rota_picks = rng.choice(avail_eng_ids, size=3, replace=False).tolist()
-        rota_top1_id = rota_picks[0]
-        rota_skill = skill_map.get((rota_top1_id, v, it), 0.0)
+        # 8. Rota Baseline (deterministic expectation: mean true_skill over available engineers)
+        rota_skill = rota_expected_skill(avail_skills)
         method_skills["Rota Baseline (Random Available Engineer)"].append(rota_skill)
         method_top3_best["Rota Baseline (Random Available Engineer)"].append(
-            best_avail_eid in rota_picks
+            rota_expected_top3_prob(len(avail_eng_ids))
         )
 
         records.append(

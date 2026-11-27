@@ -24,19 +24,11 @@ import pandas as pd
 
 from engine.knowledge import KnowledgeHub, is_fix_applicable
 from engine.loader import load_fix_catalogue, load_incidents
-
-
-def compute_bootstrap_ci(
-    values: np.ndarray | List[float],
-    n_resamples: int = 1000,
-    seed: int = 42,
-) -> Tuple[float, float]:
-    """Compute 95% bootstrap confidence interval."""
-    arr = np.asarray(values)
-    rng = np.random.default_rng(seed)
-    resamples = rng.choice(arr, size=(n_resamples, len(arr)), replace=True)
-    means = np.mean(resamples, axis=1)
-    return float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))
+from evaluation.common import (
+    compute_bootstrap_ci,
+    random_applicable_fix_expected_success,
+    random_retrieval_expected_purity,
+)
 
 
 def run_knowledge_evaluation(
@@ -83,14 +75,9 @@ def run_knowledge_evaluation(
         p_rate = sum(t["issue_type"] == target_issue for t in top3_plain) / 3.0
         plain_matches.append(p_rate)
 
-        # 3. Random retrieval baseline
-        rand_idxs = np.random.choice(history_indices, size=3, replace=False)
-        r_rate = (
-            sum(
-                hub.history_tickets.iloc[i]["issue_type"] == target_issue
-                for i in rand_idxs
-            )
-            / 3.0
+        # 3. Random retrieval baseline (deterministic analytic expectation)
+        r_rate = random_retrieval_expected_purity(
+            hub.history_tickets["issue_type"].tolist(), target_issue
         )
         random_matches.append(r_rate)
 
@@ -108,14 +95,16 @@ def run_knowledge_evaluation(
         rec_hist_successes.append(rec_succ)
         confidences.append(rec["confidence"])
 
-        # Random applicable fix baseline
+        # Random applicable fix baseline (deterministic per-incident mean over applicable fixes)
         app_fids = [
             str(f_id)
             for f_id, f_data in fixes.iterrows()
             if is_fix_applicable(f_data, inc_row)
         ]
-        rand_fid = np.random.choice(app_fids)
-        rand_succ = hub.fix_historical_success.get(rand_fid, 0.75)
+        rand_fid = f"MEAN({len(app_fids)})"
+        rand_succ = random_applicable_fix_expected_success(
+            app_fids, hub.fix_historical_success
+        )
         rand_hist_successes.append(rand_succ)
 
         records.append(
