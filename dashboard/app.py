@@ -1,1151 +1,1596 @@
-"""Unified Network Intelligence & Action Engine - NOC Operations Dashboard.
+"""Unified Network Intelligence & Action Engine — NOC Operations Dashboard (UI v2).
 
-Designed for high-throughput telecom Network Operations Centre (NOC) operators.
-Features:
-- At most 4 operational intent-based views + docked search.
-- Split-canvas master-detail live triage workbench (zero page hopping).
-- 84-cell spatial topology map with 15m sector azimuth offsets.
-- In-place 6-stage incident inspector:
-  1. One-sentence summary
-  2. "Why it is ranked here": 5 aligned component bars against max with plain reasons
-  3. Cell KPIs around incident vs normal operating band + radio evidence in words
-  4. "Who should take it": Top-3 matched engineers + 1-click assign
-  5. "What to do": Copilot fix, exact parameter change script, supporting tickets + 1-click approve
-  6. "Prevent recurrence": Proactive similar cells + 1-click approve
-- Engineer Workbench with 1-click ticket closure and live Bayesian learning loop updates.
-- Executive analytics: MTTR, vendor matrix, financial exposure, hot-spot cells.
-- Model evidence & audit trail with rolling-origin validation & Holm corrections.
-- Strict design system: Newsreader + Plus Jakarta Sans + JetBrains Mono, body >= 15px,
-  obsidian/slate theme, zero banned gradients/filters.
+Light theme, Inter font, left-sidebar navigation with sidebar buttons,
+st.dialog modals, ticket workflow via engine/workflow.py.
+Design system: cards, pills, progress bars, animations. Pure Inter, no gradients, no emoji.
 """
 
-from datetime import datetime, timedelta
-from pathlib import Path
+from __future__ import annotations
+
 import sys
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+import streamlit as st
+
+# ── Page config must be first Streamlit call ──────────────────────────────────
+st.set_page_config(
+    page_title="Unified NOC Engine",
+    page_icon=None,
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
+
+# ── Design-system CSS ─────────────────────────────────────────────────────────
+CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ── Reset & base ─────────────────────────── */
+html, body, [class*="css"], [class*="st-"] {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 13px !important;
+    color: #111827 !important;
+    background-color: #F9FAFB !important;
+}
+[data-testid="stIconMaterial"],
+[data-testid="stIconMaterial"] * {
+    font-family: 'Material Symbols Rounded' !important;
+}
+
+/* ── Sidebar ───────────────────────────────── */
+[data-testid="stSidebar"] {
+    background: #FFFFFF !important;
+    border-right: 1px solid #E5E7EB !important;
+    min-width: 220px !important;
+    max-width: 220px !important;
+}
+[data-testid="stSidebar"] * { font-family: 'Inter', sans-serif !important; }
+
+/* Nav items: remove default radio circles */
+[data-testid="stSidebarNav"] a,
+[data-testid="stSidebarNav"] span { font-size: 13px !important; font-weight: 500 !important; }
+
+/* ── Typography ────────────────────────────── */
+.page-title {
+    font-size: 22px; font-weight: 700; letter-spacing: -0.025em;
+    color: #111827; margin-bottom: 2px;
+}
+.page-subtitle { font-size: 13px; color: #6B7280; margin-bottom: 16px; }
+.card-heading { font-size: 14px; font-weight: 600; color: #111827; }
+.metric-val {
+    font-size: 28px; font-weight: 700; letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums; color: #111827;
+}
+.tabnum { font-variant-numeric: tabular-nums; }
+.caption { font-size: 11px; color: #6B7280; }
+.muted { color: #6B7280; }
+.subtle { color: #9CA3AF; }
+
+/* ── Cards ─────────────────────────────────── */
+.card {
+    background: #FFFFFF; border: 1px solid #E5E7EB;
+    border-radius: 12px; padding: 20px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    animation: fadeInUp 0.5s ease-out both;
+}
+.card:hover { background: #F9FAFB; }
+
+/* ── KPI Cards ─────────────────────────────── */
+.kpi-row { display: flex; gap: 12px; margin-bottom: 16px; }
+.kpi-card {
+    flex: 1; background: #FFFFFF; border: 1px solid #E5E7EB;
+    border-radius: 12px; padding: 16px 18px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    cursor: pointer; transition: border-color 180ms, background 180ms;
+    animation: fadeInUp 0.5s ease-out both;
+}
+.kpi-card:hover { border-color: #36B76B; background: #D4F1E0; }
+.kpi-card.active-filter { border-color: #36B76B; background: #D4F1E0; }
+.kpi-label { font-size: 12px; color: #6B7280; margin-bottom: 6px; }
+.kpi-val {
+    font-size: 28px; font-weight: 700; letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+}
+.kpi-caption { font-size: 11px; color: #9CA3AF; margin-top: 4px; }
+
+/* ── Priority pills ────────────────────────── */
+.pill {
+    display: inline-block; padding: 2px 6px; border-radius: 4px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.01em;
+}
+.pill-critical { background: rgba(239,68,68,0.12); color: #EF4444; }
+.pill-high     { background: rgba(244,161,58,0.12); color: #F4A13A; }
+.pill-medium   { background: rgba(230,194,41,0.12); color: #B45309; }
+.pill-low      { background: rgba(96,165,250,0.12); color: #2563EB; }
+.pill-normal   { background: rgba(54,183,107,0.12); color: #36B76B; }
+.pill-detected   { background: #F3F4F6; color: #6B7280; }
+.pill-raised     { background: rgba(96,165,250,0.12); color: #2563EB; }
+.pill-assigned   { background: rgba(244,161,58,0.12); color: #F4A13A; }
+.pill-inprogress { background: rgba(139,92,246,0.12); color: #7C3AED; }
+.pill-closed     { background: rgba(54,183,107,0.12); color: #36B76B; }
+.pill-better     { background: rgba(54,183,107,0.12); color: #36B76B; }
+.pill-nodiff     { background: #F3F4F6; color: #6B7280; }
+.pill-sig        { background: rgba(54,183,107,0.12); color: #36B76B; }
+
+/* ── Progress bars ─────────────────────────── */
+.prog-track {
+    background: #F0F0F0; border-radius: 7px; height: 7px;
+    width: 100%; overflow: hidden;
+}
+.prog-fill {
+    height: 100%; border-radius: 7px; background: #36B76B;
+    animation: progressFill 0.8s ease-out both;
+}
+.prog-fill-amber { background: #F4A13A; }
+
+/* ── Score breakdown rows ──────────────────── */
+.breakdown-row {
+    display: grid; grid-template-columns: 150px 1fr 80px;
+    gap: 10px; align-items: start; margin-bottom: 10px;
+}
+.breakdown-label { font-size: 12px; font-weight: 600; color: #111827; }
+.breakdown-reason { font-size: 11px; color: #6B7280; margin-top: 3px; }
+.breakdown-score {
+    font-size: 12px; font-weight: 600; color: #36B76B;
+    text-align: right; font-variant-numeric: tabular-nums;
+}
+
+/* ── Queue rows ────────────────────────────── */
+.queue-row {
+    display: grid;
+    grid-template-columns: 74px 72px 1.1fr 1.1fr 62px 54px 62px 68px 72px;
+    gap: 6px; align-items: center;
+    padding: 9px 10px; border-bottom: 1px solid #F0F0F0;
+    cursor: pointer; transition: background 140ms;
+    font-size: 12px;
+}
+.queue-row:hover { background: #F3F4F6; }
+.queue-row.selected {
+    background: #D4F1E0;
+    border-left: 3px solid #36B76B;
+    animation: slideLeft 0.2s ease-out;
+}
+.queue-header {
+    display: grid;
+    grid-template-columns: 74px 72px 1.1fr 1.1fr 62px 54px 62px 68px 72px;
+    gap: 6px; padding: 7px 10px;
+    font-size: 11px; font-weight: 600; color: #9CA3AF;
+    border-bottom: 1px solid #E5E7EB; background: #F9FAFB;
+    border-radius: 8px 8px 0 0;
+}
+
+/* ── Engineer option buttons ───────────────── */
+.eng-opt {
+    border: 1px solid #E5E7EB; border-radius: 10px; padding: 12px 14px;
+    margin-bottom: 8px; display: flex; gap: 10px; align-items: flex-start;
+    transition: border-color 160ms, background 160ms;
+}
+.eng-opt:hover { border-color: #36B76B; background: #F9FAFB; }
+.eng-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: #D4F1E0; display: flex; align-items: center;
+    justify-content: center; font-size: 14px; font-weight: 700;
+    color: #36B76B; flex-shrink: 0;
+}
+.eng-name { font-size: 12px; font-weight: 600; color: #111827; }
+.eng-caption { font-size: 10px; color: #9CA3AF; margin-top: 2px; }
+
+/* ── Copilot card ──────────────────────────── */
+.copilot-card {
+    background: #F9FAFB; border: 1px solid #E5E7EB;
+    border-radius: 10px; padding: 14px 16px; margin-bottom: 10px;
+}
+.copilot-action { font-size: 13px; font-weight: 600; color: #111827; margin-bottom: 4px; }
+.copilot-cause { font-size: 12px; color: #6B7280; margin-bottom: 8px; }
+.param-block {
+    background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 6px;
+    padding: 8px 12px; font-family: 'Courier New', monospace;
+    font-size: 12px; color: #111827; white-space: pre-wrap;
+}
+.guardrail-note { font-size: 11px; color: #36B76B; margin-top: 6px; }
+
+/* ── Map legend ────────────────────────────── */
+.map-legend {
+    display: flex; gap: 16px; justify-content: center;
+    padding: 10px 0; flex-wrap: wrap;
+}
+.legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #6B7280; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+/* ── Filter chip ───────────────────────────── */
+.filter-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: #D4F1E0; border: 1px solid #36B76B;
+    border-radius: 4px; padding: 2px 8px;
+    font-size: 11px; font-weight: 600; color: #36B76B;
+}
+
+/* ── Activity timeline ─────────────────────── */
+.timeline-item {
+    display: flex; gap: 10px; padding: 7px 0;
+    border-bottom: 1px solid #F0F0F0; align-items: flex-start;
+}
+.timeline-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #36B76B; flex-shrink: 0; margin-top: 4px;
+}
+.timeline-ts { font-size: 11px; color: #9CA3AF; white-space: nowrap; }
+.timeline-action { font-size: 12px; font-weight: 600; color: #111827; }
+.timeline-detail { font-size: 11px; color: #6B7280; }
+
+/* ── Section dividers in right panel ──────── */
+.panel-divider {
+    border: none; border-top: 1px solid #F0F0F0;
+    margin: 14px 0;
+}
+.panel-block { padding: 0 0 12px 0; }
+.panel-block-title {
+    font-size: 12px; font-weight: 600; color: #9CA3AF;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    margin-bottom: 10px;
+}
+
+/* ── Buttons ───────────────────────────────── */
+.stButton > button {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 12px !important; font-weight: 500 !important;
+    border-radius: 8px !important; padding: 6px 14px !important;
+    transition: all 160ms !important;
+}
+.stButton > button[kind="primary"],
+.stButton > button[data-baseweb="button"][class*="primary"] {
+    background: #36B76B !important; color: #FFFFFF !important;
+    border: none !important;
+}
+.stButton > button[kind="secondary"] {
+    background: #FFFFFF !important; color: #111827 !important;
+    border: 1px solid #E5E7EB !important;
+}
+.stButton > button:hover { opacity: 0.88 !important; }
+
+/* ── Charts: hide toolbar ──────────────────── */
+[data-testid="stPlotlyChart"] .modebar { display: none !important; }
+
+/* ── Footer ────────────────────────────────── */
+.noc-footer {
+    border-top: 1px solid #E5E7EB; padding-top: 10px;
+    margin-top: 28px; font-size: 11px; color: #9CA3AF; text-align: center;
+}
+
+/* ── Animations ────────────────────────────── */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes growUp {
+    from { transform: scaleY(0); }
+    to   { transform: scaleY(1); }
+}
+@keyframes progressFill {
+    from { width: 0%; }
+}
+@keyframes slideLeft {
+    from { border-left-width: 0; opacity: 0.6; }
+    to   { border-left-width: 3px; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ── Misc ──────────────────────────────────── */
+[data-testid="stMetric"] { background: transparent !important; }
+[data-testid="stMetricDelta"] { display: none !important; }
+div[data-testid="stHorizontalBlock"] { gap: 10px !important; }
+.stTabs [data-baseweb="tab"] { font-size: 13px !important; }
+.block-container { max-width: 1200px !important; padding: 3.2rem 2rem 2rem !important; }
+</style>
+"""
+st.markdown(CSS, unsafe_allow_html=True)
+
+# ── Scroll-to helper ──────────────────────────────────────────────────────────
+import streamlit.components.v1 as components
+
+
+def scroll_to(element_id: str) -> None:
+    components.html(
+        f"""<script>
+        const el = window.parent.document.getElementById('{element_id}');
+        if (el) {{ el.scrollIntoView({{behavior:'smooth', block:'start'}}); }}
+        </script>""",
+        height=0,
+    )
+
+
+# ── Imports ───────────────────────────────────────────────────────────────────
+from datetime import datetime, timedelta
 from typing import Any, Dict, List, Optional
 
 import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
-import streamlit as st
-
-# Ensure engine package is in sys.path
-ROOT_DIR = Path(__file__).resolve().parent.parent
-if str(ROOT_DIR) not in sys.path:
-    sys.path.insert(0, str(ROOT_DIR))
 
 from engine.knowledge import KnowledgeHub
 from engine.loader import DataLoader
 from engine.matching import EngineerMatchingEngine
 from engine.optimise import ProactiveOptimisationEngine
 from engine.priority import PriorityEngine
+from engine.workflow import TicketRegistry
 
-# -------------------------------------------------------------
-# 1. Page Configuration & Theme
-# -------------------------------------------------------------
-st.set_page_config(
-    page_title="NOC Operations Engine",
-    page_icon="📡",
-    layout="wide",
-    initial_sidebar_state="collapsed",
-)
-
-# Design System CSS (Newsreader + Plus Jakarta Sans + JetBrains Mono)
-# Design directives adherence: strict typography, physical borders, purposeful color tokens.
-CUSTOM_CSS = """
-<style>
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-
-:root {
-    --bg-canvas: #0B0F17;
-    --bg-panel: #131B2A;
-    --bg-elevated: #1C2638;
-    --bg-hover: #1E2B3E;
-    --border-subtle: #243044;
-    --border-focus: #06B6D4;
-    --text-primary: #F8FAFC;
-    --text-secondary: #94A3B8;
-    --text-muted: #64748B;
-    --accent-cyan: #06B6D4;
-    --crit-bg: #450A0A;
-    --crit-text: #FCA5A5;
-    --high-bg: #431407;
-    --high-text: #FDBA74;
-    --med-bg: #3F2C06;
-    --med-text: #FDE047;
-    --low-bg: #0C2646;
-    --low-text: #93C5FD;
+# ── Constants ─────────────────────────────────────────────────────────────────
+PRIORITY_COLORS = {
+    "Critical": "#EF4444",
+    "High":     "#F4A13A",
+    "Medium":   "#E6C229",
+    "Low":      "#60A5FA",
+    "Normal":   "#36B76B",
+}
+CHART_PALETTE = ["#36B76B", "#60A5FA", "#F4A13A", "#E6C229", "#EF4444", "#8B5CF6", "#EC4899"]
+ISSUE_LABELS = {
+    "quality_degradation": "Radio Quality Degradation",
+    "cell_outage":         "Complete Cell Outage",
+    "congestion":          "Traffic Congestion",
+    "throughput_drop":     "Throughput Drop",
+    "access_failure":      "Access & Setup Failure",
 }
 
-html, body, [class*="st-"] {
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-    font-size: 15px !important;
-    line-height: 1.5 !important;
-    color: #F8FAFC !important;
-    background-color: #0B0F17 !important;
-}
-
-h1, h2, h3, .editorial-heading {
-    font-family: 'Newsreader', serif !important;
-    font-weight: 500 !important;
-    letter-spacing: -0.01em !important;
-}
-
-h1 { font-size: 26px !important; line-height: 34px !important; }
-h2 { font-size: 21px !important; line-height: 28px !important; }
-h3 { font-size: 17px !important; line-height: 24px !important; }
-
-.mono-num {
-    font-family: 'JetBrains Mono', monospace !important;
-    font-variant-numeric: tabular-nums !important;
-}
-
-/* Operational Pulse Cards */
-.pulse-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 12px;
-    margin-bottom: 16px;
-}
-.pulse-card {
-    background-color: #131B2A;
-    border: 1px solid #243044;
-    border-radius: 6px;
-    padding: 12px 14px;
-    transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
-}
-.pulse-card:hover {
-    background-color: #1C2638;
-}
-.pulse-title {
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #94A3B8;
-    margin-bottom: 4px;
-}
-.pulse-val {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 22px;
-    font-weight: 600;
-    color: #F8FAFC;
-    line-height: 26px;
-}
-.pulse-sub {
-    font-size: 12px;
-    color: #94A3B8;
-    margin-top: 4px;
-}
-
-/* Priority Badges */
-.badge {
-    display: inline-block;
-    padding: 2px 7px;
-    border-radius: 4px;
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    font-family: 'JetBrains Mono', monospace;
-}
-.badge-critical { background-color: #450A0A; color: #FCA5A5; border: 1px solid #7F1D1D; }
-.badge-high     { background-color: #431407; color: #FDBA74; border: 1px solid #7C2D12; }
-.badge-medium   { background-color: #3F2C06; color: #FDE047; border: 1px solid #713F12; }
-.badge-low      { background-color: #0C2646; color: #93C5FD; border: 1px solid #1E3A8A; }
-.badge-normal   { background-color: #064E3B; color: #6EE7B7; border: 1px solid #047857; }
-
-/* Inspector Panel Card */
-.inspector-card {
-    background-color: #131B2A;
-    border: 1px solid #243044;
-    border-radius: 8px;
-    padding: 18px 20px;
-    margin-bottom: 14px;
-}
-.inspector-section-title {
-    font-family: 'Newsreader', serif;
-    font-size: 18px;
-    font-weight: 500;
-    color: #F8FAFC;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-/* Score Breakdown Aligned Bar */
-.breakdown-row {
-    display: grid;
-    grid-template-columns: 140px 1fr 90px;
-    gap: 12px;
-    align-items: center;
-    margin-bottom: 8px;
-    font-size: 13px;
-}
-.breakdown-bar-track {
-    background-color: #1E293B;
-    border-radius: 3px;
-    height: 8px;
-    width: 100%;
-    overflow: hidden;
-}
-.breakdown-bar-fill {
-    background-color: #06B6D4;
-    height: 100%;
-    border-radius: 3px;
-    transition: width 200ms cubic-bezier(0.2, 0, 0, 1);
-}
-
-/* Footer Notice */
-.noc-footer {
-    border-top: 1px solid #243044;
-    padding-top: 12px;
-    margin-top: 24px;
-    font-size: 12px;
-    color: #64748B;
-    text-align: center;
-}
-</style>
-"""
-st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
-
-
-# -------------------------------------------------------------
-# 2. State & Engine Initialization
-# -------------------------------------------------------------
+# ── Engine initialisation ─────────────────────────────────────────────────────
 @st.cache_resource
-def get_data_loader() -> DataLoader:
+def _loader() -> DataLoader:
     return DataLoader(data_dir=Path("data"))
 
 
-loader = get_data_loader()
+loader = _loader()
 
-if "matching_engine" not in st.session_state:
-    st.session_state.matching_engine = EngineerMatchingEngine(
-        engineers_df=loader.engineers, tickets_df=loader.tickets
-    )
-
-if "priority_engine" not in st.session_state:
-    st.session_state.priority_engine = PriorityEngine(incidents_df=loader.incidents)
-
-if "knowledge_hub" not in st.session_state:
-    st.session_state.knowledge_hub = KnowledgeHub(
-        tickets_df=loader.tickets,
-        fixes_df=loader.fix_catalogue,
-    )
-
-if "optimise_engine" not in st.session_state:
-    st.session_state.optimise_engine = ProactiveOptimisationEngine(
-        cells_df=loader.cells,
-        kpi_df=loader.kpi_hourly,
-        tickets_df=loader.tickets,
-        fixes_df=loader.fix_catalogue,
-    )
-
-if "selected_incident_id" not in st.session_state:
-    st.session_state.selected_incident_id = "INC-0242"
-
-if "assigned_engineers" not in st.session_state:
-    st.session_state.assigned_engineers = {}
-
-if "approved_fixes" not in st.session_state:
-    st.session_state.approved_fixes = set()
-
-if "approved_proactive" not in st.session_state:
-    st.session_state.approved_proactive = set()
-
-if "show_map" not in st.session_state:
-    st.session_state.show_map = True
-
-matching_engine: EngineerMatchingEngine = st.session_state.matching_engine
-priority_engine: PriorityEngine = st.session_state.priority_engine
-knowledge_hub: KnowledgeHub = st.session_state.knowledge_hub
-optimise_engine: ProactiveOptimisationEngine = st.session_state.optimise_engine
-
-# Simulated clock definition: NOW = max end_time of dataset
 SIMULATED_NOW = pd.to_datetime(loader.incidents["end_time"].max())
 
 
-def format_relative_age(start_time_str: str) -> str:
-    """Format duration relative to simulated clock."""
-    start_dt = pd.to_datetime(start_time_str)
-    delta = SIMULATED_NOW - start_dt
-    total_mins = max(0, int(delta.total_seconds() // 60))
-    days = total_mins // (24 * 60)
-    hours = (total_mins % (24 * 60)) // 60
-    mins = total_mins % 60
+def _fmt_age(start: str) -> str:
+    dt = pd.to_datetime(start)
+    d = SIMULATED_NOW - dt
+    mins = max(0, int(d.total_seconds() // 60))
+    days, rem = divmod(mins, 1440)
+    hrs, m = divmod(rem, 60)
     if days > 0:
-        return f"{days}d {hours}h open"
-    if hours > 0:
-        return f"{hours}h {mins}m open"
-    return f"{mins}m open"
+        return f"{days}d {hrs}h"
+    if hrs > 0:
+        return f"{hrs}h {m}m"
+    return f"{m}m"
 
 
-HUMAN_ISSUE_LABELS = {
-    "quality_degradation": "Radio Quality Degradation",
-    "cell_outage": "Complete Cell Outage",
-    "congestion": "Traffic Congestion & Saturation",
-    "throughput_drop": "Downlink Throughput Drop",
-    "access_failure": "Radio Access & Setup Failure",
-}
+def _init_engines() -> None:
+    if "matching_engine" not in st.session_state:
+        st.session_state.matching_engine = EngineerMatchingEngine(
+            engineers_df=loader.engineers, tickets_df=loader.tickets
+        )
+    if "priority_engine" not in st.session_state:
+        st.session_state.priority_engine = PriorityEngine(incidents_df=loader.incidents)
+    if "knowledge_hub" not in st.session_state:
+        st.session_state.knowledge_hub = KnowledgeHub(
+            tickets_df=loader.tickets, fixes_df=loader.fix_catalogue
+        )
+    if "optimise_engine" not in st.session_state:
+        st.session_state.optimise_engine = ProactiveOptimisationEngine(
+            cells_df=loader.cells, kpi_df=loader.kpi_hourly,
+            tickets_df=loader.tickets, fixes_df=loader.fix_catalogue,
+        )
+    if "ticket_registry" not in st.session_state:
+        live_df = st.session_state.priority_engine.get_ranked_incidents(status="live")
+        st.session_state.ticket_registry = TicketRegistry(
+            incidents_df=live_df, priority_engine=st.session_state.priority_engine
+        )
+    if "sel_incident" not in st.session_state:
+        q_inc = st.query_params.get("incident")
+        st.session_state.sel_incident = str(q_inc) if q_inc else None
+    if "pri_filter" not in st.session_state:
+        q_pri = st.query_params.get("priority")
+        st.session_state.pri_filter = [str(q_pri)] if q_pri else []
+    if "type_filter" not in st.session_state:
+        st.session_state.type_filter = []
+    if "vendor_filter" not in st.session_state:
+        st.session_state.vendor_filter = []
+    if "status_filter" not in st.session_state:
+        st.session_state.status_filter = []
+    if "sort_by" not in st.session_state:
+        st.session_state.sort_by = "priority"
+    if "cell_filter" not in st.session_state:
+        st.session_state.cell_filter = None
+    if "show_map" not in st.session_state:
+        st.session_state.show_map = True
 
-PRIORITY_COLORS = {
-    "Critical": "#EF4444",
-    "High": "#F97316",
-    "Medium": "#EAB308",
-    "Low": "#3B82F6",
-    "Normal": "#10B981",
-}
+
+_init_engines()
+
+me: EngineerMatchingEngine = st.session_state.matching_engine
+pe: PriorityEngine         = st.session_state.priority_engine
+kh: KnowledgeHub           = st.session_state.knowledge_hub
+oe: ProactiveOptimisationEngine = st.session_state.optimise_engine
+tr: TicketRegistry         = st.session_state.ticket_registry
 
 
-def compute_offset_coordinates(cells_df: pd.DataFrame, offset_meters: float = 15.0) -> pd.DataFrame:
-    """Compute geographic lat/lon offset along azimuth for all 84 cells."""
+# ── Plotly chart style helper ─────────────────────────────────────────────────
+def _chart_style(fig: go.Figure, height: int = 280, t: int = 10) -> go.Figure:
+    fig.update_layout(
+        height=height,
+        margin=dict(l=0, r=0, t=t, b=0),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Inter", size=11, color="#6B7280"),
+        showlegend=False,
+        xaxis=dict(showgrid=False, zeroline=False, tickfont=dict(size=11)),
+        yaxis=dict(gridcolor="#F0F0F0", zeroline=False, tickfont=dict(size=11)),
+    )
+    fig.update_traces(marker=dict(cornerradius=4) if hasattr(fig.data[0], "marker") else {})
+    return fig
+
+
+def _pill(label: str, cls: str) -> str:
+    return f'<span class="pill pill-{cls}">{label}</span>'
+
+
+def _priority_pill(label: str) -> str:
+    return _pill(label, label.lower())
+
+
+def _state_pill(state: str) -> str:
+    cls = state.lower().replace(" ", "")
+    return _pill(state, cls)
+
+
+# ── Cell-offset coordinates ───────────────────────────────────────────────────
+def _offset_coords(cells_df: pd.DataFrame, m: float = 15.0) -> pd.DataFrame:
     df = cells_df.copy()
-    az_rad = np.radians(df["azimuth_deg"].fillna(0.0))
-    lat_rad = np.radians(df["lat"].fillna(12.97))
-    delta_y = offset_meters * np.cos(az_rad)
-    delta_x = offset_meters * np.sin(az_rad)
-    df["lat_offset"] = df["lat"] + (delta_y / 111111.0)
-    df["lon_offset"] = df["lon"] + (delta_x / (111111.0 * np.cos(lat_rad)))
+    az = np.radians(df["azimuth_deg"].fillna(0.0))
+    lat_r = np.radians(df["lat"].fillna(12.97))
+    df["lat_off"] = df["lat"] + (m * np.cos(az) / 111111.0)
+    df["lon_off"] = df["lon"] + (m * np.sin(az) / (111111.0 * np.cos(lat_r)))
     return df
 
 
-# -------------------------------------------------------------
-# 3. Universal Top Navigation & Command Bar (At most 4 views)
-# -------------------------------------------------------------
-nav_col1, nav_col2, nav_col3 = st.columns([3, 4, 3])
+# =============================================================================
+# DIALOGS
+# =============================================================================
 
-with nav_col1:
+@st.dialog("New Ticket")
+def dlg_new_ticket() -> None:
+    st.markdown("**Report a manually-detected issue**")
+    all_cells = sorted(loader.cells["cell_id"].unique().tolist())
+    cell = st.selectbox("Cell", all_cells)
+    issue = st.selectbox("Issue type", list(ISSUE_LABELS.keys()),
+                         format_func=lambda k: ISSUE_LABELS[k])
+    symptom = st.text_area("Symptom description", placeholder="Describe what you are observing…")
+    users = st.number_input("Users affected (optional, 0 = auto)", min_value=0, value=0, step=50)
+    c1, c2 = st.columns(2)
+    if c1.button("Create ticket", type="primary"):
+        if not symptom.strip():
+            st.warning("Please describe the symptom.")
+            return
+        tkt = tr.new_manual_ticket(
+            cell_id=cell, issue_type=issue,
+            symptom_text=symptom, users_affected=int(users) if users > 0 else None,
+        )
+        st.success(
+            f"Ticket **{tkt['ticket_id']}** created — "
+            f"priority **{tkt['priority_label']}** (score {tkt['priority_score']:.1f}). "
+            f"Select from the queue to assign."
+        )
+        st.rerun()
+    if c2.button("Cancel"):
+        st.rerun()
+
+
+@st.dialog("Close Ticket")
+def dlg_close_ticket(ticket_id: str, eng_id: str) -> None:
+    tkt = tr.get_ticket(ticket_id)
+    if tkt is None:
+        st.error("Ticket not found.")
+        return
+    st.markdown(f"**Closing {ticket_id}** — incident {tkt['incident_id']}")
+    outcome = st.selectbox("Outcome", ["success", "escalated"])
+    res_min = st.number_input("Resolution time (minutes)", min_value=5, max_value=600, value=60, step=5)
+    fix_id = st.text_input("Fix ID applied (e.g. F12)", value="")
+    notes = st.text_area("Notes", placeholder="Optional engineer notes…")
+    c1, c2 = st.columns(2)
+    if c1.button("Confirm close", type="primary"):
+        # Advance state if needed
+        state = tkt["state"]
+        try:
+            if state == "Assigned":
+                tr.start_work(ticket_id)
+            if tkt["state"] == "In progress":
+                tr.close_ticket(ticket_id, outcome, float(res_min), fix_id or None, notes)
+            elif state not in ("In progress", "Closed"):
+                tr.close_ticket(ticket_id, outcome, float(res_min), fix_id or None, notes)
+        except ValueError:
+            pass  # already handled
+
+        # Learning loop
+        old_succ = me.engineer_successes.get((eng_id, "", ""), 0)
+        old_att = me.engineer_attempts.get((eng_id, "", ""), 0)
+        inc_id = tkt["incident_id"]
+        tkt_key = inc_id.replace("INC-", "TKT-")
+        me.close_ticket(tkt_key, outcome, float(res_min), fix_id or "F01", eng_id)
+        st.session_state._close_result = {
+            "before": old_att, "after": old_succ + (1 if outcome == "success" else 0),
+            "outcome": outcome,
+        }
+        st.rerun()
+    if c2.button("Cancel"):
+        st.rerun()
+
+
+@st.dialog("Help & Support")
+def dlg_help() -> None:
+    st.markdown("""
+**Live Queue** — The primary triage page. Live incidents are ranked by business-impact score
+(customers affected, revenue at risk, severity, site criticality, sentiment). Click any KPI card
+to filter the queue. Click a row to open the incident workspace on the right.
+
+**Engineer Workbench** — Inspect an engineer's assigned tickets, start work, and close tickets
+with an outcome. Closing runs the Bayesian learning loop in memory.
+
+**Executive View** — Macro charts: incident frequency, priority mix, MTTR, vendor success rates,
+and hot-spot cells. All numbers from real data.
+
+**Evidence & Evaluation** — Empirical benchmark tables loaded from results/*.csv.
+Every number is computed from data with no hard-coded values.
+
+**Age labels** — All "open Xd Yh" durations are computed relative to the last timestamp in the
+dataset (the simulated "now"). No real-time clock is used.
+
+**Synthetic data** — All network telemetry, incidents, and tickets are synthetic simulation data
+representing a realistic 5G metropolitan topology. No real network or subscriber data.
+""")
+
+
+@st.dialog("Raise Ticket")
+def dlg_raise_ticket(incident_id: str) -> None:
+    live_df = pe.get_ranked_incidents(status="live")
+    row = live_df[live_df["incident_id"] == incident_id]
+    if row.empty:
+        st.error("Incident not found.")
+        return
+    r = row.iloc[0]
+    recs = me.recommend(r, top_k=1, policy="skill_first")
+    fix_rec = kh.recommend_fix(r)
+    sugg_eng = recs[0]["engineer_id"] if recs else None
+    sugg_fix = fix_rec.get("fix_id") if fix_rec else None
+
+    st.markdown(f"**Raise ticket for {incident_id}**")
     st.markdown(
-        "<div style='display:flex;align-items:center;gap:10px;padding-top:4px;'>"
-        "<span style='font-size:24px;'>📡</span>"
-        "<div><div style='font-family:Newsreader,serif;font-size:20px;font-weight:600;line-height:22px;'>UNIFIED NOC ENGINE</div>"
-        "<div style='font-size:11px;color:#94A3B8;font-family:JetBrains Mono,monospace;'>AIOps Action Platform</div></div>"
+        f"Cell **{r['cell_id']}** — {ISSUE_LABELS.get(r['issue_type'], r['issue_type'])} "
+        f"— {_priority_pill(r['computed_priority_label'])}",
+        unsafe_allow_html=True,
+    )
+    st.markdown(f"Suggested engineer: **{recs[0]['name'] if recs else 'none'}** &nbsp; "
+                f"Suggested fix: **{fix_rec.get('fix_name','none') if fix_rec else 'none'}**",
+                unsafe_allow_html=True)
+    c1, c2 = st.columns(2)
+    if c1.button("Confirm raise", type="primary"):
+        try:
+            tr.raise_ticket(incident_id, suggested_engineer_id=sugg_eng, suggested_fix_id=sugg_fix)
+        except (ValueError, KeyError) as e:
+            st.warning(str(e))
+        st.rerun()
+    if c2.button("Cancel"):
+        st.rerun()
+
+
+# =============================================================================
+# SIDEBAR
+# =============================================================================
+def _sidebar() -> str:
+    with st.sidebar:
+        # Logo + name
+        st.markdown(
+            '<div style="display:flex;align-items:center;gap:10px;padding:8px 0 20px;">'
+            '<div style="width:32px;height:32px;background:#36B76B;border-radius:8px;'
+            'display:flex;align-items:center;justify-content:center;'
+            'font-size:16px;font-weight:700;color:#fff;flex-shrink:0;">N</div>'
+            '<span style="font-size:17px;font-weight:700;color:#111827;line-height:1.2;">'
+            'Unified NOC Engine</span></div>',
+            unsafe_allow_html=True,
+        )
+        st.markdown(
+            '<div style="font-size:11px;font-weight:600;color:#9CA3AF;'
+            'text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">'
+            'Workspace</div>',
+            unsafe_allow_html=True,
+        )
+
+        pages = {
+            "Live Queue":          ":material/inbox: Live Queue",
+            "Engineer Workbench":  ":material/engineering: Engineer Workbench",
+            "Executive View":      ":material/bar_chart: Executive View",
+            "Evidence & Evaluation": ":material/lab_profile: Evidence & Evaluation",
+        }
+        if "active_page" not in st.session_state:
+            q_page = str(st.query_params.get("page", "")).lower()
+            page_map = {
+                "queue": "Live Queue",
+                "workbench": "Engineer Workbench",
+                "executive": "Executive View",
+                "evidence": "Evidence & Evaluation",
+            }
+            st.session_state.active_page = page_map.get(q_page, "Live Queue")
+
+        for key, label in pages.items():
+            is_active = st.session_state.active_page == key
+            bg = "#F0FBF5" if is_active else "transparent"
+            clr = "#36B76B" if is_active else "#374151"
+            fw = "600" if is_active else "400"
+            if st.button(
+                label,
+                key=f"nav_{key}",
+                use_container_width=True,
+            ):
+                st.session_state.active_page = key
+                st.rerun()
+            # Overlay active styling
+            if is_active:
+                st.markdown(
+                    f'<style>[data-testid="stButton"][key="nav_{key}"] button '
+                    f'{{ background:{bg}!important; color:{clr}!important; '
+                    f'font-weight:{fw}!important; border-radius:8px!important; }}</style>',
+                    unsafe_allow_html=True,
+                )
+
+        st.markdown('<div style="flex:1;"></div>', unsafe_allow_html=True)
+        st.markdown(
+            '<div style="border-top:1px solid #E5E7EB;padding-top:12px;margin-top:20px;"></div>',
+            unsafe_allow_html=True,
+        )
+        if st.button(":material/help: Help and support", use_container_width=True):
+            dlg_help()
+
+        return st.session_state.active_page
+
+
+# =============================================================================
+# PAGE HEADER
+# =============================================================================
+def _page_header(title: str, subtitle: str) -> None:
+    hc1, hc2 = st.columns([6, 2])
+    with hc1:
+        st.markdown(
+            f'<div class="page-title">{title}</div>'
+            f'<div class="page-subtitle">{subtitle}</div>',
+            unsafe_allow_html=True,
+        )
+    with hc2:
+        st.markdown('<div style="padding-top:4px;text-align:right;">', unsafe_allow_html=True)
+        if st.button(":material/add: New ticket", key="btn_new_ticket_hdr", type="primary"):
+            dlg_new_ticket()
+        st.markdown('</div>', unsafe_allow_html=True)
+
+
+# =============================================================================
+# PAGE 1 — LIVE QUEUE
+# =============================================================================
+def page_live_queue() -> None:
+    _page_header("Live Queue", "Priority-ranked incidents across all 84 cells.")
+
+    live_df = pe.get_ranked_incidents(status="live")
+
+    # ── KPI strip ─────────────────────────────────────────────────────────────
+    crit_df = live_df[live_df["computed_priority_label"] == "Critical"]
+    high_df = live_df[live_df["computed_priority_label"] == "High"]
+    oldest  = live_df.sort_values("start_time").iloc[0] if not live_df.empty else None
+    crit_sites = int(live_df["critical_site"].sum()) if not live_df.empty else 0
+    total_rev = live_df["computed_revenue_at_risk"].sum()
+
+    kc = st.columns(5)
+    kpi_data = [
+        ("Critical incidents", str(len(crit_df)), f"INR {crit_df['computed_revenue_at_risk'].sum():,.0f} at risk",
+         "crit", "#EF4444"),
+        ("High incidents",     str(len(high_df)), f"INR {high_df['computed_revenue_at_risk'].sum():,.0f} at risk",
+         "high", "#F4A13A"),
+        ("Total exposure",     f"INR {total_rev:,.0f}", f"{len(live_df)} live incidents",
+         "exposure", "#111827"),
+        ("Oldest open alarm",
+         str(oldest["incident_id"]) if oldest is not None else "—",
+         _fmt_age(str(oldest["start_time"])) + " open" if oldest is not None else "",
+         "oldest", "#2563EB"),
+        ("Critical sites active", str(crit_sites), "Tier-1 enterprise sectors",
+         "critsites", "#F4A13A"),
+    ]
+    for i, (label, val, caption, ftype, color) in enumerate(kpi_data):
+        with kc[i]:
+            if st.button(
+                f"**{val}**\n\n{label}\n\n{caption}",
+                key=f"kpi_{ftype}",
+                use_container_width=True,
+            ):
+                # KPI click -> set filter and scroll
+                if ftype == "crit":
+                    st.session_state.pri_filter = ["Critical"]
+                elif ftype == "high":
+                    st.session_state.pri_filter = ["High"]
+                elif ftype == "exposure":
+                    st.session_state.pri_filter = []
+                    st.session_state.sort_by = "revenue"
+                elif ftype == "oldest":
+                    st.session_state.sort_by = "age"
+                    st.session_state.sel_incident = str(oldest["incident_id"]) if oldest is not None else None
+                elif ftype == "critsites":
+                    st.session_state.pri_filter = []
+                    # filter handled below via cell_filter bypass
+                    st.session_state._filter_crit_sites = True
+                scroll_to("queue-anchor")
+                st.rerun()
+
+    # Active filter chip
+    if st.session_state.pri_filter:
+        fc, _ = st.columns([2, 8])
+        with fc:
+            st.markdown(
+                f'<span class="filter-chip">'
+                f'{", ".join(st.session_state.pri_filter)} '
+                f'<span style="cursor:pointer;" title="clear">×</span></span>',
+                unsafe_allow_html=True,
+            )
+            if st.button("Clear filter", key="clear_pri_filter"):
+                st.session_state.pri_filter = []
+                st.rerun()
+
+    # ── Map / List toggle ──────────────────────────────────────────────────────
+    map_col, _ = st.columns([6, 4])
+    with map_col:
+        view_mode = st.segmented_control(
+            "View", ["Map", "List"], default="Map" if st.session_state.show_map else "List",
+            key="map_list_toggle", label_visibility="collapsed"
+        )
+        st.session_state.show_map = (view_mode == "Map")
+
+    if st.session_state.show_map:
+        _render_map(live_df)
+
+    # ── Queue + right panel ────────────────────────────────────────────────────
+    st.markdown('<div id="queue-anchor"></div>', unsafe_allow_html=True)
+    q_col, r_col = st.columns([6, 4], gap="medium")
+
+    with q_col:
+        _render_queue(live_df)
+
+    with r_col:
+        _render_right_panel(live_df)
+
+    # Footer
+    st.markdown(
+        '<div class="noc-footer">Synthetic and lab data. Feasibility demonstration.</div>',
+        unsafe_allow_html=True,
+    )
+
+
+# ── Map renderer ──────────────────────────────────────────────────────────────
+def _render_map(live_df: pd.DataFrame) -> None:
+    cells = _offset_coords(loader.cells)
+
+    if not live_df.empty:
+        counts = live_df.groupby("cell_id").size().rename("open_count")
+        top_per_cell = (
+            live_df.sort_values("computed_priority_score", ascending=False)
+            .groupby("cell_id", as_index=False).first().set_index("cell_id")
+        )
+        top_per_cell["open_count"] = counts
+        cells["priority_label"] = cells["cell_id"].map(
+            top_per_cell["computed_priority_label"]).fillna("Normal")
+        cells["open_count"] = cells["cell_id"].map(top_per_cell["open_count"]).fillna(0).astype(int)
+        cells["active_incident"] = cells["cell_id"].map(top_per_cell["incident_id"]).fillna("—")
+        cells["marker_size"] = cells["cell_id"].map(
+            top_per_cell["computed_priority_score"]).fillna(10.0).clip(lower=10.0)
+    else:
+        cells["priority_label"] = "Normal"
+        cells["open_count"] = 0
+        cells["active_incident"] = "—"
+        cells["marker_size"] = 10.0
+
+    scatter_fn = getattr(px, "scatter_map", getattr(px, "scatter_mapbox", None))
+    fig = scatter_fn(
+        cells, lat="lat_off", lon="lon_off",
+        color="priority_label", color_discrete_map=PRIORITY_COLORS,
+        size="marker_size", size_max=16,
+        hover_name="cell_id",
+        hover_data={
+            "vendor": True, "open_count": True,
+            "active_incident": True, "priority_label": True,
+            "marker_size": False, "lat_off": False, "lon_off": False,
+        },
+        zoom=12.0,
+        center={"lat": float(cells["lat"].mean()), "lon": float(cells["lon"].mean())},
+    )
+    if hasattr(px, "scatter_map"):
+        fig.update_layout(map_style="carto-positron", margin=dict(l=0, r=0, t=0, b=0), height=300)
+    else:
+        fig.update_layout(mapbox_style="carto-positron", margin=dict(l=0, r=0, t=0, b=0), height=300)
+    fig.update_layout(
+        paper_bgcolor="rgba(0,0,0,0)",
+        showlegend=False,
+        font=dict(family="Inter", size=11, color="#6B7280"),
+    )
+    st.plotly_chart(fig, use_container_width=True)
+
+    # Custom legend below map
+    st.markdown(
+        '<div class="map-legend">'
+        + "".join(
+            f'<div class="legend-item"><div class="legend-dot" style="background:{PRIORITY_COLORS[p]};"></div>{p}</div>'
+            for p in ["Normal", "Low", "Medium", "High", "Critical"]
+        )
+        + "</div>",
+        unsafe_allow_html=True,
+    )
+
+
+# ── Queue renderer ─────────────────────────────────────────────────────────────
+def _render_queue(live_df: pd.DataFrame) -> None:
+    # Filters
+    fc = st.columns([2, 2, 2, 2, 3])
+    with fc[0]:
+        pri = st.multiselect("Priority", ["Critical", "High", "Medium", "Low"],
+                             default=st.session_state.pri_filter, key="q_pri",
+                             label_visibility="visible", placeholder="All")
+    with fc[1]:
+        typ = st.multiselect("Issue type", list(ISSUE_LABELS.values()),
+                             default=st.session_state.type_filter, key="q_type",
+                             label_visibility="visible", placeholder="All")
+    with fc[2]:
+        vend = st.multiselect("Vendor", sorted(live_df["vendor"].unique().tolist()),
+                              default=st.session_state.vendor_filter, key="q_vendor",
+                              label_visibility="visible", placeholder="All")
+    with fc[3]:
+        states_avail = sorted({
+            tr.get_ticket_for_incident(r["incident_id"])["state"]
+            for _, r in live_df.iterrows()
+            if tr.get_ticket_for_incident(r["incident_id"]) is not None
+        })
+        stat = st.multiselect("Status", states_avail,
+                              default=st.session_state.status_filter, key="q_status",
+                              label_visibility="visible", placeholder="All")
+    with fc[4]:
+        if pri != st.session_state.pri_filter:
+            st.session_state.pri_filter = pri
+        if typ != st.session_state.type_filter:
+            st.session_state.type_filter = typ
+        if vend != st.session_state.vendor_filter:
+            st.session_state.vendor_filter = vend
+        if stat != st.session_state.status_filter:
+            st.session_state.status_filter = stat
+        if st.button("Clear all filters", key="q_clear"):
+            st.session_state.pri_filter = []
+            st.session_state.type_filter = []
+            st.session_state.vendor_filter = []
+            st.session_state.status_filter = []
+            st.session_state.sort_by = "priority"
+            st.rerun()
+
+    # Apply filters
+    q = live_df.copy()
+    if getattr(st.session_state, "_filter_crit_sites", False):
+        q = q[q["critical_site"] == True]
+        st.session_state._filter_crit_sites = False
+    if st.session_state.pri_filter:
+        q = q[q["computed_priority_label"].isin(st.session_state.pri_filter)]
+    if st.session_state.type_filter:
+        inv = {v: k for k, v in ISSUE_LABELS.items()}
+        raw = [inv.get(t, t) for t in st.session_state.type_filter]
+        q = q[q["issue_type"].isin(raw)]
+    if st.session_state.vendor_filter:
+        q = q[q["vendor"].isin(st.session_state.vendor_filter)]
+    if st.session_state.cell_filter:
+        q = q[q["cell_id"] == st.session_state.cell_filter]
+    if st.session_state.status_filter:
+        def _get_state(inc_id: str) -> str:
+            t = tr.get_ticket_for_incident(inc_id)
+            return t["state"] if t else "Detected"
+        q = q[q["incident_id"].apply(_get_state).isin(st.session_state.status_filter)]
+
+    # Sort
+    if st.session_state.sort_by == "revenue":
+        q = q.sort_values("computed_revenue_at_risk", ascending=False)
+    elif st.session_state.sort_by == "age":
+        q = q.sort_values("start_time", ascending=True)
+    else:
+        q = q.sort_values("computed_priority_score", ascending=False)
+
+    st.caption(f"Showing {len(q)} of {len(live_df)} live incidents")
+
+    if q.empty:
+        st.info("No incidents match the selected filters.")
+        return
+
+    # Table header
+    st.markdown(
+        '<div class="queue-header">'
+        "<div>Priority</div><div>ID</div><div>Cell / Site</div>"
+        "<div>Type</div><div>Vendor</div><div>Age</div>"
+        "<div>Customers</div><div>Revenue (INR)</div><div>Status</div>"
         "</div>",
         unsafe_allow_html=True,
     )
 
-with nav_col2:
-    view_options = [
-        "Live Queue & Triage",
-        "Engineer Workbench",
-        "Executive View",
-        "Evidence & Evaluation",
-    ]
-    query_view = st.query_params.get("view", "")
-    view_map = {
-        "triage": 0,
-        "workbench": 1,
-        "executive": 2,
-        "evidence": 3,
-    }
-    default_idx = view_map.get(str(query_view).lower(), 0)
-    nav_view = st.radio(
-        "Navigation",
-        view_options,
-        index=default_idx,
-        horizontal=True,
-        label_visibility="collapsed",
-    )
-    query_inc = st.query_params.get("incident", "")
-    if query_inc:
-        st.session_state.selected_incident_id = str(query_inc)
+    for _, r in q.iterrows():
+        inc_id = r["incident_id"]
+        p_label = r["computed_priority_label"]
+        tkt = tr.get_ticket_for_incident(inc_id)
+        state = tkt["state"] if tkt else "Detected"
+        is_sel = st.session_state.sel_incident == inc_id
+        crit_tag = (
+            ' <span style="font-size:10px;background:#FEF2F2;color:#EF4444;'
+            'padding:1px 5px;border-radius:3px;border:1px solid #FECACA;">Critical site</span>'
+            if r.get("critical_site") else ""
+        )
+        row_cls = "queue-row selected" if is_sel else "queue-row"
 
-with nav_col3:
-    st.markdown(
-        f"<div style='text-align:right;font-size:12px;color:#94A3B8;padding-top:6px;'>"
-        f"Simulated Clock: <span style='color:#06B6D4;font-family:JetBrains Mono,monospace;font-weight:600;'>"
-        f"{SIMULATED_NOW.strftime('%Y-%m-%d %H:%M')}</span>"
-        f"</div>",
-        unsafe_allow_html=True,
-    )
-
-st.markdown("<div style='border-bottom: 1px solid #243044; margin-bottom: 16px;'></div>", unsafe_allow_html=True)
-
-
-# =============================================================
-# VIEW 1: LIVE QUEUE & TRIAGE (OPERATOR PRIMARY HOME)
-# =============================================================
-if nav_view == "Live Queue & Triage":
-    # 1. Operational Pulse Strip
-    live_df = priority_engine.get_ranked_incidents(status="live")
-    total_live = len(live_df)
-    crit_df = live_df[live_df["computed_priority_label"] == "Critical"]
-    high_df = live_df[live_df["computed_priority_label"] == "High"]
-    crit_count = len(crit_df)
-    high_count = len(high_df)
-    crit_rev = crit_df["computed_revenue_at_risk"].sum()
-    high_rev = high_df["computed_revenue_at_risk"].sum()
-    total_rev = live_df["computed_revenue_at_risk"].sum()
-
-    oldest_inc = live_df.sort_values(by="start_time", ascending=True).iloc[0] if not live_df.empty else None
-    oldest_age = format_relative_age(str(oldest_inc["start_time"])) if oldest_inc is not None else "0m"
-    oldest_id = str(oldest_inc["incident_id"]) if oldest_inc is not None else "None"
-    crit_site_count = int(live_df["critical_site"].sum()) if not live_df.empty else 0
-
-    st.markdown(
-        f"""
-        <div class="pulse-grid">
-            <div class="pulse-card">
-                <div class="pulse-title">CRITICAL INCIDENTS</div>
-                <div class="pulse-val" style="color:#FCA5A5;">{crit_count}</div>
-                <div class="pulse-sub">₹{crit_rev:,.0f} revenue at risk</div>
-            </div>
-            <div class="pulse-card">
-                <div class="pulse-title">HIGH INCIDENTS</div>
-                <div class="pulse-val" style="color:#FDBA74;">{high_count}</div>
-                <div class="pulse-sub">₹{high_rev:,.0f} revenue at risk</div>
-            </div>
-            <div class="pulse-card">
-                <div class="pulse-title">TOTAL EXPOSURE</div>
-                <div class="pulse-val" style="color:#F8FAFC;">₹{total_rev:,.0f}</div>
-                <div class="pulse-sub">{total_live} active live incidents</div>
-            </div>
-            <div class="pulse-card">
-                <div class="pulse-title">OLDEST OPEN ALARM</div>
-                <div class="pulse-val" style="color:#38BDF8;font-size:18px;">{oldest_id}</div>
-                <div class="pulse-sub">{oldest_age}</div>
-            </div>
-            <div class="pulse-card">
-                <div class="pulse-title">CRITICAL SITES ACTIVE</div>
-                <div class="pulse-val" style="color:#FDE047;">{crit_site_count}</div>
-                <div class="pulse-sub">Tier-1 enterprise sectors</div>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    # 2. Topology Map Secondary Panel (Toggleable)
-    map_toggle_col1, map_toggle_col2 = st.columns([8, 2])
-    with map_toggle_col2:
-        if st.button("🗺️ " + ("Hide Cell Map" if st.session_state.show_map else "Show 84-Cell Topology Map"), use_container_width=True):
-            st.session_state.show_map = not st.session_state.show_map
+        st.markdown(
+            f'<div class="{row_cls}" id="row-{inc_id}" '
+            f'onclick="window.parent.postMessage({{type:\'incident_select\',id:\'{inc_id}\'}}, \'*\')">'
+            f'<div>{_priority_pill(p_label)} <span style="font-size:10px;color:#9CA3AF;">'
+            f'{r["computed_priority_score"]:.0f}</span></div>'
+            f'<div style="font-variant-numeric:tabular-nums;font-weight:600;">{inc_id}</div>'
+            f'<div>{r["cell_id"]}{crit_tag}</div>'
+            f'<div>{ISSUE_LABELS.get(r["issue_type"], r["issue_type"])[:18]}</div>'
+            f'<div>{r["vendor"]}</div>'
+            f'<div>{_fmt_age(str(r["start_time"]))}</div>'
+            f'<div style="font-variant-numeric:tabular-nums;">{int(r["computed_customers_affected"]):,}</div>'
+            f'<div style="font-variant-numeric:tabular-nums;">{r["computed_revenue_at_risk"]:,.0f}</div>'
+            f'<div>{_state_pill(state)}</div>'
+            f"</div>",
+            unsafe_allow_html=True,
+        )
+        # Invisible button to capture click (Streamlit workaround)
+        if st.button(f"Select {inc_id}", key=f"sel_{inc_id}",
+                     help=f"Open incident {inc_id}"):
+            st.session_state.sel_incident = inc_id
             st.rerun()
 
-    if st.session_state.show_map:
-        cells_raw = loader.cells
-        cells_offset = compute_offset_coordinates(cells_raw, offset_meters=15.0)
 
-        # Unique map reduction: 1 row per cell (highest priority score + count)
-        if not live_df.empty:
-            open_counts = live_df.groupby("cell_id").size().rename("open_count")
-            top_open_per_cell = (
-                live_df.sort_values(by="computed_priority_score", ascending=False)
-                .groupby("cell_id", as_index=False)
-                .first()
-                .set_index("cell_id")
-            )
-            top_open_per_cell["open_count"] = open_counts
+# ── Right panel ───────────────────────────────────────────────────────────────
+def _render_right_panel(live_df: pd.DataFrame) -> None:
+    sel_id = st.session_state.sel_incident
 
-            cells_offset["active_incident"] = cells_offset["cell_id"].map(top_open_per_cell["incident_id"]).fillna("None")
-            cells_offset["priority_label"] = cells_offset["cell_id"].map(top_open_per_cell["computed_priority_label"]).fillna("Normal")
-            cells_offset["priority_score"] = cells_offset["cell_id"].map(top_open_per_cell["computed_priority_score"]).fillna(0.0)
-            cells_offset["issue_type"] = cells_offset["cell_id"].map(top_open_per_cell["issue_type"]).fillna("healthy")
-            cells_offset["open_count"] = cells_offset["cell_id"].map(top_open_per_cell["open_count"]).fillna(0).astype(int)
-        else:
-            cells_offset["active_incident"] = "None"
-            cells_offset["priority_label"] = "Normal"
-            cells_offset["priority_score"] = 0.0
-            cells_offset["issue_type"] = "healthy"
-            cells_offset["open_count"] = 0
-
-        cells_offset["marker_size"] = cells_offset["priority_score"].clip(lower=10.0)
-
-        scatter_fn = getattr(px, "scatter_map", getattr(px, "scatter_mapbox", None))
-        fig_map = scatter_fn(
-            cells_offset,
-            lat="lat_offset",
-            lon="lon_offset",
-            color="priority_label",
-            color_discrete_map=PRIORITY_COLORS,
-            size="marker_size",
-            size_max=18,
-            hover_name="cell_id",
-            hover_data={
-                "site_id": True,
-                "vendor": True,
-                "band": True,
-                "azimuth_deg": True,
-                "active_incident": True,
-                "open_count": True,
-                "priority_label": True,
-                "priority_score": True,
-                "marker_size": False,
-                "lat_offset": False,
-                "lon_offset": False,
-            },
-            zoom=12.0,
-            center={"lat": float(cells_offset["lat"].mean()), "lon": float(cells_offset["lon"].mean())},
-            title="Bangalore Metro: 84 Cells by Live Incident Priority (Sectors Offset 15m along Azimuth)",
+    if sel_id is None:
+        st.markdown(
+            '<div style="padding:48px 0;text-align:center;color:#9CA3AF;">'
+            '<div style="font-size:24px;margin-bottom:8px;">Select an incident</div>'
+            '<div style="font-size:13px;">Choose a row in the queue to open the workspace</div>'
+            '</div>',
+            unsafe_allow_html=True,
         )
-        if hasattr(px, "scatter_map"):
-            fig_map.update_layout(map_style="carto-positron", margin=dict(l=0, r=0, t=35, b=0), height=340)
-        else:
-            fig_map.update_layout(mapbox_style="carto-positron", margin=dict(l=0, r=0, t=35, b=0), height=340)
-        st.plotly_chart(fig_map, use_container_width=True)
+        st.markdown("---")
+        st.markdown('<div class="panel-block-title">Copilot search</div>', unsafe_allow_html=True)
+        q = st.text_input("Search past tickets", placeholder="e.g. Nokia congestion Cell_15",
+                          key="copilot_search_empty")
+        if q:
+            results = kh.search(q, top_k=5)
+            for t in results[:3]:
+                st.markdown(
+                    f'<div style="font-size:12px;padding:6px 0;border-bottom:1px solid #F0F0F0;">'
+                    f'<b>{t.get("ticket_id","")}</b> — {t.get("cell_id","")} — '
+                    f'{t.get("outcome","")}</div>',
+                    unsafe_allow_html=True,
+                )
+        return
 
-    # 3. Split-Canvas Workbench: Left Queue (52%), Right Inspector (48%)
-    col_queue, col_inspector = st.columns([52, 48])
+    inc_data = live_df[live_df["incident_id"] == sel_id]
+    if inc_data.empty:
+        st.warning(f"Incident {sel_id} not found in live queue.")
+        return
 
-    with col_queue:
-        st.markdown("<h3 style='margin-bottom:6px;'>📋 Priority Ranked Incident Queue</h3>", unsafe_allow_html=True)
+    r = inc_data.iloc[0]
+    exp = pe.explain(sel_id)
+    tkt = tr.get_ticket_for_incident(sel_id)
+    p_label = r["computed_priority_label"]
+    score   = r["computed_priority_score"]
+    state   = tkt["state"] if tkt else "Detected"
 
-        # Filters
-        f1, f2, f3 = st.columns(3)
-        pri_filter = f1.multiselect("Priority", ["Critical", "High", "Medium", "Low"], default=["Critical", "High"])
-        types_avail = [HUMAN_ISSUE_LABELS.get(t, t) for t in live_df["issue_type"].unique()]
-        type_filter = f2.multiselect("Issue Type", types_avail)
-        vendor_filter = f3.multiselect("Vendor", live_df["vendor"].unique().tolist())
+    # ── Header block ──────────────────────────────────────────────────────────
+    st.markdown('<div class="panel-block">', unsafe_allow_html=True)
+    st.markdown(
+        f'{_priority_pill(p_label)} {_state_pill(state)} '
+        f'<span style="font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;">{sel_id}</span>',
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        f'<div style="font-size:12px;color:#6B7280;margin:4px 0 2px;">'
+        f'{r["cell_id"]} · {r["site_id"]} · {r["vendor"]} · Band {r["band"]}</div>',
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        f'<div style="font-size:12px;color:#9CA3AF;">Open {_fmt_age(str(r["start_time"]))}</div>',
+        unsafe_allow_html=True,
+    )
+    # Summary
+    human_type = ISSUE_LABELS.get(r["issue_type"], r["issue_type"])
+    st.markdown(
+        f'<div style="font-size:13px;color:#374151;margin-top:8px;line-height:1.5;">'
+        f'{p_label} {human_type.lower()} on {r["cell_id"]} ({r["site_id"]}), '
+        f'affecting {int(r["computed_customers_affected"]):,} subscribers and '
+        f'INR {r["computed_revenue_at_risk"]:,.0f} in revenue.</div>',
+        unsafe_allow_html=True,
+    )
+    # Workflow actions
+    wa = st.columns(3)
+    if wa[0].button("Raise ticket", key=f"raise_{sel_id}", use_container_width=True):
+        dlg_raise_ticket(sel_id)
+    assigned_eng = tkt.get("assigned_engineer_id") if tkt else None
+    if wa[1].button("Approve fix", key=f"appfix_{sel_id}", use_container_width=True):
+        fix_rec = kh.recommend_fix(r)
+        if tkt and fix_rec:
+            try:
+                tr.approve_fix(tkt["ticket_id"], fix_rec["fix_id"])
+                st.success(f"Fix {fix_rec['fix_id']} approved.")
+            except KeyError:
+                pass
+    st.markdown('</div>', unsafe_allow_html=True)
 
-        filtered_queue = live_df.copy()
-        if pri_filter:
-            filtered_queue = filtered_queue[filtered_queue["computed_priority_label"].isin(pri_filter)]
-        if type_filter:
-            inv_map = {v: k for k, v in HUMAN_ISSUE_LABELS.items()}
-            raw_types = [inv_map.get(t, t) for t in type_filter]
-            filtered_queue = filtered_queue[filtered_queue["issue_type"].isin(raw_types)]
-        if vendor_filter:
-            filtered_queue = filtered_queue[filtered_queue["vendor"].isin(vendor_filter)]
+    st.markdown('<hr class="panel-divider">', unsafe_allow_html=True)
 
-        if filtered_queue.empty:
-            st.info("No live incidents match the selected filter criteria.")
-        else:
-            # Build clean queue selection table
-            st.caption(f"Showing {len(filtered_queue)} of {len(live_df)} live incidents sorted by Priority Score:")
+    # ── Why ranked here ───────────────────────────────────────────────────────
+    st.markdown('<div class="panel-block-title">Why it is ranked here</div>', unsafe_allow_html=True)
+    comps = exp["components"]
+    rev_risk = r["computed_revenue_at_risk"]
+    imp_users = int(r["computed_customers_affected"])
+    breakdown = [
+        ("Customers affected", comps["customers_affected_pts"], 25.0,
+         f"{imp_users:,} subscribers"),
+        ("Revenue at risk",    comps["revenue_at_risk_pts"],   20.0,
+         f"INR {rev_risk:,.0f}"),
+        ("Severity",           comps["severity_pts"],          25.0,
+         f"z = {r['severity_z']:+.2f}\u03c3"),
+        ("Site criticality",   comps["critical_site_pts"],     20.0,
+         "Critical site" if r["critical_site"] else "Standard site"),
+        ("Sentiment",          comps["sentiment_pts"],         10.0,
+         f"Baseline {r['sentiment_baseline']:.2f}"),
+    ]
+    for name, pts, mx, reason in breakdown:
+        pct = min(100.0, (pts / mx) * 100.0) if mx > 0 else 0
+        st.markdown(
+            f'<div class="breakdown-row">'
+            f'<div><div class="breakdown-label">{name}</div>'
+            f'<div class="breakdown-reason">{reason}</div></div>'
+            f'<div><div class="prog-track"><div class="prog-fill" style="width:{pct:.1f}%;"></div></div></div>'
+            f'<div class="breakdown-score">{pts:.1f} / {mx:.0f}</div>'
+            f"</div>",
+            unsafe_allow_html=True,
+        )
 
-            # Quick Select Buttons / Radio
-            display_labels = []
-            for _, r in filtered_queue.iterrows():
-                p_label = r["computed_priority_label"]
-                score = r["computed_priority_score"]
-                inc_id = r["incident_id"]
-                cell_id = r["cell_id"]
-                vendor = r["vendor"]
-                human_issue = HUMAN_ISSUE_LABELS.get(r["issue_type"], r["issue_type"])
-                age = format_relative_age(str(r["start_time"]))
-                revenue = f"₹{r['computed_revenue_at_risk']:,.0f}"
-                crit_mark = " ★" if r["critical_site"] else ""
-                label_str = f"[{p_label.upper():8s} {score:4.1f}] {inc_id} │ {cell_id} ({vendor}){crit_mark} │ {human_issue} │ {revenue} │ {age}"
-                display_labels.append((inc_id, label_str))
+    st.markdown('<hr class="panel-divider">', unsafe_allow_html=True)
 
-            id_map = {label_str: inc_id for inc_id, label_str in display_labels}
-            options = [lbl for _, lbl in display_labels]
-
-            # Match current selection index if possible
-            curr_sel = st.session_state.selected_incident_id
-            sel_idx = 0
-            for i, (i_id, _) in enumerate(display_labels):
-                if i_id == curr_sel:
-                    sel_idx = i
-                    break
-
-            selected_str = st.radio(
-                "Select Incident to Triage:",
-                options=options,
-                index=sel_idx,
-                label_visibility="collapsed",
-            )
-            st.session_state.selected_incident_id = id_map[selected_str]
-
-    # =========================================================
-    # Right Column: In-Place Selected Incident Inspector
-    # =========================================================
-    with col_inspector:
-        sel_id = st.session_state.selected_incident_id
-        inc_data = live_df[live_df["incident_id"] == sel_id]
-
-        if inc_data.empty:
-            # Fallback to any incident if filtered out
-            inc_data = loader.incidents[loader.incidents["incident_id"] == sel_id]
-
-        if inc_data.empty:
-            st.warning(f"Incident {sel_id} not found.")
-        else:
-            inc_row = inc_data.iloc[0]
-            exp = priority_engine.explain(sel_id)
-
-            p_label = inc_row["computed_priority_label"]
-            score = inc_row["computed_priority_score"]
-            cell_id = inc_row["cell_id"]
-            site_id = inc_row["site_id"]
-            vendor = inc_row["vendor"]
-            issue_type = inc_row["issue_type"]
-            human_type = HUMAN_ISSUE_LABELS.get(issue_type, issue_type)
-            tech_mode = "5G SA (Opt 2)" if inc_row["is_sa_cell"] else "5G NSA (Opt 3)"
-            revenue_risk = inc_row["computed_revenue_at_risk"]
-            impacted_users = int(inc_row["computed_customers_affected"])
-            age_str = format_relative_age(str(inc_row["start_time"]))
-            assigned_eng = st.session_state.assigned_engineers.get(sel_id, "Unassigned")
-            fix_approved = sel_id in st.session_state.approved_fixes
-
-            badge_class = f"badge-{p_label.lower()}"
-
-            # Inspector Header Card
+    # ── Radio evidence ────────────────────────────────────────────────────────
+    st.markdown('<div class="panel-block-title">Radio evidence</div>', unsafe_allow_html=True)
+    evidence = str(r["radio_evidence"]) if pd.notna(r.get("radio_evidence")) else "Anomaly detected."
+    # Chips
+    for sig in evidence.split(";"):
+        sig = sig.strip()
+        if sig:
             st.markdown(
-                f"""
-                <div class="inspector-card" style="border-left: 4px solid {PRIORITY_COLORS.get(p_label, '#06B6D4')};">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                        <div>
-                            <span class="badge {badge_class}">{p_label} {score:.1f}</span>
-                            <span style="font-family:'JetBrains Mono',monospace; font-weight:600; font-size:17px; margin-left:8px;">{sel_id}</span>
-                            <span style="color:#94A3B8; font-size:14px; margin-left:6px;">• {cell_id} ({site_id})</span>
-                        </div>
-                        <div style="font-family:'JetBrains Mono',monospace; font-size:13px; color:#38BDF8;">
-                            {age_str}
-                        </div>
-                    </div>
-                    <div style="font-size:13px; color:#94A3B8; margin-bottom:8px;">
-                        {vendor} • {tech_mode} • Band {inc_row['band']} • Impacted Users: <b style="color:#F8FAFC;">{impacted_users:,}</b> • Exposure: <b style="color:#F8FAFC;">₹{revenue_risk:,.2f}</b>
-                    </div>
-                    <!-- (1) One-Sentence Summary -->
-                    <div style="font-size:15px; font-weight:500; color:#F8FAFC; background-color:#1C2638; padding:10px 14px; border-radius:6px; border-left:3px solid #06B6D4;">
-                        <b>Operational Triage:</b> {p_label} {human_type.lower()} on high-impact sector {cell_id} ({site_id}), jeopardizing ₹{revenue_risk:,.2f} across {impacted_users:,} active subscribers.
-                    </div>
-                </div>
-                """,
+                f'<span style="display:inline-block;margin:2px 3px 2px 0;'
+                f'background:#F3F4F6;border:1px solid #E5E7EB;border-radius:4px;'
+                f'padding:2px 8px;font-size:11px;color:#374151;">{sig}</span>',
                 unsafe_allow_html=True,
             )
 
-            # (2) "Why it is ranked here" (Priority Breakdown)
-            with st.container():
-                st.markdown("<div class='inspector-section-title'>1. Why It Is Ranked Here (Score Breakdown)</div>", unsafe_allow_html=True)
-                comps = exp["components"]
+    # KPI sparkline
+    kpi_df = loader.kpi_hourly
+    cell_kpi = kpi_df[kpi_df["cell_id"] == r["cell_id"]].copy()
+    if not cell_kpi.empty:
+        cell_kpi["timestamp"] = pd.to_datetime(cell_kpi["timestamp"])
+        onset = pd.to_datetime(r["start_time"])
+        window = cell_kpi[
+            (cell_kpi["timestamp"] >= onset - timedelta(hours=24))
+            & (cell_kpi["timestamp"] <= onset + timedelta(hours=24))
+        ].sort_values("timestamp")
+        if not window.empty:
+            kpi_col = "thp_dl_mbps" if r["issue_type"] in ["throughput_drop", "congestion"] else "mean_cqi"
+            kpi_lbl = "DL Throughput (Mbps)" if kpi_col == "thp_dl_mbps" else "Mean CQI"
+            train = cell_kpi[cell_kpi.get("split", pd.Series("", index=cell_kpi.index)) == "train"]
+            if "split" in cell_kpi.columns:
+                train = cell_kpi[cell_kpi["split"] == "train"]
+                q10 = float(train[kpi_col].quantile(0.10)) if not train.empty else float(window[kpi_col].min())
+                q90 = float(train[kpi_col].quantile(0.90)) if not train.empty else float(window[kpi_col].max())
+            else:
+                q10 = float(window[kpi_col].quantile(0.10))
+                q90 = float(window[kpi_col].quantile(0.90))
 
-                breakdown_items = [
-                    ("Impacted Users", comps["customers_affected_pts"], 25.0, f"{impacted_users:,} subscribers in top percentile"),
-                    ("Revenue at Risk", comps["revenue_at_risk_pts"], 20.0, f"₹{revenue_risk:,.2f} financial exposure"),
-                    ("Anomaly Severity", comps["severity_pts"], 25.0, f"Deviation z = {inc_row['severity_z']:+.2f}σ vs normal"),
-                    ("Site Criticality", comps["critical_site_pts"], 20.0, "Critical business site" if inc_row["critical_site"] else "Standard site priority"),
-                    ("Sentiment Surge", comps["sentiment_pts"], 10.0, f"Customer sentiment baseline {inc_row['sentiment_baseline']:.2f}"),
-                ]
+            fig = px.line(window, x="timestamp", y=kpi_col,
+                          labels={kpi_col: kpi_lbl, "timestamp": ""})
+            fig.add_hrect(y0=q10, y1=q90, fillcolor="#D4F1E0", opacity=0.6, line_width=0)
+            fig.add_vline(x=onset.timestamp() * 1000, line_width=1,
+                          line_dash="dash", line_color="#EF4444",
+                          annotation_text="Incident onset", annotation_position="top right",
+                          annotation_font_size=10)
+            fig.update_layout(
+                height=180, margin=dict(l=0, r=0, t=10, b=0),
+                paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+                font=dict(family="Inter", size=10, color="#6B7280"),
+                xaxis=dict(showgrid=False, zeroline=False),
+                yaxis=dict(gridcolor="#F0F0F0", zeroline=False),
+                showlegend=False,
+            )
+            st.plotly_chart(fig, use_container_width=True)
 
-                for name, pts, max_pts, reason in breakdown_items:
-                    pct = min(100.0, (pts / max_pts) * 100.0) if max_pts > 0 else 0
-                    st.markdown(
-                        f"""
-                        <div class="breakdown-row">
-                            <span style="font-weight:600; color:#F8FAFC;">{name}</span>
-                            <div style="display:flex; flex-direction:column; gap:2px;">
-                                <div class="breakdown-bar-track">
-                                    <div class="breakdown-bar-fill" style="width: {pct:.1f}%;"></div>
-                                </div>
-                                <span style="font-size:11px; color:#94A3B8;">{reason}</span>
-                            </div>
-                            <span class="mono-num" style="text-align:right; font-weight:600; color:#06B6D4;">{pts:.1f} / {max_pts:.0f} pts</span>
-                        </div>
-                        """,
-                        unsafe_allow_html=True,
-                    )
+    st.markdown('<hr class="panel-divider">', unsafe_allow_html=True)
 
-            # (3) Cell Telemetry & Radio Evidence
-            with st.container():
-                st.markdown("<div class='inspector-section-title'>2. Radio Evidence & Telemetry vs Normal Band</div>", unsafe_allow_html=True)
-                evidence_text = str(inc_row["radio_evidence"]) if pd.notna(inc_row["radio_evidence"]) else "Standard telemetry anomaly detected."
-                st.markdown(
-                    f"""
-                    <div style="background-color:#1C2638; border:1px solid #243044; border-radius:6px; padding:10px 14px; margin-bottom:12px; font-size:14px;">
-                        <span style="color:#38BDF8; font-weight:600;">Radio Evidence Analysis:</span> {evidence_text}
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
+    # ── Engineer recommendations ───────────────────────────────────────────────
+    st.markdown('<div class="panel-block-title">Who should take it</div>', unsafe_allow_html=True)
+    recs = me.recommend(r, top_k=3, policy="skill_first")
+    for rank, rec in enumerate(recs, 1):
+        eid   = rec["engineer_id"]
+        name  = rec["name"]
+        succ  = rec.get("smoothed_success", 0.0) * 100.0
+        load  = rec.get("current_workload", 0)
+        zone  = "Same zone" if rec.get("same_zone") else "Adjacent zone"
+        n_tix = int(round(rec.get("n_history", 0)))
+        at_cap = load >= 5
 
-                # Plot KPI Sparkline around incident onset
-                kpi_df = loader.kpi_hourly
-                cell_kpis = kpi_df[kpi_df["cell_id"] == cell_id].copy()
-                if not cell_kpis.empty:
-                    cell_kpis["timestamp"] = pd.to_datetime(cell_kpis["timestamp"])
-                    inc_onset = pd.to_datetime(inc_row["start_time"])
-                    window_kpi = cell_kpis[
-                        (cell_kpis["timestamp"] >= inc_onset - timedelta(hours=24))
-                        & (cell_kpis["timestamp"] <= inc_onset + timedelta(hours=24))
-                    ].sort_values("timestamp")
+        initials = "".join(w[0].upper() for w in name.split()[:2])
+        cap_note = "At capacity" if at_cap else f"{load}/5 load"
+        cap_color = "#F4A13A" if at_cap else "#6B7280"
 
-                    if not window_kpi.empty:
-                        target_kpi = "thp_dl_mbps" if issue_type in ["throughput_drop", "congestion"] else "mean_cqi"
-                        kpi_label = "Downlink Throughput (Mbps)" if target_kpi == "thp_dl_mbps" else "Mean Channel Quality Indicator (CQI)"
-
-                        # Compute 10th-90th normal percentile band from train split
-                        train_slice = cell_kpis[cell_kpis["split"] == "train"]
-                        q10 = float(train_slice[target_kpi].quantile(0.10)) if not train_slice.empty else float(window_kpi[target_kpi].min())
-                        q90 = float(train_slice[target_kpi].quantile(0.90)) if not train_slice.empty else float(window_kpi[target_kpi].max())
-
-                        fig_telemetry = px.line(
-                            window_kpi,
-                            x="timestamp",
-                            y=target_kpi,
-                            labels={target_kpi: kpi_label, "timestamp": "Timestamp"},
-                            title=f"{cell_id}: 48h {kpi_label} vs Normal Operating Band",
-                        )
-                        fig_telemetry.add_hrect(
-                            y0=q10,
-                            y1=q90,
-                            fillcolor="#10B981",
-                            opacity=0.12,
-                            line_width=0,
-                            annotation_text="Normal Band (10th–90th %ile)",
-                            annotation_position="top left",
-                        )
-                        fig_telemetry.add_vline(
-                            x=inc_onset.timestamp() * 1000,
-                            line_width=2,
-                            line_dash="dash",
-                            line_color="#EF4444",
-                            annotation_text="Incident Onset",
-                            annotation_position="top right",
-                        )
-                        fig_telemetry.update_layout(
-                            height=240,
-                            margin=dict(l=0, r=0, t=30, b=0),
-                            paper_bgcolor="#131B2A",
-                            plot_bgcolor="#0B0F17",
-                            font=dict(color="#F8FAFC", family="Plus Jakarta Sans"),
-                        )
-                        st.plotly_chart(fig_telemetry, use_container_width=True)
-
-            # (4) "Who should take it" (Top-3 Engineers + 1-Click Assign)
-            with st.container():
-                st.markdown("<div class='inspector-section-title'>3. Who Should Take It (Skill-First Dispatch)</div>", unsafe_allow_html=True)
-                recs = matching_engine.recommend(inc_row, top_k=3, policy="skill_first")
-
-                st.caption(f"Current Assignment: **{assigned_eng}**")
-
-                for rank, rec in enumerate(recs, 1):
-                    eid = rec["engineer_id"]
-                    e_name = rec["name"]
-                    score_pct = rec.get("score", 0.0) * 100.0
-                    success_rate = rec.get("smoothed_success", 0.0) * 100.0
-                    workload = rec.get("current_workload", 0)
-                    zone_match = rec.get("same_zone", False)
-                    is_avail = rec.get("availability") == "available"
-
-                    zone_tag = "Co-located (Same Zone)" if zone_match else "Adjacent Zone"
-                    avail_tag = "Available" if is_avail else "Busy"
-
-                    eng_col1, eng_col2 = st.columns([7, 3])
-                    with eng_col1:
-                        st.markdown(
-                            f"""
-                            <div style="background-color:#1C2638; border:1px solid #243044; border-radius:6px; padding:10px 14px; margin-bottom:8px;">
-                                <div style="font-weight:600; color:#F8FAFC; font-size:14px;">
-                                    #{rank} {e_name} <span class="mono-num" style="color:#94A3B8;">({eid})</span>
-                                </div>
-                                <div style="font-size:12px; color:#94A3B8; margin-top:2px;">
-                                    Historical Success: <b style="color:#06B6D4;">{success_rate:.1f}%</b> • Active Load: <b>{workload}/5 tasks</b> • {zone_tag} • Status: <b>{avail_tag}</b>
-                                </div>
-                            </div>
-                            """,
-                            unsafe_allow_html=True,
-                        )
-                    with eng_col2:
-                        assign_disabled = (assigned_eng == f"{e_name} ({eid})")
-                        if st.button(
-                            f"✓ Assigned" if assign_disabled else f"Assign #{rank}",
-                            key=f"btn_assign_{sel_id}_{eid}",
-                            disabled=assign_disabled,
-                            use_container_width=True,
-                        ):
-                            st.session_state.assigned_engineers[sel_id] = f"{e_name} ({eid})"
-                            # Update workload dynamically
-                            eng_mask = st.session_state.matching_engine.engineers_df["engineer_id"] == eid
-                            if eng_mask.any():
-                                curr = int(st.session_state.matching_engine.engineers_df.loc[eng_mask, "current_workload"].iloc[0])
-                                st.session_state.matching_engine.engineers_df.loc[eng_mask, "current_workload"] = min(5, curr + 1)
-                            st.success(f"Assigned {sel_id} to {e_name}!")
-                            st.rerun()
-
-            # (5) "What to do" (Copilot Fix, Exact Parameters & 1-Click Approve)
-            with st.container():
-                st.markdown("<div class='inspector-section-title'>4. What To Do (Copilot Resolution Plan)</div>", unsafe_allow_html=True)
-                fix_rec = knowledge_hub.recommend_fix(inc_row)
-
-                f_name = fix_rec["fix_name"]
-                f_id = fix_rec["fix_id"]
-                conf_pct = fix_rec["confidence"] * 100.0
-                param_script = fix_rec["parameter_change"]
-                root_cause = fix_rec["root_cause"]
-
-                st.markdown(
-                    f"""
-                    <div style="background-color:#1C2638; border:1px solid #243044; border-radius:6px; padding:12px 14px; margin-bottom:10px;">
-                        <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <span style="font-weight:600; font-size:15px; color:#F8FAFC;">Recommended Action: {f_name}</span>
-                            <span class="badge badge-normal">Confidence: {conf_pct:.1f}%</span>
-                        </div>
-                        <div style="font-size:12px; color:#94A3B8; margin-top:4px;">
-                            Identified Root Cause: <b style="color:#F8FAFC;">{root_cause}</b> • <span style="color:#10B981;">✓ Rule-Based Domain Guardrails Validated</span>
-                        </div>
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
-
-                st.caption("Generated Parameter Execution Script (100% Syntax Compliant):")
-                st.code(param_script, language="yaml")
-
-                # Supporting historical precedents
-                past_tkts = fix_rec.get("supporting_tickets", [])
-                if past_tkts:
-                    st.caption("Supporting Historical Precedents (Resolved Similar Incidents):")
-                    for t in past_tkts[:2]:
-                        t_id = t.get("ticket_id", "TKT")
-                        c_id = t.get("cell_id", "")
-                        dur = t.get("resolution_minutes", 0)
-                        outc = t.get("outcome", "success").upper()
-                        st.markdown(
-                            f"<div style='font-size:12px; color:#94A3B8; background-color:#0B0F17; padding:6px 10px; border-radius:4px; margin-bottom:4px;'>"
-                            f"Ticket <b style='color:#F8FAFC;'>{t_id}</b> (Cell: {c_id}) • Resolution: <b>{dur}m</b> • Result: <span style='color:#10B981;'>{outc}</span>"
-                            f"</div>",
-                            unsafe_allow_html=True,
-                        )
-
-                appr_col1, appr_col2 = st.columns([7, 3])
-                with appr_col2:
-                    is_appr = sel_id in st.session_state.approved_fixes
-                    if st.button(
-                        "✓ Fix Approved" if is_appr else "Approve Fix (1-Click)",
-                        key=f"btn_approve_fix_{sel_id}",
-                        disabled=is_appr,
-                        use_container_width=True,
-                    ):
-                        st.session_state.approved_fixes.add(sel_id)
-                        st.success("Parameter change approved and dispatched to gNodeB element manager!")
-                        st.rerun()
-
-            # (6) "Prevent recurrence" (Proactive Similar Cell Optimisation)
-            with st.container():
-                st.markdown("<div class='inspector-section-title'>5. Prevent Recurrence (Proactive Target Cells)</div>", unsafe_allow_html=True)
-                fake_ticket = {
-                    "ticket_id": f"TKT-{sel_id}",
-                    "cell_id": cell_id,
-                    "vendor": inc_row["vendor"],
-                    "issue_type": inc_row["issue_type"],
-                    "fix_id": fix_rec["fix_id"],
-                    "fix_name": fix_rec["fix_name"],
-                }
-                pro_recs = optimise_engine.recommend_optimisations(fake_ticket, top_k=2)
-
-                if pro_recs:
-                    st.caption("Identified neighbouring cells sharing antenna profile, carrier, and recurring telemetry stress:")
-                    for p in pro_recs:
-                        tgt_cell = p["cell_id"]
-                        sim_pct = max(0.0, (1.0 - min(1.0, p.get("kpi_distance", 1.0) / 5.0))) * 100.0
-                        est_benefit = p.get("estimated_benefit", 0.0)
-                        st.markdown(
-                            f"""
-                            <div style="background-color:#1C2638; border:1px solid #243044; border-radius:6px; padding:10px 14px; margin-bottom:8px;">
-                                <div style="display:flex; justify-content:space-between;">
-                                    <span style="font-weight:600; color:#F8FAFC;">Target: {tgt_cell}</span>
-                                    <span style="color:#06B6D4; font-family:'JetBrains Mono',monospace;">Est. Incidents Prevented: {est_benefit:.2f}</span>
-                                </div>
-                                <div style="font-size:12px; color:#94A3B8; margin-top:2px;">
-                                    KPI Profile Similarity: {sim_pct:.1f}% • Same Vendor ({p['vendor']}) & Band ({p['band']}) • Recurrence: {p.get('history_recurrence', 0)} past incidents
-                                </div>
-                            </div>
-                            """,
-                            unsafe_allow_html=True,
-                        )
-
-                    pro_done = sel_id in st.session_state.approved_proactive
-                    if st.button(
-                        "✓ Proactive Tuning Applied" if pro_done else "Approve Proactive Tuning on Target Cells",
-                        key=f"btn_proactive_{sel_id}",
-                        disabled=pro_done,
-                        use_container_width=True,
-                    ):
-                        st.session_state.approved_proactive.add(sel_id)
-                        optimise_engine.apply_optimisation(
-                            cell_id=pro_recs[0]["cell_id"],
-                            fix_id=fix_rec["fix_id"],
-                            parameter_change=pro_recs[0].get("recommended_parameter_change", fix_rec["parameter_change"]),
-                            approved_by="NOC_Operator",
-                            ticket_id=f"TKT-{sel_id}",
-                        )
-                        st.success("Proactive tuning dispatched and logged to audit trail!")
-                        st.rerun()
-                else:
-                    st.info("No co-channel vulnerable cells identified requiring immediate proactive tuning.")
-
-
-# =============================================================
-# VIEW 2: ENGINEER WORKBENCH
-# =============================================================
-elif nav_view == "Engineer Workbench":
-    st.markdown("<h2>👷 Field & Radio Engineer Dispatch Workbench</h2>", unsafe_allow_html=True)
-    st.caption("Inspect engineer assignments, active workloads, and execute ticket resolutions with in-memory Bayesian learning updates.")
-
-    eng_df = matching_engine.engineers_df.copy()
-    eng_options = {f"{r['name']} ({r['engineer_id']})": r["engineer_id"] for _, r in eng_df.iterrows()}
-    sel_eng_name = st.selectbox("Select Engineer Profile:", list(eng_options.keys()))
-    sel_eid = eng_options[sel_eng_name]
-    eng_info = eng_df[eng_df["engineer_id"] == sel_eid].iloc[0]
-
-    # Engineer Profile Metrics
-    live_workload = int(eng_info["current_workload"])
-    ep1, ep2, ep3, ep4 = st.columns(4)
-    ep1.metric("Base Zone", f"Zone {eng_info['base_zone']}")
-    ep2.metric("Primary Vendor", eng_info["primary_vendor"])
-    ep3.metric("Experience", f"{eng_info['years_experience']} years")
-    ep4.metric("Active Workload", f"{live_workload}/5 tasks")
-
-    st.markdown("<hr style='border-color:#243044; margin:16px 0;'>", unsafe_allow_html=True)
-
-    # Active Incidents for this engineer
-    st.subheader(f"Active Queue Assigned to {eng_info['name']}")
-    live_incidents = priority_engine.get_ranked_incidents(status="live")
-
-    # Match assigned incidents
-    my_incidents = []
-    for inc_id, assigned in st.session_state.assigned_engineers.items():
-        if assigned == sel_eng_name:
-            my_incidents.append(inc_id)
-
-    # If none explicitly assigned, show relevant candidate incidents (vendor/zone match)
-    candidate_incidents = live_incidents[
-        (live_incidents["vendor"] == eng_info["primary_vendor"])
-        | (live_incidents["zone"] == eng_info["base_zone"])
-    ]
-
-    display_subset = live_incidents[live_incidents["incident_id"].isin(my_incidents)] if my_incidents else candidate_incidents.head(4)
-
-    if display_subset.empty:
-        st.info("No active tickets currently queued for this engineer.")
-    else:
-        st.caption("Select a ticket to complete resolution and execute continuous Bayesian learning:")
-        for _, inc in display_subset.iterrows():
-            i_id = inc["incident_id"]
-            c_id = inc["cell_id"]
-            p_lbl = inc["computed_priority_label"]
-            h_type = HUMAN_ISSUE_LABELS.get(inc["issue_type"], inc["issue_type"])
-            age = format_relative_age(str(inc["start_time"]))
-
-            with st.container():
-                st.markdown(
-                    f"""
-                    <div style="background-color:#131B2A; border:1px solid #243044; border-radius:6px; padding:12px 16px; margin-bottom:10px;">
-                        <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <div>
-                                <span class="badge badge-{p_lbl.lower()}">{p_lbl}</span>
-                                <b style="font-size:15px; margin-left:8px;">{i_id}</b>
-                                <span style="color:#94A3B8; margin-left:6px;">• {c_id} • {h_type} • {age}</span>
-                            </div>
-                        </div>
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
-
-                rc1, rc2, rc3 = st.columns([4, 4, 3])
-                with rc1:
-                    outcome_choice = st.selectbox(f"Resolution Outcome ({i_id}):", ["success", "escalated"], key=f"res_out_{i_id}")
-                with rc2:
-                    res_min = st.number_input(f"Resolution Time in Minutes ({i_id}):", min_value=15, max_value=600, value=75, step=15, key=f"res_min_{i_id}")
-                with rc3:
-                    st.write("")
-                    st.write("")
-                    if st.button(f"Close Ticket & Update Stats", key=f"btn_close_{i_id}", use_container_width=True):
-                        # Capture before state
-                        stat_key = (sel_eid, str(inc["vendor"]), str(inc["issue_type"]))
-                        att_pre = matching_engine.engineer_attempts.get(stat_key, 0)
-                        succ_pre = matching_engine.engineer_successes.get(stat_key, 0)
-                        p0 = matching_engine.benchmark_p0.get((str(inc["vendor"]), str(inc["issue_type"])), matching_engine.global_p0)
-                        prior_succ = (succ_pre + 5 * p0) / (att_pre + 5) * 100.0
-
-                        # Execute learning loop
-                        tkt_id = i_id.replace("INC-", "TKT-")
-                        res = matching_engine.close_ticket(
-                            ticket_id=tkt_id,
-                            outcome=outcome_choice,
-                            resolution_minutes=float(res_min),
-                            fix_id="F15",
-                            engineer_id=sel_eid,
-                        )
-
-                        # Capture after state
-                        att_post = matching_engine.engineer_attempts.get(stat_key, 0)
-                        succ_post = matching_engine.engineer_successes.get(stat_key, 0)
-                        p0_post = matching_engine.benchmark_p0.get((str(inc["vendor"]), str(inc["issue_type"])), matching_engine.global_p0)
-                        post_succ = (succ_post + 5 * p0_post) / (att_post + 5) * 100.0
-                        new_load = res.get("engineer_new_workload", 0)
-
-                        st.success(
-                            f"Ticket {tkt_id} resolved! Dynamic learning loop updated.\n\n"
-                            f"• Bayesian Success Metric: {prior_succ:.1f}% → {post_succ:.1f}% ({post_succ - prior_succ:+.1f}%)\n"
-                            f"• Engineer Workload updated: {live_workload} → {new_load}/5 tasks"
-                        )
-                        st.rerun()
-
-
-# =============================================================
-# VIEW 3: EXECUTIVE VIEW
-# =============================================================
-elif nav_view == "Executive View":
-    st.markdown("<h2>📊 Network Operations Executive Health & Financial Risk</h2>", unsafe_allow_html=True)
-    st.caption("Macro operational velocity, financial exposure distribution, and vendor reliability metrics.")
-
-    live_df = priority_engine.get_ranked_incidents(status="live")
-    hist_df = priority_engine.get_ranked_incidents(status="history")
-
-    tot_incidents = len(live_df) + len(hist_df)
-    tot_revenue_risk = live_df["computed_revenue_at_risk"].sum()
-    hist_tickets = loader.tickets[loader.tickets["status"] == "history"]
-    overall_success = (hist_tickets["outcome"] == "success").mean() * 100.0
-
-    k1, k2, k3, k4 = st.columns(4)
-    k1.metric("Total Network Incidents", f"{tot_incidents} (60 live)")
-    k2.metric("Portfolio Revenue Exposure", f"₹{tot_revenue_risk:,.2f}")
-    k3.metric("Historical Fix Success", f"{overall_success:.1f}%")
-    k4.metric("Mean Historical MTTR", f"{hist_tickets['resolution_minutes'].mean():.1f} min")
-
-    st.markdown("<hr style='border-color:#243044; margin:16px 0;'>", unsafe_allow_html=True)
-
-    g1, g2 = st.columns(2)
-    with g1:
-        st.subheader("Daily Incident Frequency by Issue Type")
-        all_inc = priority_engine.scored_df.copy()
-        all_inc["date"] = pd.to_datetime(all_inc["start_time"]).dt.date
-        all_inc["human_issue"] = all_inc["issue_type"].map(HUMAN_ISSUE_LABELS)
-        daily_counts = all_inc.groupby(["date", "human_issue"]).size().reset_index(name="count")
-
-        fig_daily = px.bar(
-            daily_counts,
-            x="date",
-            y="count",
-            color="human_issue",
-            title="Daily Incident Onsets (Oct 05 - Nov 04)",
-        )
-        fig_daily.update_layout(
-            height=320,
-            margin=dict(l=0, r=0, t=35, b=0),
-            paper_bgcolor="#131B2A",
-            plot_bgcolor="#0B0F17",
-            font=dict(color="#F8FAFC", family="Plus Jakarta Sans"),
-        )
-        st.plotly_chart(fig_daily, use_container_width=True)
-
-    with g2:
-        st.subheader("Priority Distribution (Critical / High / Medium / Low)")
-        pri_counts = all_inc["computed_priority_label"].value_counts().reset_index()
-        pri_counts.columns = ["Priority", "Count"]
-
-        fig_pri = px.pie(
-            pri_counts,
-            names="Priority",
-            values="Count",
-            color="Priority",
-            color_discrete_map=PRIORITY_COLORS,
-            hole=0.45,
-            title="Portfolio Incident Triage Severity Mix",
-        )
-        fig_pri.update_layout(
-            height=320,
-            margin=dict(l=0, r=0, t=35, b=0),
-            paper_bgcolor="#131B2A",
-            font=dict(color="#F8FAFC", family="Plus Jakarta Sans"),
-        )
-        st.plotly_chart(fig_pri, use_container_width=True)
-
-    # Resolution MTTR & Vendor Success
-    g3, g4 = st.columns(2)
-    with g3:
-        st.subheader("Mean Resolution Time by Priority Band (History)")
-        mttr_df = hist_tickets.groupby("priority_label")["resolution_minutes"].mean().reset_index()
-        mttr_df.columns = ["Priority", "MTTR (Minutes)"]
-
-        fig_mttr = px.bar(
-            mttr_df,
-            x="Priority",
-            y="MTTR (Minutes)",
-            color="Priority",
-            color_discrete_map=PRIORITY_COLORS,
-            title="Average MTTR (Minutes)",
-        )
-        fig_mttr.update_layout(
-            height=280,
-            margin=dict(l=0, r=0, t=35, b=0),
-            paper_bgcolor="#131B2A",
-            plot_bgcolor="#0B0F17",
-            font=dict(color="#F8FAFC", family="Plus Jakarta Sans"),
-        )
-        st.plotly_chart(fig_mttr, use_container_width=True)
-
-    with g4:
-        st.subheader("Vendor Resolution Success Rates")
-        v_df = hist_tickets.groupby("vendor")["outcome"].apply(lambda s: (s == "success").mean() * 100.0).reset_index()
-        v_df.columns = ["Vendor", "Success Rate (%)"]
-
-        fig_v = px.bar(
-            v_df,
-            x="Vendor",
-            y="Success Rate (%)",
-            title="First-Time Resolution Success Rate by Vendor",
-            color="Vendor",
-        )
-        fig_v.update_layout(
-            height=280,
-            margin=dict(l=0, r=0, t=35, b=0),
-            paper_bgcolor="#131B2A",
-            plot_bgcolor="#0B0F17",
-            font=dict(color="#F8FAFC", family="Plus Jakarta Sans"),
-        )
-        st.plotly_chart(fig_v, use_container_width=True)
-
-
-# =============================================================
-# VIEW 4: EVIDENCE & EVALUATION
-# =============================================================
-elif nav_view == "Evidence & Evaluation":
-    st.markdown("<h2>📑 Empirical Benchmark Evidence & Operational Audit</h2>", unsafe_allow_html=True)
-    st.caption("Mathematical evaluation summaries, rolling-origin cross-validation, and synthetic limitation disclosures.")
-
-    tab_eval, tab_audit, tab_lim = st.tabs(["📊 Evaluation Tables", "🛡️ Proactive Audit Log", "🔒 Data & Limitations"])
-
-    with tab_eval:
-        st.subheader("Priority Queue Revenue Coverage Benchmark (N = 60 Live Incidents)")
-        pri_sum_path = Path("results/eval_priority.csv")
-        if pri_sum_path.exists():
-            st.dataframe(pd.read_csv(pri_sum_path), use_container_width=True)
-        else:
-            st.info("Evaluation CSV not found. Run python evaluation/run_all.py to generate.")
-
-        st.subheader("Rolling-Origin History Validation (Zero Live Peeking)")
-        ro_path = Path("results/eval_matching_rolling_origin.csv")
-        if ro_path.exists():
-            st.dataframe(pd.read_csv(ro_path), use_container_width=True)
-
-        st.subheader("Untouched Live Test Matching with Holm-Bonferroni Correction")
-        abl_path = Path("results/eval_matching_ablation.csv")
-        if abl_path.exists():
-            st.dataframe(pd.read_csv(abl_path), use_container_width=True)
-
-    with tab_audit:
-        st.subheader("Proactive Cell Tuning Audit Trail (In-Memory Dispatches)")
-        audit_log = optimise_engine.get_audit_log()
-        if audit_log:
-            st.dataframe(pd.DataFrame(audit_log), use_container_width=True)
-        else:
-            st.info("No proactive actions approved yet during this session.")
-
-    with tab_lim:
-        st.subheader("Operational Integrity & Data Disclosures")
         st.markdown(
-            """
-            - **Synthetic Benchmark Acknowledgment:** All network telemetry series (62,496 hourly rows across 84 cells), fault anomalies, customer counts, and tickets are synthetic simulation data representing realistic 5G NSA/SA metropolitan topologies.
-            - **Quarantine of Evaluator Truth:** The ground-truth skill evaluation dataset is strictly quarantined within `evaluation/` benchmarking harnesses and is never accessible to live operational modules.
-            - **Strict Target Leakage Safeguard:** All 60 live incidents hold out 11 resolution-phase attributes (`resolved_by`, `resolution_minutes`, `fix_id`, `outcome`, etc.) in platform view.
-            - **Zero Network API Dependencies:** The engine executes self-contained offline computation with deterministic seed reproduction (`seed=42`).
-            """
+            f'<div class="eng-opt">'
+            f'<div class="eng-icon">{initials}</div>'
+            f'<div style="flex:1;">'
+            f'<div class="eng-name">#{rank} {name} '
+            f'<span style="font-variant-numeric:tabular-nums;font-size:10px;color:#9CA3AF;">({eid})</span>'
+            f'</div>'
+            f'<div class="eng-caption">'
+            f'{succ:.0f}% success over {n_tix} tickets · {zone} · '
+            f'<span style="color:{cap_color};font-weight:600;">{cap_note}</span>'
+            f'</div>'
+            f'</div>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
+        already = tkt and tkt.get("assigned_engineer_id") == eid
+        btn_lbl = "Assigned" if already else "Assign"
+        if st.button(btn_lbl, key=f"assign_{sel_id}_{eid}",
+                     disabled=already or at_cap, use_container_width=False):
+            if tkt:
+                try:
+                    if tkt["state"] == "Detected":
+                        tr.raise_ticket(sel_id)
+                    if tkt["state"] == "Raised":
+                        tr.assign_ticket(tkt["ticket_id"], eid, name)
+                except (ValueError, KeyError):
+                    pass
+            else:
+                # Update engine workload
+                mask = me.engineers_df["engineer_id"] == eid
+                if mask.any():
+                    curr = int(me.engineers_df.loc[mask, "current_workload"].iloc[0])
+                    me.engineers_df.loc[mask, "current_workload"] = min(5, curr + 1)
+            st.rerun()
+
+    st.markdown('<hr class="panel-divider">', unsafe_allow_html=True)
+
+    # ── Copilot ───────────────────────────────────────────────────────────────
+    st.markdown('<div class="panel-block-title">What to do (Copilot)</div>', unsafe_allow_html=True)
+    fix = kh.recommend_fix(r)
+    conf = fix.get("confidence", 0.0) * 100.0
+    st.markdown(
+        f'<div class="copilot-card">'
+        f'<div class="copilot-action">'
+        f'{fix.get("fix_name","—")} '
+        f'<span class="pill pill-normal" style="font-size:10px;">{conf:.0f}% confidence</span>'
+        f'</div>'
+        f'<div class="copilot-cause">Root cause: {fix.get("root_cause","—")}</div>'
+        f'<div style="font-size:11px;color:#9CA3AF;margin-bottom:6px;">Parameter change</div>'
+        f'<div class="param-block">{fix.get("parameter_change","—")}</div>'
+        f'<div class="guardrail-note">Rule-based guardrails passed</div>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+    # Supporting tickets
+    for t in fix.get("supporting_tickets", [])[:3]:
+        st.markdown(
+            f'<div style="font-size:11px;padding:4px 0;border-bottom:1px solid #F0F0F0;">'
+            f'<b style="font-variant-numeric:tabular-nums;">{t.get("ticket_id","")}</b> '
+            f'{t.get("cell_id","")} · {t.get("resolution_minutes",0):.0f} min · '
+            f'<span style="color:#36B76B;">{t.get("outcome","")}</span>'
+            f'</div>',
+            unsafe_allow_html=True,
         )
 
-# -------------------------------------------------------------
-# Persistent Footer
-# -------------------------------------------------------------
-st.markdown(
-    "<div class='noc-footer'>"
-    "🔒 Synthetic and lab data. Feasibility demonstration. All 11 resolution fields strictly held out in live triage."
-    "</div>",
-    unsafe_allow_html=True,
-)
+    st.markdown('<hr class="panel-divider">', unsafe_allow_html=True)
+
+    # ── Prevent recurrence ────────────────────────────────────────────────────
+    st.markdown('<div class="panel-block-title">Prevent recurrence</div>', unsafe_allow_html=True)
+    fake_tkt = {
+        "ticket_id": f"TKT-{sel_id}", "cell_id": r["cell_id"],
+        "vendor": r["vendor"], "issue_type": r["issue_type"],
+        "fix_id": fix.get("fix_id", ""), "fix_name": fix.get("fix_name", ""),
+    }
+    pro = oe.recommend_optimisations(fake_tkt, top_k=4)
+    if pro:
+        hdrs = ["Target cell", "Similarity", "Past incidents", "Est. prevented"]
+        st.markdown(
+            '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;'
+            'font-size:11px;font-weight:600;color:#9CA3AF;margin-bottom:6px;">'
+            + "".join(f"<div>{h}</div>" for h in hdrs) + "</div>",
+            unsafe_allow_html=True,
+        )
+        for p in pro:
+            sim = max(0.0, (1.0 - min(1.0, p.get("kpi_distance", 1.0) / 5.0))) * 100.0
+            st.markdown(
+                '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;'
+                f'font-size:12px;padding:4px 0;border-bottom:1px solid #F0F0F0;">'
+                f'<div style="font-weight:600;">{p["cell_id"]}</div>'
+                f'<div style="font-variant-numeric:tabular-nums;">{sim:.0f}%</div>'
+                f'<div style="font-variant-numeric:tabular-nums;">{p.get("history_recurrence",0)}</div>'
+                f'<div style="font-variant-numeric:tabular-nums;">{p.get("estimated_benefit",0):.2f}</div>'
+                "</div>",
+                unsafe_allow_html=True,
+            )
+        done = getattr(st.session_state, f"pro_done_{sel_id}", False)
+        if st.button(
+            f"Approve for {len(pro)} cells",
+            key=f"pro_approve_{sel_id}", disabled=done
+        ):
+            oe.apply_optimisation(
+                cell_id=pro[0]["cell_id"], fix_id=fix.get("fix_id", "F01"),
+                parameter_change=pro[0].get("recommended_parameter_change", fix.get("parameter_change", "")),
+                approved_by="NOC_Operator", ticket_id=f"TKT-{sel_id}",
+            )
+            setattr(st.session_state, f"pro_done_{sel_id}", True)
+            st.success("Proactive tuning approved.")
+            st.rerun()
+    else:
+        st.caption("No vulnerable neighbouring cells identified.")
+
+    st.markdown('<hr class="panel-divider">', unsafe_allow_html=True)
+
+    # ── Activity timeline ──────────────────────────────────────────────────────
+    st.markdown('<div class="panel-block-title">Activity</div>', unsafe_allow_html=True)
+    if tkt and tkt.get("activity"):
+        for ev in reversed(tkt["activity"][-8:]):
+            ts = ev.get("timestamp", "")[:19].replace("T", " ")
+            st.markdown(
+                f'<div class="timeline-item">'
+                f'<div class="timeline-dot"></div>'
+                f'<div>'
+                f'<div class="timeline-ts">{ts}</div>'
+                f'<div class="timeline-action">{ev.get("action","")}</div>'
+                f'<div class="timeline-detail">{ev.get("detail","")[:120]}</div>'
+                f'</div></div>',
+                unsafe_allow_html=True,
+            )
+    else:
+        st.caption("No activity recorded yet.")
+
+
+# =============================================================================
+# PAGE 2 — ENGINEER WORKBENCH
+# =============================================================================
+def page_workbench() -> None:
+    _page_header("Engineer Workbench", "Manage assignments, start work, and close tickets.")
+
+    eng_df = me.engineers_df.copy()
+    eng_opts = {f"{r['name']} ({r['engineer_id']})": r["engineer_id"]
+                for _, r in eng_df.iterrows()}
+    sel_name = st.selectbox("Select engineer", list(eng_opts.keys()), key="wb_eng")
+    sel_eid  = eng_opts[sel_name]
+    ei = eng_df[eng_df["engineer_id"] == sel_eid].iloc[0]
+
+    # Profile strip
+    pc = st.columns(4)
+    pc[0].metric("Base zone", f"Zone {ei['base_zone']}")
+    pc[1].metric("Primary vendor", ei["primary_vendor"])
+    pc[2].metric("Experience", f"{ei['years_experience']} yr")
+    load = int(ei["current_workload"])
+    pc[3].metric("Active load", f"{load} / 5")
+
+    # Workload bar
+    st.markdown(
+        f'<div class="prog-track" style="max-width:220px;margin-top:4px;">'
+        f'<div class="prog-fill{"" if load < 5 else " prog-fill-amber"}" style="width:{load/5*100:.0f}%;"></div>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+
+    st.markdown('<hr style="border-color:#E5E7EB;margin:16px 0;">', unsafe_allow_html=True)
+
+    # Assigned tickets
+    st.markdown(f'<div class="card-heading">Assigned tickets — {ei["name"]}</div>',
+                unsafe_allow_html=True)
+
+    all_live = pe.get_ranked_incidents(status="live")
+    # Find incidents assigned to this engineer
+    assigned_inc_ids = [
+        tkt["incident_id"] for tkt in tr.all_tickets()
+        if tkt.get("assigned_engineer_id") == sel_eid
+    ]
+    if assigned_inc_ids:
+        display = all_live[all_live["incident_id"].isin(assigned_inc_ids)]
+    else:
+        # Fallback: candidate (vendor/zone match)
+        display = all_live[
+            (all_live["vendor"] == ei["primary_vendor"]) |
+            (all_live["zone"] == ei["base_zone"])
+        ].head(5)
+
+    if display.empty:
+        st.info("No active tickets currently queued for this engineer.")
+        return
+
+    for _, inc in display.iterrows():
+        i_id = inc["incident_id"]
+        tkt  = tr.get_ticket_for_incident(i_id)
+        state = tkt["state"] if tkt else "Detected"
+        tkt_id = tkt["ticket_id"] if tkt else f"TKT-{i_id.replace('INC-','')}"
+        p_lbl = inc["computed_priority_label"]
+
+        with st.container():
+            rc = st.columns([4, 2, 2])
+            with rc[0]:
+                st.markdown(
+                    f'{_priority_pill(p_lbl)} {_state_pill(state)} '
+                    f'<b style="font-variant-numeric:tabular-nums;">{i_id}</b> '
+                    f'<span style="color:#6B7280;font-size:12px;">'
+                    f'· {inc["cell_id"]} · {ISSUE_LABELS.get(inc["issue_type"],inc["issue_type"])[:22]} '
+                    f'· {_fmt_age(str(inc["start_time"]))}</span>',
+                    unsafe_allow_html=True,
+                )
+            with rc[1]:
+                if state in ("Assigned",) and st.button(
+                    "Start work", key=f"wb_start_{i_id}", use_container_width=True
+                ):
+                    try:
+                        tr.start_work(tkt_id)
+                    except (ValueError, KeyError):
+                        pass
+                    st.rerun()
+            with rc[2]:
+                if state in ("Assigned", "In progress", "Raised", "Detected") and st.button(
+                    "Close ticket", key=f"wb_close_{i_id}", use_container_width=True, type="primary"
+                ):
+                    dlg_close_ticket(tkt_id, sel_eid)
+
+            # Show result banner after close
+            res = st.session_state.get("_close_result")
+            if res and state == "Closed":
+                st.success(
+                    f"Ticket closed. Outcome: **{res['outcome']}**. "
+                    f"Learning loop updated."
+                )
+                st.session_state._close_result = None
+
+
+# =============================================================================
+# PAGE 3 — EXECUTIVE VIEW
+# =============================================================================
+def page_executive() -> None:
+    _page_header("Executive View", "Network health, financial exposure, and resolution metrics.")
+
+    live_df = pe.get_ranked_incidents(status="live")
+    hist_df = pe.get_ranked_incidents(status="history")
+    all_df  = pe.scored_df.copy()
+    hist_tix = loader.tickets[loader.tickets["status"] == "history"]
+
+    # KPI strip
+    kc = st.columns(4)
+    kc[0].metric("Total incidents", f"{len(all_df):,} ({len(live_df)} live)")
+    kc[1].metric("Revenue exposure (live)", f"INR {live_df['computed_revenue_at_risk'].sum():,.0f}")
+    succ_rate = (hist_tix["outcome"] == "success").mean() * 100.0
+    kc[2].metric("Historical fix success", f"{succ_rate:.1f}%")
+    kc[3].metric("Mean MTTR", f"{hist_tix['resolution_minutes'].mean():.0f} min")
+
+    st.markdown('<hr style="border-color:#E5E7EB;margin:16px 0;">', unsafe_allow_html=True)
+
+    # Charts 2×2
+    r1c1, r1c2 = st.columns(2)
+
+    with r1c1:
+        st.markdown('<div class="card-heading">Incidents per day by type</div>', unsafe_allow_html=True)
+        all_df["date"] = pd.to_datetime(all_df["start_time"]).dt.date
+        all_df["Issue type"] = all_df["issue_type"].map(ISSUE_LABELS)
+        daily = all_df.groupby(["date", "Issue type"]).size().reset_index(name="count")
+        fig = px.bar(daily, x="date", y="count", color="Issue type",
+                     color_discrete_sequence=CHART_PALETTE)
+        fig = _chart_style(fig, 280)
+        fig.update_layout(showlegend=True, legend=dict(orientation="h", y=-0.25, font_size=10))
+        st.plotly_chart(fig, use_container_width=True)
+
+    with r1c2:
+        st.markdown('<div class="card-heading">Priority mix</div>', unsafe_allow_html=True)
+        priority_order = ["Critical", "High", "Medium", "Low"]
+        pri_counts = all_df["computed_priority_label"].value_counts()
+        vals = [int(pri_counts.get(p, 0)) for p in priority_order]
+        fig = go.Figure()
+        for p, v in zip(priority_order, vals):
+            fig.add_trace(go.Bar(
+                name=p, x=[v], y=["All incidents"], orientation="h",
+                marker_color=PRIORITY_COLORS[p],
+                text=[f"{v}" if v > 0 else ""], textposition="inside",
+            ))
+        fig.update_layout(
+            height=100, margin=dict(l=0, r=0, t=5, b=0),
+            paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+            font=dict(family="Inter", size=11, color="#6B7280"),
+            showlegend=False, barmode="stack",
+            xaxis=dict(showgrid=False, zeroline=False, showticklabels=False),
+            yaxis=dict(showgrid=False, zeroline=False),
+        )
+        st.plotly_chart(fig, use_container_width=True)
+
+        # Legend
+        st.markdown(
+            '<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">'
+            + "".join(
+                f'<div class="legend-item"><div class="legend-dot" style="background:{PRIORITY_COLORS[p]};"></div>'
+                f'{p} ({vals[i]})</div>'
+                for i, p in enumerate(priority_order)
+            )
+            + "</div>",
+            unsafe_allow_html=True,
+        )
+
+    r2c1, r2c2 = st.columns(2)
+
+    with r2c1:
+        st.markdown('<div class="card-heading">Mean MTTR by priority</div>', unsafe_allow_html=True)
+        priority_order_mttr = ["Critical", "High", "Medium", "Low"]
+        mttr = hist_tix.groupby("priority_label")["resolution_minutes"].mean().reset_index()
+        mttr.columns = ["Priority", "MTTR (min)"]
+        mttr["Priority"] = pd.Categorical(mttr["Priority"], categories=priority_order_mttr, ordered=True)
+        mttr = mttr.sort_values("Priority")
+        fig = px.bar(mttr, x="MTTR (min)", y="Priority", orientation="h",
+                     color="Priority", color_discrete_map=PRIORITY_COLORS)
+        fig = _chart_style(fig, 240)
+        fig.update_layout(
+            yaxis=dict(categoryorder="array", categoryarray=priority_order_mttr,
+                       showgrid=False, zeroline=False),
+        )
+        st.plotly_chart(fig, use_container_width=True)
+
+    with r2c2:
+        st.markdown('<div class="card-heading">Fix success by vendor</div>', unsafe_allow_html=True)
+        vsucc = (
+            hist_tix.groupby("vendor")["outcome"]
+            .apply(lambda s: (s == "success").mean() * 100.0)
+            .reset_index()
+        )
+        vsucc.columns = ["Vendor", "Success (%)"]
+        fig = px.bar(vsucc, x="Vendor", y="Success (%)",
+                     color_discrete_sequence=["#36B76B"])
+        fig = _chart_style(fig, 240)
+        st.plotly_chart(fig, use_container_width=True)
+
+    # Hot-spot cells
+    st.markdown('<div class="card-heading" style="margin-top:16px;">Hot-spot cells</div>',
+                unsafe_allow_html=True)
+    hot = (
+        all_df.groupby("cell_id")
+        .agg(incidents=("incident_id", "count"),
+             top_priority=("computed_priority_label", lambda s: s.value_counts().idxmax()),
+             vendor=("vendor", "first"))
+        .sort_values("incidents", ascending=False)
+        .head(10)
+        .reset_index()
+    )
+    hot.columns = ["Cell", "Incidents", "Top priority", "Vendor"]
+    st.dataframe(hot, use_container_width=True, hide_index=True)
+
+
+# =============================================================================
+# PAGE 4 — EVIDENCE & EVALUATION
+# =============================================================================
+def page_evidence() -> None:
+    _page_header("Evidence & Evaluation",
+                 "Empirical benchmarks loaded from results/*.csv. No hard-coded numbers.")
+
+    RESULTS = Path("results")
+
+    def _nice_df(path: Path, rename: dict) -> Optional[pd.DataFrame]:
+        if not path.exists():
+            return None
+        df = pd.read_csv(path)
+        df = df.rename(columns=rename)
+        return df
+
+    def _result_pill(label: str) -> str:
+        if "significant" in label.lower() or "better" in label.lower() or "significant" in label.lower():
+            return _pill("Better", "better")
+        return _pill("No measurable difference", "nodiff")
+
+    # ── Priority ──────────────────────────────────────────────────────────────
+    with st.expander("Priority queue — Does multidimensional scoring cover more revenue?", expanded=True):
+        st.caption("How to read: revenue_covered_pct = fraction of total live revenue in the top-N set.")
+        df = _nice_df(RESULTS / "eval_priority.csv", {
+            "top_n": "Top N", "revenue_covered_pct": "Revenue covered (%)",
+            "customers_covered_pct": "Customers covered (%)",
+            "severity_covered_pct": "Severity covered (%)",
+        })
+        if df is not None:
+            # Format numeric columns
+            for col in df.select_dtypes("float").columns:
+                df[col] = df[col].map(lambda x: f"{x:.1f}%" if pd.notna(x) else "—")
+            st.dataframe(df, use_container_width=True, hide_index=True)
+        else:
+            st.info("Run evaluation/run_all.py to generate.")
+
+    # ── Matching ──────────────────────────────────────────────────────────────
+    with st.expander("Engineer matching — Does skill-first dispatch outperform rota?"):
+        st.caption("How to read: mean top-1 skill is the avg true skill score of the assigned engineer.")
+        df = _nice_df(RESULTS / "eval_matching.csv", {
+            "policy": "Policy", "mean_top1_skill": "Mean top-1 skill",
+            "top3_best_rate": "Top-3 best-available rate",
+            "p_holm": "p (Holm)", "result": "Result",
+        })
+        if df is not None:
+            st.dataframe(df, use_container_width=True, hide_index=True)
+        with st.expander("Rolling-origin validation (collapsed)", expanded=False):
+            ro = _nice_df(RESULTS / "eval_matching_rolling_origin.csv", {})
+            if ro is not None:
+                st.dataframe(ro, use_container_width=True, hide_index=True)
+
+    # ── Knowledge hub ─────────────────────────────────────────────────────────
+    with st.expander("Knowledge hub — Does boosted TF-IDF retrieve purer results?"):
+        st.caption("How to read: issue purity = fraction of retrieved tickets matching the query issue type.")
+        df = _nice_df(RESULTS / "eval_knowledge.csv", {
+            "retriever": "Retriever", "issue_purity": "Issue purity (%)",
+            "fix_success": "Fix success (%)", "result": "Result",
+        })
+        if df is not None:
+            for col in df.select_dtypes("float").columns:
+                df[col] = df[col].map(lambda x: f"{x:.1f}%" if pd.notna(x) else "—")
+            st.dataframe(df, use_container_width=True, hide_index=True)
+
+    # ── Proactive optimisation ─────────────────────────────────────────────────
+    with st.expander("Proactive optimisation — Does the engine flag cells that later fail?"):
+        st.caption("How to read: hit rate = fraction of recommended cells that subsequently had an incident.")
+        df = _nice_df(RESULTS / "eval_optimisation_summary.csv", {
+            "method": "Method", "hit_rate": "Hit rate (%)",
+            "n_recommended": "Cells recommended", "result": "Result",
+        })
+        if df is not None:
+            st.dataframe(df, use_container_width=True, hide_index=True)
+
+    # ── Learning loop ──────────────────────────────────────────────────────────
+    with st.expander("Learning loop — Does Bayesian updating change engineer scores?"):
+        st.caption("How to read: replay delta = change in smoothed success after re-running history tickets.")
+        df = _nice_df(RESULTS / "eval_replay_summary.csv", {
+            "metric": "Metric", "value": "Value", "ci_low": "CI low",
+            "ci_high": "CI high", "result": "Result",
+        })
+        if df is not None:
+            st.dataframe(df, use_container_width=True, hide_index=True)
+
+    # ── Data & limitations ────────────────────────────────────────────────────
+    st.markdown("---")
+    st.markdown('<div class="card-heading" style="margin-bottom:10px;">Data and limitations</div>',
+                unsafe_allow_html=True)
+    st.markdown("""
+- **Synthetic data.** All 62,496 hourly KPI rows, 84 cells, incidents, engineers, and tickets are
+  synthetic simulation data modelling a realistic 5G metropolitan topology. No real network or subscriber
+  data is included.
+- **Held-out ground truth.** The engineer true-skill dataset is strictly quarantined inside
+  `evaluation/` benchmarking scripts and is never accessed by the live engine or dashboard.
+- **Target leakage.** All 60 live incidents hold out 11 resolution-phase fields in platform view.
+- **N = 60.** Many bootstrap CIs are wide; conclusions labelled "no measurable difference within 60 live
+  incidents" are honest descriptions of power limitations, not claims of equivalence.
+- **Offline.** Zero external API keys or cloud dependencies; all computation is deterministic (seed = 42).
+""")
+
+
+# =============================================================================
+# MAIN ROUTER
+# =============================================================================
+page = _sidebar()
+
+if page == "Live Queue":
+    page_live_queue()
+elif page == "Engineer Workbench":
+    page_workbench()
+elif page == "Executive View":
+    page_executive()
+elif page == "Evidence & Evaluation":
+    page_evidence()

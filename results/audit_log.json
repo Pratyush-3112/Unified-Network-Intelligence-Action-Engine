@@ -1,0 +1,458 @@
+[
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T06:54:11.403041+00:00",
+    "actor": "NOC_Operator",
+    "action": "Raised",
+    "detail": "Ticket raised by NOC_Operator. Suggested engineer: none. Suggested fix: none."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T06:54:11.403485+00:00",
+    "actor": "NOC_Operator",
+    "action": "Assigned",
+    "detail": "Assigned to Test Engineer (ENG-001)."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T06:54:11.403930+00:00",
+    "actor": "NOC_Operator",
+    "action": "In progress",
+    "detail": "Work started."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T06:54:11.404512+00:00",
+    "actor": "NOC_Operator",
+    "action": "Closed",
+    "detail": "Outcome: success. Resolution: 60 min. Fix: F01. Notes: All good."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T06:54:11.513576+00:00",
+    "actor": "NOC_Operator",
+    "action": "Raised",
+    "detail": "Ticket raised by NOC_Operator. Suggested engineer: none. Suggested fix: none."
+  },
+  {
+    "ticket_id": "TKT-MAN-61F820A6",
+    "incident_id": "INC-MAN-FD8BEB8E",
+    "timestamp": "2026-11-29T06:54:11.514899+00:00",
+    "actor": "NOC_Operator",
+    "action": "New manual ticket",
+    "detail": "cell=Cell_1, issue_type=congestion, score=12.5, label=Low"
+  },
+  {
+    "ticket_id": "TKT-MAN-5ACBE591",
+    "incident_id": "INC-MAN-1917C356",
+    "timestamp": "2026-11-29T06:54:11.574561+00:00",
+    "actor": "NOC_Operator",
+    "action": "New manual ticket",
+    "detail": "cell=Cell_5, issue_type=congestion, score=14.9, label=Low"
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T06:55:21.868246+00:00",
+    "actor": "NOC_Operator",
+    "action": "Raised",
+    "detail": "Ticket raised by NOC_Operator. Suggested engineer: none. Suggested fix: none."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T06:55:21.868935+00:00",
+    "actor": "NOC_Operator",
+    "action": "Assigned",
+    "detail": "Assigned to Test Engineer (ENG-001)."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T06:55:21.869180+00:00",
+    "actor": "NOC_Operator",
+    "action": "In progress",
+    "detail": "Work started."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T06:55:21.869371+00:00",
+    "actor": "NOC_Operator",
+    "action": "Closed",
+    "detail": "Outcome: success. Resolution: 60 min. Fix: F01. Notes: All good."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T06:55:21.942760+00:00",
+    "actor": "NOC_Operator",
+    "action": "Raised",
+    "detail": "Ticket raised by NOC_Operator. Suggested engineer: none. Suggested fix: none."
+  },
+  {
+    "ticket_id": "TKT-MAN-D85C5091",
+    "incident_id": "INC-MAN-57D82A10",
+    "timestamp": "2026-11-29T06:55:21.943180+00:00",
+    "actor": "NOC_Operator",
+    "action": "New manual ticket",
+    "detail": "cell=Cell_1, issue_type=congestion, score=12.5, label=Low"
+  },
+  {
+    "ticket_id": "TKT-MAN-D2235F16",
+    "incident_id": "INC-MAN-1D759F65",
+    "timestamp": "2026-11-29T06:55:21.992874+00:00",
+    "actor": "NOC_Operator",
+    "action": "New manual ticket",
+    "detail": "cell=Cell_5, issue_type=congestion, score=14.9, label=Low"
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T06:56:10.777872+00:00",
+    "actor": "NOC_Operator",
+    "action": "Raised",
+    "detail": "Ticket raised by NOC_Operator. Suggested engineer: none. Suggested fix: none."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T06:56:10.778572+00:00",
+    "actor": "NOC_Operator",
+    "action": "Assigned",
+    "detail": "Assigned to Test Engineer (ENG-001)."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T06:56:10.778817+00:00",
+    "actor": "NOC_Operator",
+    "action": "In progress",
+    "detail": "Work started."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T06:56:10.779108+00:00",
+    "actor": "NOC_Operator",
+    "action": "Closed",
+    "detail": "Outcome: success. Resolution: 60 min. Fix: F01. Notes: All good."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T06:56:10.855981+00:00",
+    "actor": "NOC_Operator",
+    "action": "Raised",
+    "detail": "Ticket raised by NOC_Operator. Suggested engineer: none. Suggested fix: none."
+  },
+  {
+    "ticket_id": "TKT-MAN-57910488",
+    "incident_id": "INC-MAN-E1C47D24",
+    "timestamp": "2026-11-29T06:56:10.856434+00:00",
+    "actor": "NOC_Operator",
+    "action": "New manual ticket",
+    "detail": "cell=Cell_1, issue_type=congestion, score=12.5, label=Low"
+  },
+  {
+    "ticket_id": "TKT-MAN-B4ECD7D1",
+    "incident_id": "INC-MAN-88C9C373",
+    "timestamp": "2026-11-29T06:56:10.906371+00:00",
+    "actor": "NOC_Operator",
+    "action": "New manual ticket",
+    "detail": "cell=Cell_5, issue_type=congestion, score=14.9, label=Low"
+  },
+  {
+    "ticket_id": "TKT-MAN-D473DF07",
+    "incident_id": "INC-MAN-656A40D1",
+    "timestamp": "2026-11-29T06:57:21.784917+00:00",
+    "actor": "NOC_Operator",
+    "action": "New manual ticket",
+    "detail": "cell=Cell_5, issue_type=congestion, score=13.0, label=Low"
+  },
+  {
+    "ticket_id": "TKT-MAN-D473DF07",
+    "incident_id": "INC-MAN-656A40D1",
+    "timestamp": "2026-11-29T06:57:21.789706+00:00",
+    "actor": "NOC_Operator",
+    "action": "Raised",
+    "detail": "Ticket raised by NOC_Operator. Suggested engineer: none. Suggested fix: none."
+  },
+  {
+    "ticket_id": "TKT-MAN-D473DF07",
+    "incident_id": "INC-MAN-656A40D1",
+    "timestamp": "2026-11-29T06:57:21.790122+00:00",
+    "actor": "NOC_Operator",
+    "action": "Assigned",
+    "detail": "Assigned to Aryan Maharaj (ENG-001)."
+  },
+  {
+    "ticket_id": "TKT-MAN-D473DF07",
+    "incident_id": "INC-MAN-656A40D1",
+    "timestamp": "2026-11-29T06:57:21.792605+00:00",
+    "actor": "NOC_Operator",
+    "action": "In progress",
+    "detail": "Work started."
+  },
+  {
+    "ticket_id": "TKT-MAN-D473DF07",
+    "incident_id": "INC-MAN-656A40D1",
+    "timestamp": "2026-11-29T06:57:21.794837+00:00",
+    "actor": "NOC_Operator",
+    "action": "Closed",
+    "detail": "Outcome: success. Resolution: 40 min. Fix: F09. Notes: none."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T06:57:26.350837+00:00",
+    "actor": "NOC_Operator",
+    "action": "Raised",
+    "detail": "Ticket raised by NOC_Operator. Suggested engineer: none. Suggested fix: none."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T06:57:26.351395+00:00",
+    "actor": "NOC_Operator",
+    "action": "Assigned",
+    "detail": "Assigned to Test Engineer (ENG-001)."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T06:57:26.351744+00:00",
+    "actor": "NOC_Operator",
+    "action": "In progress",
+    "detail": "Work started."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T06:57:26.352054+00:00",
+    "actor": "NOC_Operator",
+    "action": "Closed",
+    "detail": "Outcome: success. Resolution: 60 min. Fix: F01. Notes: All good."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T06:57:26.425571+00:00",
+    "actor": "NOC_Operator",
+    "action": "Raised",
+    "detail": "Ticket raised by NOC_Operator. Suggested engineer: none. Suggested fix: none."
+  },
+  {
+    "ticket_id": "TKT-MAN-CD7A7519",
+    "incident_id": "INC-MAN-D9CA9666",
+    "timestamp": "2026-11-29T06:57:26.426083+00:00",
+    "actor": "NOC_Operator",
+    "action": "New manual ticket",
+    "detail": "cell=Cell_1, issue_type=congestion, score=12.5, label=Low"
+  },
+  {
+    "ticket_id": "TKT-MAN-89DB83F1",
+    "incident_id": "INC-MAN-94B9ED94",
+    "timestamp": "2026-11-29T06:57:26.476189+00:00",
+    "actor": "NOC_Operator",
+    "action": "New manual ticket",
+    "detail": "cell=Cell_5, issue_type=congestion, score=14.9, label=Low"
+  },
+  {
+    "ticket_id": "TKT-MAN-69412DAA",
+    "incident_id": "INC-MAN-02D170A2",
+    "timestamp": "2026-11-29T07:02:16.540255+00:00",
+    "actor": "NOC_Operator",
+    "action": "New manual ticket",
+    "detail": "cell=Cell_5, issue_type=congestion, score=13.0, label=Low"
+  },
+  {
+    "ticket_id": "TKT-MAN-69412DAA",
+    "incident_id": "INC-MAN-02D170A2",
+    "timestamp": "2026-11-29T07:02:16.544741+00:00",
+    "actor": "NOC_Operator",
+    "action": "Raised",
+    "detail": "Ticket raised by NOC_Operator. Suggested engineer: none. Suggested fix: none."
+  },
+  {
+    "ticket_id": "TKT-MAN-69412DAA",
+    "incident_id": "INC-MAN-02D170A2",
+    "timestamp": "2026-11-29T07:02:16.545141+00:00",
+    "actor": "NOC_Operator",
+    "action": "Assigned",
+    "detail": "Assigned to Aryan Maharaj (ENG-001)."
+  },
+  {
+    "ticket_id": "TKT-MAN-69412DAA",
+    "incident_id": "INC-MAN-02D170A2",
+    "timestamp": "2026-11-29T07:02:16.547922+00:00",
+    "actor": "NOC_Operator",
+    "action": "In progress",
+    "detail": "Work started."
+  },
+  {
+    "ticket_id": "TKT-MAN-69412DAA",
+    "incident_id": "INC-MAN-02D170A2",
+    "timestamp": "2026-11-29T07:02:16.550071+00:00",
+    "actor": "NOC_Operator",
+    "action": "Closed",
+    "detail": "Outcome: success. Resolution: 40 min. Fix: F09. Notes: none."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T07:02:21.092103+00:00",
+    "actor": "NOC_Operator",
+    "action": "Raised",
+    "detail": "Ticket raised by NOC_Operator. Suggested engineer: none. Suggested fix: none."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T07:02:21.092631+00:00",
+    "actor": "NOC_Operator",
+    "action": "Assigned",
+    "detail": "Assigned to Test Engineer (ENG-001)."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T07:02:21.093200+00:00",
+    "actor": "NOC_Operator",
+    "action": "In progress",
+    "detail": "Work started."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T07:02:21.093545+00:00",
+    "actor": "NOC_Operator",
+    "action": "Closed",
+    "detail": "Outcome: success. Resolution: 60 min. Fix: F01. Notes: All good."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T07:02:21.165617+00:00",
+    "actor": "NOC_Operator",
+    "action": "Raised",
+    "detail": "Ticket raised by NOC_Operator. Suggested engineer: none. Suggested fix: none."
+  },
+  {
+    "ticket_id": "TKT-MAN-11963E4C",
+    "incident_id": "INC-MAN-D016D436",
+    "timestamp": "2026-11-29T07:02:21.166081+00:00",
+    "actor": "NOC_Operator",
+    "action": "New manual ticket",
+    "detail": "cell=Cell_1, issue_type=congestion, score=12.5, label=Low"
+  },
+  {
+    "ticket_id": "TKT-MAN-B5A3DC14",
+    "incident_id": "INC-MAN-79E644CB",
+    "timestamp": "2026-11-29T07:02:21.215385+00:00",
+    "actor": "NOC_Operator",
+    "action": "New manual ticket",
+    "detail": "cell=Cell_5, issue_type=congestion, score=14.9, label=Low"
+  },
+  {
+    "ticket_id": "TKT-MAN-5C7BC93F",
+    "incident_id": "INC-MAN-B62F6C13",
+    "timestamp": "2026-11-29T07:05:27.253744+00:00",
+    "actor": "NOC_Operator",
+    "action": "New manual ticket",
+    "detail": "cell=Cell_5, issue_type=congestion, score=13.0, label=Low"
+  },
+  {
+    "ticket_id": "TKT-MAN-5C7BC93F",
+    "incident_id": "INC-MAN-B62F6C13",
+    "timestamp": "2026-11-29T07:05:27.258433+00:00",
+    "actor": "NOC_Operator",
+    "action": "Raised",
+    "detail": "Ticket raised by NOC_Operator. Suggested engineer: none. Suggested fix: none."
+  },
+  {
+    "ticket_id": "TKT-MAN-5C7BC93F",
+    "incident_id": "INC-MAN-B62F6C13",
+    "timestamp": "2026-11-29T07:05:27.258874+00:00",
+    "actor": "NOC_Operator",
+    "action": "Assigned",
+    "detail": "Assigned to Aryan Maharaj (ENG-001)."
+  },
+  {
+    "ticket_id": "TKT-MAN-5C7BC93F",
+    "incident_id": "INC-MAN-B62F6C13",
+    "timestamp": "2026-11-29T07:05:27.261449+00:00",
+    "actor": "NOC_Operator",
+    "action": "In progress",
+    "detail": "Work started."
+  },
+  {
+    "ticket_id": "TKT-MAN-5C7BC93F",
+    "incident_id": "INC-MAN-B62F6C13",
+    "timestamp": "2026-11-29T07:05:27.264025+00:00",
+    "actor": "NOC_Operator",
+    "action": "Closed",
+    "detail": "Outcome: success. Resolution: 40 min. Fix: F09. Notes: none."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T07:05:31.971148+00:00",
+    "actor": "NOC_Operator",
+    "action": "Raised",
+    "detail": "Ticket raised by NOC_Operator. Suggested engineer: none. Suggested fix: none."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T07:05:31.971729+00:00",
+    "actor": "NOC_Operator",
+    "action": "Assigned",
+    "detail": "Assigned to Test Engineer (ENG-001)."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T07:05:31.972128+00:00",
+    "actor": "NOC_Operator",
+    "action": "In progress",
+    "detail": "Work started."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T07:05:31.972487+00:00",
+    "actor": "NOC_Operator",
+    "action": "Closed",
+    "detail": "Outcome: success. Resolution: 60 min. Fix: F01. Notes: All good."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-11-29T07:05:32.047362+00:00",
+    "actor": "NOC_Operator",
+    "action": "Raised",
+    "detail": "Ticket raised by NOC_Operator. Suggested engineer: none. Suggested fix: none."
+  },
+  {
+    "ticket_id": "TKT-MAN-EAA33477",
+    "incident_id": "INC-MAN-A921920A",
+    "timestamp": "2026-11-29T07:05:32.047926+00:00",
+    "actor": "NOC_Operator",
+    "action": "New manual ticket",
+    "detail": "cell=Cell_1, issue_type=congestion, score=12.5, label=Low"
+  },
+  {
+    "ticket_id": "TKT-MAN-142697CA",
+    "incident_id": "INC-MAN-50BCC8D0",
+    "timestamp": "2026-11-29T07:05:32.098371+00:00",
+    "actor": "NOC_Operator",
+    "action": "New manual ticket",
+    "detail": "cell=Cell_5, issue_type=congestion, score=14.9, label=Low"
+  }
+]

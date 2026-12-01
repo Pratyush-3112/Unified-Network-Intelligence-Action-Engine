@@ -141,3 +141,49 @@ def test_api_close_ticket():
     data = res.json()
     assert data["status"] == "closed"
     assert data["outcome"] == "success"
+
+
+def test_api_workflow_endpoints():
+    """Test POST /tickets, POST /tickets/{id}/assign, POST /tickets/{id}/status, and workflow_state."""
+    # 1. Manual ticket creation
+    res_new = client.post(
+        "/tickets",
+        json={
+            "cell_id": "Cell_5",
+            "issue_type": "congestion",
+            "symptom_text": "Slow downlink speed reported",
+            "users_affected": 300,
+        },
+    )
+    assert res_new.status_code == 200
+    tkt = res_new.json()
+    tkt_id = tkt["ticket_id"]
+    assert tkt["state"] == "Detected"
+
+    # 2. Assign (auto-raises from Detected -> Raised -> Assigned)
+    res_assign = client.post(
+        f"/tickets/{tkt_id}/assign",
+        json={"engineer_id": "ENG-001"},
+    )
+    assert res_assign.status_code == 200
+    assert res_assign.json()["state"] == "Assigned"
+
+    # 3. Advance status -> In progress -> Closed
+    res_prog = client.post(f"/tickets/{tkt_id}/status", json={"status": "In progress"})
+    assert res_prog.status_code == 200
+    assert res_prog.json()["state"] == "In progress"
+
+    res_closed = client.post(
+        f"/tickets/{tkt_id}/status",
+        json={"status": "Closed", "outcome": "success", "resolution_minutes": 40.0, "fix_id": "F09"},
+    )
+    assert res_closed.status_code == 200
+    assert res_closed.json()["state"] == "Closed"
+
+    # 4. GET /incidents/{id} includes workflow_state
+    res_live = client.get("/incidents?status=live")
+    live_id = res_live.json()[0]["incident_id"]
+    res_inc = client.get(f"/incidents/{live_id}")
+    assert res_inc.status_code == 200
+    assert "workflow_state" in res_inc.json()
+    assert res_inc.json()["workflow_state"]["state"] in ("Detected", "Raised", "Assigned", "In progress", "Closed")

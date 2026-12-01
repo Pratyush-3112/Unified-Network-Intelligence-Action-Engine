@@ -19,6 +19,7 @@ from engine.loader import DataLoader
 from engine.matching import EngineerMatchingEngine
 from engine.optimise import ProactiveOptimisationEngine
 from engine.priority import PriorityEngine
+from engine.workflow import TicketRegistry, get_workflow_state
 
 app = FastAPI(
     title="Unified Network Intelligence & Action Engine API",
@@ -46,6 +47,49 @@ optimise_engine = ProactiveOptimisationEngine(
     tickets_df=data_loader.tickets,
     fixes_df=data_loader.fix_catalogue,
 )
+ticket_registry = TicketRegistry(
+    incidents_df=priority_engine.get_ranked_incidents(status="live"),
+    priority_engine=priority_engine,
+)
+
+
+class CreateTicketRequest(BaseModel):
+    incident_id: Optional[str] = Field(
+        None,
+        description="Existing live incident ID to raise a ticket for",
+        examples=["INC-0242"],
+    )
+    cell_id: Optional[str] = Field(
+        None,
+        description="Cell ID for a new manual ticket",
+        examples=["Cell_1"],
+    )
+    issue_type: Optional[str] = Field(
+        None,
+        description="Issue type for a new manual ticket",
+        examples=["congestion"],
+    )
+    symptom_text: Optional[str] = Field(
+        None,
+        description="Symptom description for a new manual ticket",
+    )
+    users_affected: Optional[int] = Field(None, ge=0)
+    actor: str = "NOC_Operator"
+
+
+class AssignTicketRequest(BaseModel):
+    engineer_id: str
+    engineer_name: Optional[str] = None
+    actor: str = "NOC_Operator"
+
+
+class UpdateTicketStatusRequest(BaseModel):
+    status: str = Field(..., description="Target workflow state: Raised, Assigned, In progress, Closed")
+    outcome: Optional[str] = None
+    resolution_minutes: Optional[float] = Field(None, ge=0.0)
+    fix_id: Optional[str] = None
+    notes: str = ""
+    actor: str = "NOC_Operator"
 
 
 class CloseTicketRequest(BaseModel):
@@ -172,9 +216,13 @@ def get_incident(incident_id: str) -> Dict[str, Any]:
         if "end_time" in raw_info:
             raw_info["end_time"] = str(raw_info["end_time"])
 
+        tkt = ticket_registry.get_ticket_for_incident(incident_id)
+        wf_state = get_workflow_state(tkt["ticket_id"], ticket_registry) if tkt else None
+
         return {
             "incident": raw_info,
             "priority_explanation": explanation,
+            "workflow_state": wf_state,
         }
     except KeyError:
         raise HTTPException(
@@ -209,6 +257,90 @@ def get_incident_recommendation(incident_id: str) -> Dict[str, Any]:
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"Incident '{incident_id}' not found.",
         )
+
+
+@app.post("/tickets", tags=["Workflow"])
+def create_or_raise_ticket(payload: CreateTicketRequest) -> Dict[str, Any]:
+    """Raise a ticket for an existing live incident or create a new manual ticket."""
+    if payload.incident_id:
+        try:
+            return ticket_registry.raise_ticket(
+                incident_id=payload.incident_id,
+                actor=payload.actor,
+            )
+        except KeyError as e:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
+        except ValueError as e:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+
+    if payload.cell_id and payload.issue_type and payload.symptom_text:
+        return ticket_registry.new_manual_ticket(
+            cell_id=payload.cell_id,
+            issue_type=payload.issue_type,
+            symptom_text=payload.symptom_text,
+            users_affected=payload.users_affected,
+            actor=payload.actor,
+        )
+
+    raise HTTPException(
+        status_code=status.HTTP_400_BAD_REQUEST,
+        detail="Provide either 'incident_id' or ('cell_id', 'issue_type', 'symptom_text').",
+    )
+
+
+@app.post("/tickets/{ticket_id}/assign", tags=["Workflow"])
+def assign_ticket_endpoint(ticket_id: str, payload: AssignTicketRequest) -> Dict[str, Any]:
+    """Assign a raised ticket to an engineer."""
+    eng_name = payload.engineer_name
+    if not eng_name:
+        matches = matching_engine.engineers_df[
+            matching_engine.engineers_df["engineer_id"] == payload.engineer_id
+        ]
+        eng_name = str(matches.iloc[0]["name"]) if not matches.empty else payload.engineer_id
+    try:
+        tkt = ticket_registry.get_ticket(ticket_id)
+        if tkt and tkt["state"] == "Detected":
+            ticket_registry.raise_ticket(tkt["incident_id"], actor=payload.actor)
+        return ticket_registry.assign_ticket(
+            ticket_id=ticket_id,
+            engineer_id=payload.engineer_id,
+            engineer_name=eng_name,
+            actor=payload.actor,
+        )
+    except KeyError as e:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
+    except ValueError as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+
+
+@app.post("/tickets/{ticket_id}/status", tags=["Workflow"])
+def update_ticket_status_endpoint(
+    ticket_id: str, payload: UpdateTicketStatusRequest
+) -> Dict[str, Any]:
+    """Advance a ticket's workflow state."""
+    try:
+        target = payload.status
+        if target == "Raised":
+            tkt = ticket_registry.get_ticket(ticket_id)
+            if tkt is None:
+                raise KeyError(f"Ticket {ticket_id} not found")
+            return ticket_registry.raise_ticket(tkt["incident_id"], actor=payload.actor)
+        if target == "In progress":
+            return ticket_registry.start_work(ticket_id, actor=payload.actor)
+        if target == "Closed":
+            return ticket_registry.close_ticket(
+                ticket_id=ticket_id,
+                outcome=payload.outcome or "success",
+                resolution_minutes=payload.resolution_minutes or 60.0,
+                fix_id=payload.fix_id,
+                notes=payload.notes,
+                actor=payload.actor,
+            )
+        raise ValueError(f"Unsupported target status: {target}")
+    except KeyError as e:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
+    except ValueError as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
 
 
 @app.post("/tickets/{ticket_id}/close", tags=["Learning Loop"])
