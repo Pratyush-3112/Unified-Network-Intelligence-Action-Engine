@@ -454,5 +454,21 @@
     "actor": "NOC_Operator",
     "action": "New manual ticket",
     "detail": "cell=Cell_5, issue_type=congestion, score=14.9, label=Low"
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-12-02T03:19:10.349458+00:00",
+    "actor": "NOC_Operator",
+    "action": "Raised",
+    "detail": "Ticket raised by NOC_Operator. Suggested engineer: none. Suggested fix: none."
+  },
+  {
+    "ticket_id": "TKT-0255",
+    "incident_id": "INC-0255",
+    "timestamp": "2026-12-02T03:19:10.353634+00:00",
+    "actor": "NOC_Operator",
+    "action": "Assigned",
+    "detail": "Assigned to Viraj Tiwari (ENG-005)."
   }
 ]
